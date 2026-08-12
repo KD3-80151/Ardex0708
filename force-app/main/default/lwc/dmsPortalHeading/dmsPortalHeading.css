@@ -1,0 +1,23 @@
+.search-bar {
+    background-color: #f2f2f2;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.search-bar input {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.search-bar .input-group-text {
+    border: none;
+    color: #666;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+}

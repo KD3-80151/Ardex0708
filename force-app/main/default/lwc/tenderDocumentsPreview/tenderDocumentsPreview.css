@@ -1,0 +1,11 @@
+.row {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+}
+
+.doc-name {
+    margin-left: 10px;
+    font-size: 14px;
+}

@@ -1,0 +1,155 @@
+<template>
+    <div class="cms-container">
+        <div class="cms-kpi-row">
+            <template for:each={summaryCards} for:item="card">
+                <div key={card.key} class={card.cls}>
+                    <div class="cms-kpi-icon"><lightning-icon icon-name={card.icon} size="small" variant="inverse"></lightning-icon></div>
+                    <div class="cms-kpi-text">
+                        <span class="cms-kpi-value">{card.value}</span>
+                        <span class="cms-kpi-label">{card.label}</span>
+                        <span class="cms-kpi-hint">{card.hint}</span>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <div class="cms-filters">
+            <div class="cms-filter-fields">
+                <div class="pwm-filter-field cms-ff">
+                    <label class="pwm-flabel pwm-flabel-a"><lightning-icon icon-name="utility:event" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Report Year</span></label>
+                    <lightning-combobox variant="label-hidden" value={selectedReportYear} options={yearOptions} onchange={handleReportYearChange}></lightning-combobox>
+                </div>
+                <div class="pwm-filter-field cms-ff">
+                    <label class="pwm-flabel pwm-flabel-b"><lightning-icon icon-name="utility:clock" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Baseline Year</span></label>
+                    <lightning-combobox variant="label-hidden" value={selectedBaselineYear} options={yearOptions} onchange={handleBaselineYearChange}></lightning-combobox>
+                </div>
+                <div class="pwm-filter-field cms-ff">
+                    <label class="pwm-flabel pwm-flabel-c"><lightning-icon icon-name="utility:number_input" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>SAP Code</span></label>
+                    <lightning-input type="search" variant="label-hidden" placeholder="SAP code…" value={codeInput} onchange={handleCodeInput} oncommit={handleSearch}></lightning-input>
+                </div>
+                <div class="pwm-filter-field cms-ff">
+                    <label class="pwm-flabel pwm-flabel-d"><lightning-icon icon-name="utility:search" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Customer</span></label>
+                    <lightning-input type="search" variant="label-hidden" placeholder="Customer name…" value={nameInput} onchange={handleNameInput} oncommit={handleSearch}></lightning-input>
+                </div>
+                <div class="pwm-filter-field cms-ff cms-dd">
+                    <label class="pwm-flabel pwm-flabel-sp"><lightning-icon icon-name="utility:user" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>SG Name</span></label>
+                    <button type="button" class={spBtnClass} onclick={toggleSp}>
+                        <span class="cms-dd-btn-label">{spButtonLabel}</span>
+                        <lightning-icon icon-name="utility:chevrondown" size="xx-small" class="cms-dd-caret"></lightning-icon>
+                    </button>
+                    <template if:true={spOpen}>
+                        <div class="cms-dd-panel" onclick={stopDd}>
+                            <div class="cms-dd-search"><lightning-input type="search" variant="label-hidden" placeholder="Search salesperson…" value={spQuery} onchange={handleSpSearch} oninput={handleSpSearch}></lightning-input></div>
+                            <ul class="cms-dd-list">
+                                <li class="cms-dd-item cms-dd-item-all" onclick={clearSp}>All Salespersons</li>
+                                <template for:each={filteredSpOptions} for:item="opt">
+                                    <li key={opt.value} class={opt.itemClass} data-value={opt.value} onclick={selectSp}>{opt.label}</li>
+                                </template>
+                                <template if:true={spEmpty}><li class="cms-dd-empty">No matches</li></template>
+                            </ul>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            <div class="pwm-filter-actions cms-filter-actions">
+                <button class="pwm-search-btn" onclick={handleSearch}><lightning-icon icon-name="utility:search" size="xx-small" variant="inverse" class="pwm-btn-icon"></lightning-icon><span>Search</span></button>
+                <button class="pwm-clear-btn" onclick={handleClear}><lightning-icon icon-name="utility:close" size="xx-small" class="pwm-btn-icon"></lightning-icon><span>Clear</span></button>
+                <lightning-button-icon icon-name="utility:refresh" variant="border-filled" alternative-text="Refresh" title="Refresh" onclick={handleRefresh} disabled={isLoading} class="cms-refresh"></lightning-button-icon>
+                <button class="cms-export-btn" onclick={handleExport} disabled={disableExport} title="Export all rows to Excel"><lightning-icon icon-name="utility:download" size="xx-small" variant="inverse" class="pwm-btn-icon"></lightning-icon><span>{exportLabel}</span></button>
+            </div>
+        </div>
+
+        <template if:true={isLoading}><div class="cms-spinner"><lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner></div></template>
+        <template if:true={errorMessage}><div class="slds-p-around_medium"><div class="slds-notify slds-notify_alert slds-alert_error" role="alert"><lightning-icon icon-name="utility:error" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon><span>{errorMessage}</span></div></div></template>
+
+        <template if:true={hasRows}>
+            <div class="cms-table-scroll">
+                <table class="cms-table">
+                    <thead>
+                        <tr class="cms-title-row">
+                            <th class="cms-id-group" colspan="9" scope="colgroup">Customer wise Sales</th>
+                            <th class="cms-mon-group" colspan={monthGroupColspan} scope="colgroup">Monthly Invoiced Value</th>
+                            <th class="cms-sum-group" colspan="3" scope="colgroup">Summary vs Baseline</th>
+                        </tr>
+                        <tr class="cms-subhead-row">
+                            <th class="cms-sticky cms-col-sno"><div class="cms-th"><span class="cms-l">S.No.</span></div></th>
+                            <th class="cms-sticky cms-col-code"><div class="cms-th"><span class="cms-l">SAP Code</span></div></th>
+                            <th><div class="cms-th"><span class="cms-l">Sold-to Cust. Trade Desc.</span></div></th>
+                            <th><div class="cms-th"><span class="cms-l">Division</span></div></th>
+                            <th><div class="cms-th"><span class="cms-l">SG Code</span></div></th>
+                            <th><div class="cms-th"><span class="cms-l">SG Name</span></div></th>
+                            <th><div class="cms-th"><span class="cms-l">Branch</span></div></th>
+                            <th><div class="cms-th"><span class="cms-l">Region</span></div></th>
+                            <th class="cms-base-head"><div class="cms-th cms-th-center"><span class="cms-l">{baseAvgLabel}</span></div></th>
+                            <template for:each={monthColumns} for:item="mc">
+                                <th key={mc.key} class="cms-num-head"><div class="cms-th cms-th-center"><span class="cms-l">{mc.label}</span></div></th>
+                            </template>
+                            <th class="cms-total-head"><div class="cms-th cms-th-center"><span class="cms-l">Jan-Dec Total</span></div></th>
+                            <th class="cms-total-head"><div class="cms-th cms-th-center"><span class="cms-l">12M Avg</span></div></th>
+                            <th class="cms-growth-head"><div class="cms-th cms-th-center"><span class="cms-l">{growthLabel}</span></div></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rows} for:item="row">
+                            <tr key={row.key} class="cms-body-row">
+                                <td class="cms-sticky cms-col-sno">{row.serial}</td>
+                                <td class="cms-sticky cms-col-code">{row.sapCode}</td>
+                                <td class="cms-name">{row.tradeDescription}</td>
+                                <td><span class="cms-div-chip">{row.divisions}</span></td>
+                                <td>{row.salesGroup}</td>
+                                <td>{row.salesGroupName}</td>
+                                <td class="cms-branch">{row.branch}</td>
+                                <td>{row.region}</td>
+                                <td class="cms-num cms-base">{row.baseAvg}</td>
+                                <template for:each={row.monthCells} for:item="mc">
+                                    <td key={mc.key} class={mc.cls}>{mc.value}</td>
+                                </template>
+                                <td class="cms-num cms-total">{row.total}</td>
+                                <td class="cms-num cms-total">{row.avg12m}</td>
+                                <td class="cms-growth">
+                                    <template if:true={row.isGrowthPill}><span class={row.growthClass}>{row.growth}</span></template>
+                                    <template if:false={row.isGrowthPill}>{row.growth}</template>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+
+            <template if:true={showPagination}>
+                <div class="pwm-pagination">
+                    <div class="pwm-page-info">{pageInfo}</div>
+                    <div class="pwm-page-controls">
+                        <div class="pwm-page-size"><span class="pwm-rows-label">Rows</span>
+                            <lightning-combobox variant="label-hidden" label="Rows per page" value={pageSize} options={pageSizeOptions} onchange={handlePageSizeChange} dropdown-alignment="auto" class="pwm-rows-combo"></lightning-combobox>
+                        </div>
+                        <div class="pwm-pager">
+                            <button class="pwm-nav-btn" onclick={goFirst} disabled={disablePrev} title="First">«</button>
+                            <button class="pwm-nav-btn" onclick={goPrev} disabled={disablePrev} title="Previous">‹</button>
+                            <template for:each={pageWindow} for:item="pg">
+                                <template if:true={pg.isGap}><span key={pg.key} class="pwm-page-gap">…</span></template>
+                                <template if:false={pg.isGap}><button key={pg.key} class={pg.btnClass} data-page={pg.number} onclick={handlePageClick}>{pg.number}</button></template>
+                            </template>
+                            <button class="pwm-nav-btn" onclick={goNext} disabled={disableNext} title="Next">›</button>
+                            <button class="pwm-nav-btn" onclick={goLast} disabled={disableNext} title="Last">»</button>
+                        </div>
+                        <div class="pwm-goto"><span class="pwm-goto-label">Go to</span>
+                            <lightning-input type="number" variant="label-hidden" min="1" max={totalPages} value={goToValue} placeholder="#" class="pwm-goto-input" onchange={handleGoToInput} oncommit={handleGoToCommit}></lightning-input>
+                            <button class="pwm-nav-btn pwm-goto-btn" onclick={handleGoToCommit}>Go</button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </template>
+
+        <template if:true={showEmpty}>
+            <div class="cms-empty slds-p-around_xx-large slds-align_absolute-center">
+                <div class="slds-text-align_center">
+                    <lightning-icon icon-name="utility:groups" size="large" class="slds-m-bottom_small"></lightning-icon>
+                    <p class="slds-text-heading_small">No customer sales for {selectedReportYear}</p>
+                    <p class="slds-text-body_small">Try a different Report Year or clear the filters.</p>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

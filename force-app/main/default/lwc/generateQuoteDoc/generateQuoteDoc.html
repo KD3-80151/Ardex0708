@@ -1,0 +1,160 @@
+<template>
+    <div style="background-color: #565656; padding: 1rem; color: white; font-size: 1.2rem; font-weight: bold;">
+        Quote Generator
+    </div>
+        <template if:true={firstScreen}>
+            <template if:true={noQuoteLineItems}>
+                <div class="slds-text-align_center slds-text-color_error slds-p-vertical_medium" role="alert">
+                    ⚠️ This Quote has no Quote Line Items.
+                    <br />
+                    Please add items before generating the document.
+                </div>
+            </template>
+            <template if:false={noQuoteLineItems}>
+                <div class="slds-grid slds-p-around_medium slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_small">
+                    <div>
+                        <h3 class="slds-text-heading_medium">Order Summary</h3>
+                        <br />
+                        <p>Showing {quoteLineItems.length} items</p>
+                    </div>
+                    <div>
+                        <lightning-button variant="brand" label="Merge Items" onclick={handleMergeItems} disabled={mergeEnabledDisabled}>
+                        </lightning-button>
+                    </div>
+                </div>
+        
+                <div class="slds-p-horizontal_medium  slds-show_large slds-show_medium">
+                <table class="quote-table">
+                    <thead style="background-color: #565656; color: white;">
+                        <tr>
+                            <th></th>
+                            <th>Product Description</th>
+                            <th>Quantity</th>
+                            <th>Amount</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={quoteLineItems} for:item="item">
+                            <tr key={item.id}>
+                                <td>
+                                    <template if:false={item.isMerged}>
+                                        <lightning-input
+                                            type="checkbox"
+                                            data-id={item.id}
+                                            onchange={handleCheckboxChange}>
+                                        </lightning-input>
+                                    </template>
+                                </td>
+                                <td>{item.productName}</td>
+                                <td>{item.quantity}</td>
+                                <td>{item.amount}</td>
+                                <td>
+                                    <template if:true={item.isMerged}>
+                                        <lightning-button
+                                            label="Unmerge"
+                                            variant="brand_outline"
+                                            data-id={item.id}
+                                            onclick={handleUnmerge}>
+                                        </lightning-button>
+                                    </template>
+                                </td>
+                            </tr>
+                        </template>
+
+                        <tr class="quote-total-row">
+                            <td colspan="4" class="text-right"><b>Total: {totalAmount}</b></td>
+                            <td colspan="1"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="slds-p-horizontal_small slds-hide_large">
+                <template for:each={quoteLineItems} for:item="item">
+                    <div key={item.id} class="slds-card slds-m-bottom_small">
+                        <div class="slds-card__body slds-p-around_medium mobile-card">
+
+                            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_small">
+                                <div class="slds-grid slds-grid_vertical-align-center">
+                                    <template if:false={item.isMerged}>
+                                        <lightning-input
+                                            type="checkbox"
+                                            class="slds-m-right_small"
+                                            data-id={item.id}
+                                            onchange={handleCheckboxChange}>
+                                        </lightning-input>
+                                    </template>
+
+                                    <div class="slds-text-heading_small">
+                                        {item.productName}
+                                    </div>
+                                </div>
+
+                                <template if:true={item.isMerged}>
+                                    <lightning-button
+                                        label="Unmerge"
+                                        variant="brand_outline"
+                                        data-id={item.id}
+                                        onclick={handleUnmerge}>
+                                    </lightning-button>
+                                </template>
+                            </div>
+
+                            <div class="slds-grid slds-grid_align-spread">
+                                <div>
+                                    <div class="slds-text-color_weak">Quantity</div>
+                                    <div><b>{item.quantity}</b></div>
+                                </div>
+                                <div>
+                                    <div class="slds-text-color_weak">Amount</div>
+                                    <div><b>{item.amount}</b></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </template>
+
+
+                <div class="slds-card">
+                    <div class="slds-card__body slds-p-around_medium slds-text-align_right">
+                        <b>Total: {totalAmount}</b>
+                    </div>
+                </div>
+            </div>
+                <div class="slds-align_absolute-center slds-m-top_large">
+                            <c-custom-pagination-comp class="jobPagination" list={filteredProductsName} onpagechanged={jobPaginationCallback}></c-custom-pagination-comp>
+                        </div>
+        
+                <div class="slds-m-vertical_medium slds-align_absolute-center">
+                    <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+                    
+                        <lightning-button
+                        variant="brand"
+                        label="Generate Quote"
+                        class="slds-m-left_small"
+                        onclick={handleGenerateQuote}>
+                    </lightning-button>
+                    
+                </div>
+            </template>
+        
+    </template>
+
+    <template if:true={showMergeModal}>
+        <div class="">
+    
+            <div class="modal-body">
+                <p class="modal-label">Enter new name for the merged line item</p>
+                <input type="text" class="merge-input" value={mergeName} onchange={handleMergeNameChange} />
+                <!-- <div style="min-height: 155px;"></div> -->
+            </div>
+    
+            <div class="modal-footer slds-m-vertical_medium">
+                <button class="btn-outline" onclick={handleCancelMerge}>Back</button>
+                <button class="btn-black" onclick={confirmMerge}>Confirm</button>
+            </div>
+        </div>
+    </template>
+</template>

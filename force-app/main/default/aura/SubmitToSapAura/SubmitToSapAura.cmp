@@ -1,0 +1,3 @@
+<aura:component implements="force:lightningQuickAction" access="global">
+    <c:submitForSAP oncloseaction="{!c.handleClose}"/>
+</aura:component>

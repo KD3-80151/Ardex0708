@@ -1,0 +1,148 @@
+.heading {
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.main-div {
+    height: 81vh;
+}
+
+.doc-tabs {
+    height: 80%;
+    margin: 1.5rem 0 0 0;
+}
+
+.doc-tabs .nav-tabs {
+    padding: 0;
+    border-bottom: 0.0625rem solid #E0E5E5;
+    flex-wrap: nowrap;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.doc-tabs .nav-item {
+    min-width: fit-content;
+}
+
+.doc-tabs .nav-item:focus-visible {
+    outline: 0;
+    border: none;
+}
+
+.doc-tabs .nav-item .nav-link {
+    color: #5E5E5E;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 400;
+    font-size: large;
+    outline: 0;
+    padding: 1rem 1rem 0.5625rem 1rem;
+    border-bottom: 0.1875rem solid transparent;
+}
+
+.doc-tabs .nav-item .nav-link:hover, .doc-tabs .nav-item .nav-link:focus {
+    outline: 0;
+    border-color: transparent;
+}
+
+.doc-tabs .nav-item .nav-link:focus-visible {
+    outline: 0;
+    box-shadow: none;
+}
+
+.doc-tabs .nav-item .nav-link.active {
+    color: #1A1A1A;
+    font-weight: 500;
+    font-size: large;
+    border: none;
+    border-bottom: 0.1875rem solid #0073C2;
+}
+
+.doc-tabs .tab-content {
+    padding-top: 0.5rem;
+}
+
+.scrollable-doc-list {
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+    position: relative;
+}
+
+.dashed-box {
+    border: 3px dashed #ccc;
+    border-radius: 8px;
+    height: 400px;
+}
+
+.doc-link {
+    cursor: pointer;
+    color: #000;
+    font-size: 0.95rem;
+    padding: 4px 0;
+}
+
+.doc-link:hover {
+    text-decoration: underline;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+/*-- Loader CSS --*/
+.loader {
+    width: 48px;
+    height: 48px;
+    background: #fff;
+    border-radius: 50%;
+    position: relative;
+    animation: roll 1s ease-in-out infinite alternate;
+    z-index: 1051;
+}
+.loader:after{
+    content:"";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    border: 5px solid ;
+    border-color: #0073C2 transparent;
+}
+.card {
+    max-width: 400px;
+    margin: 20px auto; /* Centers the card */
+    padding: 20px;
+    border: 1px solid #ff0000;
+    border-radius: 8px;
+    background-color: #fff4f4;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center; /* Centers the text inside */
+}
+
+.card .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+ 
+ .card-title {
+    color: #ff0000;
+    font-size: 18px;
+    font-weight: bolder;
+    margin-bottom: 10px;
+}
+
+.card .card-text {
+    color: #333;
+    font-size: 11px;
+}
+
+@keyframes roll {
+    0% {
+        transform: translateX(-150%) rotate(0deg) ;
+    }
+    100% {
+        transform:  translateX(150%) rotate(360deg);
+    }
+}

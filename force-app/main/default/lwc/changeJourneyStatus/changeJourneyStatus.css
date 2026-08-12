@@ -1,0 +1,12 @@
+.cstm-btn {
+    color: white;
+    border-radius: 10px;
+    border: none;
+    width: 75%;
+    font-size: large;
+    font-weight: 500;
+}
+
+.cstm-btn:hover {
+    background-color: darkgrey;
+}

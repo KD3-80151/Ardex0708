@@ -1,0 +1,97 @@
+<apex:page standardController="Warehouse_Transfer_Log__c" 
+           extensions="ardexWarehouseTransferLogsPdfController"
+           renderAs="pdf">
+
+    <div style="border:1px solid black;font-family:Arial, sans-serif; font-size:14px;border-bottom:none;">
+
+      <table style="width:100%; border-collapse:collapse; border:1px solid #000;">
+    <tr>
+        <td style="vertical-align:middle; font-weight:bold; font-size:18px;">
+            <apex:image url="{!$Resource.ArdexEnduraLogo}" width="120" height="50"/><br/>
+            Ardex Endura India Pvt Ltd
+        </td>
+
+        <td style="width:137px; text-align:center; font-weight:bold; font-size:18px; border-left:1px solid #000;">
+            STO<br/>Indent
+        </td>
+    </tr>
+</table>
+       <table style="width:100%; border-collapse:collapse;border:1px solid #000; " border="1" cellspacing="0" cellpadding="5">
+            
+            <tr>
+                <td style="font-weight:bold; width:60%;border:1px solid #000;border-left:none;">VISHAKAPATNAM DEPOT</td>
+                <td style="font-weight:bold; width:20%;border:1px solid #000;border-right:none;">STO Indent No</td>
+                <td style="width:20%;border:1px solid #000;border-right:none;">{!transfer.Name}</td>
+            </tr>
+            <tr>
+                <td style="width:60%; vertical-align:top;border:1px solid #000;border-left:none;" rowspan="5">
+                    <b>{!companyAddress}</b>
+                </td>
+                <td style="font-weight:bold;border:1px solid #000;">Indent Date</td>
+                <td style="border:1px solid #000;border-right:none;">{!transferDate}</td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold;border:1px solid #000;">Branch</td>
+                <td style="border:1px solid #000;border-right:none;">{!transfer.Source_Warehouse_Master__r.Address__StateCode__s}</td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold;border:1px solid #000;">Region</td>
+                <td style="border:1px solid #000;border-right:none;">{!transfer.Source_Warehouse_Master__r.Address__StateCode__s}</td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold;border:1px solid #000;">Plant Code</td>
+                <td style="border:1px solid #000;border-right:none;">{!transfer.Source_Warehouse_Master__r.Name}</td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold;border:1px solid #000;">Material Requirement Date</td>
+                <td style="border:1px solid #000;border-right:none;"></td>
+            </tr>
+        </table>
+    </div>
+    <table style="width:100%; border:1px solid #000; border-collapse:collapse; margin-top:2px;">
+        <tr style="background:#f2f2f2; font-weight:bold;">
+            <td style="width:50%; border:1px solid #000; padding:5px;">From</td>
+            <td style="width:50%; border:1px solid #000; padding:5px;">Ship To</td>
+        </tr>
+        <tr>
+            <td style="border:1px solid #000; padding:5px;">
+                {!transfer.Source_Warehouse_Master__r.Name}<br/>
+                {!fromAddress}
+            </td>
+            <td style="border:1px solid #000; padding:5px;">
+                {!transfer.Destination_Warehouse_Master__r.Name}<br/>
+                {!toAddress}
+            </td>
+        </tr>
+    </table>
+    <table style="width:100%; border:1px solid #000; border-collapse:collapse; margin-top:5px; font-size:11px;">
+        <tr style="background:#f2f2f2; font-weight:bold; text-align:center;">
+            <td style="border:1px solid #000; padding:4px;">STO Indent Lines<br/>Product Code</td>
+            <td style="border:1px solid #000; padding:4px;">STO Indent Lines<br/>Product</td>
+            <td style="border:1px solid #000; padding:4px;">STO Indent Lines<br/>Quantity</td>
+            <td style="border:1px solid #000; padding:4px;">Weight In Kgs</td>
+            <td style="border:1px solid #000; padding:4px;">STO Indent Type</td>
+            <td style="border:1px solid #000; padding:4px;">BRB Reference</td>
+            <td style="border:1px solid #000; padding:4px;">Remarks</td>
+        </tr>
+        <apex:repeat value="{!transferLines}" var="line">
+            <tr>
+                <td style="border:1px solid #000; padding:4px; text-align:center;">{!line.Product__r.ProductCode}</td>
+                <td style="border:1px solid #000; padding:4px;">{!line.Product__r.Name}</td>
+                <td style="border:1px solid #000; padding:4px; text-align:center;">{!line.Quantity__c}</td>
+                <td style="border:1px solid #000; padding:4px; text-align:center;"></td>
+                <td style="border:1px solid #000; padding:4px; text-align:center;"></td>
+                <td style="border:1px solid #000; padding:4px;"></td>
+                <td style="border:1px solid #000; padding:4px;"></td>
+            </tr>
+        </apex:repeat>
+        <tr style="font-weight:bold;">
+            <td style="border:1px solid #000; padding:4px; text-align:right;" colspan="2">Total</td>
+            <td style="border:1px solid #000; padding:4px; text-align:center;">
+                {!totalQuantity}
+            </td>
+            <td style="border:1px solid #000; padding:4px;" colspan="4"></td>
+        </tr>
+    </table>
+
+</apex:page>

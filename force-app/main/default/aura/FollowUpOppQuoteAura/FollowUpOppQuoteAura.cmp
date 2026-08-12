@@ -1,0 +1,4 @@
+<aura:component implements="force:lightningQuickAction" access="global">
+    <c:followUpDateOnOppQuoteComp
+        oncloseaction="{!c.handleClose}" />
+</aura:component>

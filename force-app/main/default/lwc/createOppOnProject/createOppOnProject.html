@@ -1,0 +1,155 @@
+<template>
+    <div class="slds-card">
+        <template if:true={firstScreen}>
+            <p class="heading">Select Associated Account</p>
+            <hr class="line">
+            <div class="slds-card slds-p-around_medium">
+        <h2 class="slds-text-heading_medium slds-m-bottom_medium">Select Associated Account</h2>
+
+        <template if:true={associatedAccounts.length}>
+            <div class=" table-container">
+                <table class="">
+                    <thead>
+                        <tr class="">
+                            <th scope="col">
+                                <div class="slds-truncate">Select</div>
+                            </th>
+                            <th scope="col">
+                                <div class="slds-truncate">Account Name</div>
+                            </th>
+                            <th scope="col">
+                                <div class="slds-truncate">Record Type</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={associatedAccounts} for:item="acc">
+                            <tr key={acc.Id}>
+                                <td>
+                                   <lightning-input
+                                        type="radio"
+                                        name="accountRadio"
+                                        value={acc.Id}
+                                        checked={acc.isSelected}
+                                        data-id={acc.Id}
+                                        onchange={handleSelection}>
+                                    </lightning-input>
+                                </td>
+                                 <td>
+            <div class="slds-truncate">{acc.Associated_Account__r.Name}</div>
+        </td>
+
+        <!-- ✅ Only show if RecordType.Name is available -->
+        <template if:true={acc.hasRecordType}>
+            <td>
+                <div class="slds-truncate">{acc.recordTypeName}</div>
+            </td>
+        </template>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+
+             <!-- Footer -->
+            <div class="footer">
+                <button class="slds-button slds-button_outline-brand slds-m-horizontal_x-small slds-m-bottom_x-small" onclick={handleCancel}>Cancel</button>
+                <button class="slds-button slds-button_brand slds-m-horizontal_x-small slds-m-bottom_x-small" onclick={handleNext1} disabled={isNextDisabled1}>Next</button>
+            </div>
+
+        </template>
+
+        <template if:false={associatedAccounts.length}>
+            <p class="slds-text-color_error">No associated accounts found for this project.</p>
+        </template>
+    </div>
+        </template>
+
+        <template if:false={firstScreen}>
+            <p class="heading">SELECT ADDRESS</p>
+            <hr class="line">
+
+            <!-- Sold To -->
+            <div>
+                <p class="sub-heading">Sold To</p>
+                <template if:false={noBillAddr}>
+                    <div class="table-container slds-p-around_small">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Select</th>
+                                    <th>Address</th>
+                                    
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="select">
+                                        <lightning-input 
+                                            type="radio" 
+                                            name="billing-address" 
+                                            readonly 
+                                            checked>
+                                        </lightning-input>
+                                    </td>
+                                    <td>{billAddress}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+                <template if:true={noBillAddr}>
+                    <p class="not-found">No Billing Address Found</p>
+                </template>
+            </div>
+
+            <hr class="line">
+
+            <!-- Ship To -->
+            <div>
+                <p class="sub-heading">Ship To</p>
+                <template if:false={noShipAddr}>
+                    <div class="table-container slds-p-around_small">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Select</th>
+                                    <th>Address</th>
+                                    <th>Address Source</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={shipAddresses} for:item="shipAddress">
+                                    <tr key={shipAddress.Id}>
+                                        <td class="select">
+                                            <lightning-input 
+                                                type="radio" 
+                                                name="address" 
+                                                data-id={shipAddress.Id}
+                                                onchange={handleSelect} 
+                                                checked={shipAddress.selected}>
+                                            </lightning-input>
+                                        </td>
+                                        <td>{shipAddress.address}</td>
+                                        <td>{shipAddress.source}</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+                <template if:true={noShipAddr}>
+                    <p class="not-found">No Shipping Address Found</p>
+                </template>
+            </div>
+
+            <hr class="line">
+
+            <!-- Footer -->
+            <div class="footer">
+                <button class="slds-button slds-button_outline-brand slds-m-horizontal_x-small slds-m-bottom_x-small" onclick={handleCancel}>Cancel</button>
+                <button class="slds-button slds-button_brand slds-m-horizontal_x-small slds-m-bottom_x-small" onclick={handleNext} disabled={isNextDisabled}>Next</button>
+            </div>
+        </template>
+    </div>
+</template>

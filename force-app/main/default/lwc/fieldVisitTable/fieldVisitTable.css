@@ -1,0 +1,38 @@
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow-x: auto;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #6CA1E9;
+    color: white;
+    font-weight: 500;
+}
+
+.table-header {
+    background-color: #6CA1E9;
+    font-weight: 600;
+    border-radius: 5px;
+    line-height: 0.9rem;
+}
+
+.row-card {
+    border-bottom: 1px solid #e5e5e5;
+    margin: 0;
+    box-shadow: none;
+}
+
+.row-card > div {
+    line-height: 1.8rem;
+    font-size: 0.9rem;
+}

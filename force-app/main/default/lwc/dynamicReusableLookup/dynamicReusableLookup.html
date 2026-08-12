@@ -1,0 +1,32 @@
+<template>
+    <!-- <div class="slds-form-element slds-lookup " onmouseleave={handleBlur}>  -->
+        <template if:true={required}><span style="color: #ba0517;">* </span></template>
+        <label class="">{label}</label>
+        <div class="slds-form-element__control">
+            <div class="slds-input-has-icon slds-input-has-icon_right">
+                <input type="text" class="slds-input custom-input" value={searchKeyword} oninput={handleKeyChange} onclick={handleFocus} onkeydown={handleKeyDown}/>
+                <lightning-icon icon-name="utility:search" size="x-small" class="slds-input__icon slds-input__icon_right"> </lightning-icon>
+            </div>
+        </div>
+        <template if:true={showDropdown}>
+            <ul class="slds-listbox slds-listbox_vertical slds-dropdown slds-dropdown_fluid custom-dropdown">
+                <template for:each={computedSearchResults} for:item="record">
+                    <li key={record.key} class="slds-listbox__item custom-dropdown-item" data-id={record.key} data-label={record.label} onclick={handleSelect}> <span>{record.label}</span>
+                    </li>
+                </template>
+                <template if:true={noResults}>
+                    <li class="slds-listbox__item custom-dropdown-item">
+                        <span>No Records Found...</span>
+                    </li>
+                </template>
+            </ul>
+        </template>
+        <div class="slds-pill_container slds-m-top_x-small" style="border: none;">
+            <template for:each={computedSelectedRecords} for:item="record">
+                <lightning-pill key={record.key} label={record.label} name={record.key} onremove={handleRemove} class="slds-m-around_xx-small">
+                    <lightning-icon icon-name={record.icon} size="x-small" slot="media"> </lightning-icon>
+                </lightning-pill>
+            </template>
+        </div>        
+    <!-- </div> -->
+</template>

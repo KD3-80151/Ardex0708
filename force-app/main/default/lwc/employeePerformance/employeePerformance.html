@@ -1,0 +1,172 @@
+<template>
+    <div class="ep-container">
+        <div class="ep-kpi-row">
+            <template for:each={summaryCards} for:item="card">
+                <div key={card.key} class={card.cls}>
+                    <div class="ep-kpi-icon"><lightning-icon icon-name={card.icon} size="small" variant="inverse"></lightning-icon></div>
+                    <div class="ep-kpi-text">
+                        <span class="ep-kpi-value">{card.value}</span>
+                        <span class="ep-kpi-label">{card.label}</span>
+                        <span class="ep-kpi-hint">{card.hint}</span>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <div class="ep-filters">
+            <div class="ep-filter-fields">
+                <div class="pwm-filter-field ep-ff">
+                    <label class="pwm-flabel pwm-flabel-a"><lightning-icon icon-name="utility:event" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Report Year</span></label>
+                    <lightning-combobox variant="label-hidden" value={selectedReportYear} options={yearOptions} onchange={handleReportYearChange}></lightning-combobox>
+                </div>
+                <div class="pwm-filter-field ep-ff">
+                    <label class="pwm-flabel pwm-flabel-b"><lightning-icon icon-name="utility:clock" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Baseline Year</span></label>
+                    <lightning-combobox variant="label-hidden" value={selectedBaselineYear} options={yearOptions} onchange={handleBaselineYearChange}></lightning-combobox>
+                </div>
+                <div class="pwm-filter-field ep-ff">
+                    <label class="pwm-flabel pwm-flabel-c"><lightning-icon icon-name="utility:search" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Employee</span></label>
+                    <lightning-input type="search" variant="label-hidden" placeholder="Employee name…" value={nameInput} onchange={handleNameInput} oncommit={handleSearch}></lightning-input>
+                </div>
+                <div class="pwm-filter-field ep-ff ep-dd">
+                    <label class="pwm-flabel pwm-flabel-region"><lightning-icon icon-name="utility:world" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Region</span></label>
+                    <button type="button" class={regionBtnClass} onclick={toggleRegion}>
+                        <span class="ep-dd-btn-label">{regionButtonLabel}</span>
+                        <lightning-icon icon-name="utility:chevrondown" size="xx-small" class="ep-dd-caret"></lightning-icon>
+                    </button>
+                    <template if:true={regionOpen}>
+                        <div class="ep-dd-panel" onclick={stopDd}>
+                            <div class="ep-dd-search"><lightning-input type="search" variant="label-hidden" placeholder="Search region…" value={regionQuery} onchange={handleRegionSearch} oninput={handleRegionSearch}></lightning-input></div>
+                            <ul class="ep-dd-list">
+                                <li class="ep-dd-item ep-dd-item-all" onclick={clearRegion}>All Regions</li>
+                                <template for:each={filteredRegionOptions} for:item="opt">
+                                    <li key={opt.value} class={opt.itemClass} data-value={opt.value} onclick={selectRegion}>{opt.label}</li>
+                                </template>
+                                <template if:true={regionEmpty}><li class="ep-dd-empty">No matches</li></template>
+                            </ul>
+                        </div>
+                    </template>
+                </div>
+                <div class="pwm-filter-field ep-ff ep-dd">
+                    <label class="pwm-flabel pwm-flabel-branch"><lightning-icon icon-name="utility:office" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Branch</span></label>
+                    <button type="button" class={branchBtnClass} onclick={toggleBranch}>
+                        <span class="ep-dd-btn-label">{branchButtonLabel}</span>
+                        <lightning-icon icon-name="utility:chevrondown" size="xx-small" class="ep-dd-caret"></lightning-icon>
+                    </button>
+                    <template if:true={branchOpen}>
+                        <div class="ep-dd-panel" onclick={stopDd}>
+                            <div class="ep-dd-search"><lightning-input type="search" variant="label-hidden" placeholder="Search branch…" value={branchQuery} onchange={handleBranchSearch} oninput={handleBranchSearch}></lightning-input></div>
+                            <ul class="ep-dd-list">
+                                <li class="ep-dd-item ep-dd-item-all" onclick={clearBranch}>All Branches</li>
+                                <template for:each={filteredBranchOptions} for:item="opt">
+                                    <li key={opt.value} class={opt.itemClass} data-value={opt.value} onclick={selectBranch}>{opt.label}</li>
+                                </template>
+                                <template if:true={branchEmpty}><li class="ep-dd-empty">No matches</li></template>
+                            </ul>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            <div class="pwm-filter-actions ep-filter-actions">
+                <button class="pwm-search-btn" onclick={handleSearch}><lightning-icon icon-name="utility:search" size="xx-small" variant="inverse" class="pwm-btn-icon"></lightning-icon><span>Search</span></button>
+                <button class="pwm-clear-btn" onclick={handleClear}><lightning-icon icon-name="utility:close" size="xx-small" class="pwm-btn-icon"></lightning-icon><span>Clear</span></button>
+                <button class="ep-export-btn" onclick={handleExport} disabled={disableExport}><lightning-icon icon-name="utility:download" size="xx-small" variant="inverse" class="pwm-btn-icon"></lightning-icon><span>{exportLabel}</span></button>
+                <lightning-button-icon icon-name="utility:refresh" variant="border-filled" alternative-text="Refresh" title="Refresh" onclick={handleRefresh} disabled={isLoading} class="ep-refresh"></lightning-button-icon>
+            </div>
+        </div>
+
+        <template if:true={isLoading}><div class="ep-spinner"><lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner></div></template>
+        <template if:true={errorMessage}><div class="slds-p-around_medium"><div class="slds-notify slds-notify_alert slds-alert_error" role="alert"><lightning-icon icon-name="utility:error" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon><span>{errorMessage}</span></div></div></template>
+
+        <template if:true={hasRows}>
+            <div class="ep-table-scroll">
+                <table class="ep-table">
+                    <thead>
+                        <tr class="ep-title-row">
+                            <th class="ep-id-group" colspan={idGroupColspan} scope="colgroup">Employee Performance</th>
+                            <template for:each={divisionGroups} for:item="dg">
+                                <th key={dg.key} class={dg.groupClass} colspan={divGroupColspan} scope="colgroup">{dg.label}</th>
+                            </template>
+                            <th class="ep-gtot" colspan="3" scope="colgroup">Total</th>
+                        </tr>
+                        <tr class="ep-subhead-row">
+                            <th class="ep-sticky ep-col-sno"><div class="ep-th"><span class="ep-l">S.No.</span></div></th>
+                            <th class="ep-sticky ep-col-emp"><div class="ep-th"><span class="ep-l">Employee</span></div></th>
+                            <th><div class="ep-th"><span class="ep-l">Emp Code</span></div></th>
+                            <th><div class="ep-th"><span class="ep-l">Region</span></div></th>
+                            <th><div class="ep-th"><span class="ep-l">Branch</span></div></th>
+                            <th><div class="ep-th"><span class="ep-l">SG Code</span></div></th>
+                            <th><div class="ep-th"><span class="ep-l">SG Name</span></div></th>
+                            <th><div class="ep-th"><span class="ep-l">Segment</span></div></th>
+                            <th class="ep-budget-head"><div class="ep-th ep-th-center"><span class="ep-l">{budgetLabel}</span></div></th>
+                            <template for:each={divisionGroups} for:item="dg">
+                                <template for:each={dg.subHeaders} for:item="sh">
+                                    <th key={sh.key} class={sh.cls}><div class="ep-th ep-th-center"><span class="ep-l">{sh.label}</span></div></th>
+                                </template>
+                            </template>
+                            <th class="ep-total-head"><div class="ep-th ep-th-center"><span class="ep-l">{grandTotalLabel}</span></div></th>
+                            <th class="ep-total-head"><div class="ep-th ep-th-center"><span class="ep-l">Avg. Sales/PM</span></div></th>
+                            <th class="ep-ach-head"><div class="ep-th ep-th-center"><span class="ep-l">Achieved %</span></div></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rows} for:item="row">
+                            <tr key={row.key} class="ep-body-row">
+                                <td class="ep-sticky ep-col-sno">{row.serial}</td>
+                                <td class="ep-sticky ep-col-emp ep-emp">{row.employeeName}</td>
+                                <td class="ep-code">{row.empCode}</td>
+                                <td>{row.region}</td>
+                                <td class="ep-branch">{row.branch}</td>
+                                <td>{row.sgCode}</td>
+                                <td>{row.sgName}</td>
+                                <td>{row.segment}</td>
+                                <td class="ep-num ep-budget">{row.budgetAvg}</td>
+                                <template for:each={row.flatCells} for:item="mc"><td key={mc.key} class={mc.cls}>{mc.value}</td></template>
+                                <td class="ep-num ep-total">{row.total}</td>
+                                <td class="ep-num ep-total">{row.avgSalesPM}</td>
+                                <td class="ep-ach">
+                                    <template if:true={row.isPill}><span class={row.achClass}>{row.achieved}</span></template>
+                                    <template if:false={row.isPill}>{row.achieved}</template>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+
+            <template if:true={showPagination}>
+                <div class="pwm-pagination">
+                    <div class="pwm-page-info">{pageInfo}</div>
+                    <div class="pwm-page-controls">
+                        <div class="pwm-page-size"><span class="pwm-rows-label">Rows</span>
+                            <lightning-combobox variant="label-hidden" label="Rows per page" value={pageSize} options={pageSizeOptions} onchange={handlePageSizeChange} dropdown-alignment="auto" class="pwm-rows-combo"></lightning-combobox>
+                        </div>
+                        <div class="pwm-pager">
+                            <button class="pwm-nav-btn" onclick={goFirst} disabled={disablePrev} title="First">«</button>
+                            <button class="pwm-nav-btn" onclick={goPrev} disabled={disablePrev} title="Previous">‹</button>
+                            <template for:each={pageWindow} for:item="pg">
+                                <template if:true={pg.isGap}><span key={pg.key} class="pwm-page-gap">…</span></template>
+                                <template if:false={pg.isGap}><button key={pg.key} class={pg.btnClass} data-page={pg.number} onclick={handlePageClick}>{pg.number}</button></template>
+                            </template>
+                            <button class="pwm-nav-btn" onclick={goNext} disabled={disableNext} title="Next">›</button>
+                            <button class="pwm-nav-btn" onclick={goLast} disabled={disableNext} title="Last">»</button>
+                        </div>
+                        <div class="pwm-goto"><span class="pwm-goto-label">Go to</span>
+                            <lightning-input type="number" variant="label-hidden" min="1" max={totalPages} value={goToValue} placeholder="#" class="pwm-goto-input" onchange={handleGoToInput} oncommit={handleGoToCommit}></lightning-input>
+                            <button class="pwm-nav-btn pwm-goto-btn" onclick={handleGoToCommit}>Go</button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </template>
+
+        <template if:true={showEmpty}>
+            <div class="ep-empty slds-p-around_xx-large slds-align_absolute-center">
+                <div class="slds-text-align_center">
+                    <lightning-icon icon-name="utility:user" size="large" class="slds-m-bottom_small"></lightning-icon>
+                    <p class="slds-text-heading_small">No employee performance for {selectedReportYear}</p>
+                    <p class="slds-text-body_small">Try a different Report Year or clear the filters.</p>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

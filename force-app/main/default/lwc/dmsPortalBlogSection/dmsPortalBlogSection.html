@@ -1,0 +1,69 @@
+<template>
+    <template if:false={isLoading}>
+        <template if:false={showDetails}>
+            <div>
+                <p class="heading">Blogs</p>
+                <template if:true={hasBlogs}>
+                <div class="row g-3">
+                    <template for:each={blogs} for:item="blog">
+                        <div class="col-12 col-md-6 col-lg-3"  key={blog.id}>
+                            <div class="blog-card">
+                                <img src={blog.blogImage} class="blog-image" alt={blog.Title__c} />
+                                <div class="blog-content">
+                                    <div>
+                                        <p class="blog-title">{blog.Title__c}</p>
+                                        <p class="blog-summary"><lightning-formatted-rich-text value={blog.subDescription}></lightning-formatted-rich-text></p>
+                                    </div>
+                                    <div class="read-more" onclick={handleReadMore} data-id={blog.Id}>READ MORE</div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+        </template>
+         <template if:false={hasBlogs}>
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <h3 class="card-title" style="font-weight: bolder;">No Blogs Available</h3>
+                            <p class="card-text">Currently, there are no blogs published. Please check back later.</p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <template if:true={showDetails}>
+            <div>
+                <div class="d-flex">
+                    <button class="back-button" onclick={handleBack}><lightning-icon icon-name="utility:chevronleft" size="small" alternative-text="Back"></lightning-icon></button>
+                    <p class="heading-blue">{selectedBlog.Title__c}</p>
+                </div>
+                <hr>
+                <p class="published-date">Published On : {selectedBlog.date} </p>
+                <hr>
+                <img src={selectedBlog.blogImage} class="main-image" alt={selectedBlog.Title__c} />
+                <p class="blog-paragraph"><lightning-formatted-rich-text value={selectedBlog.Description__c}></lightning-formatted-rich-text></p>
+
+                <!--<p>Why Inventory Management Matters?</p>
+                <p>{selectedBlog.reason}</p>
+                <ul>
+                    <template for:each={selectedBlog.points} for:item="point">
+                        <li key={point}>🔵 {point}</li>
+                    </template>
+                </ul>
+                <p>{selectedBlog.solution}</p>
+
+                <p>Key Features of Ardex Endura Inventory Management</p>
+                <p>{selectedBlog.features}</p> -->
+            </div>
+        </template>
+    </template>
+    <template if:true={isLoading}>
+        <div class="modal fade show d-block add-to-cart" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-dialog-centered justify-content-center" role="document">
+                <span class="loader"></span>
+            </div>
+        </div>
+            <div class="modal-backdrop fade show"></div>
+    </template>
+</template>

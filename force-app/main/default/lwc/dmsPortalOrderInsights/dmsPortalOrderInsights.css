@@ -1,0 +1,79 @@
+.main-container .card-container {
+    gap: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+  
+}
+
+.main-container .card-container .grey-card {
+    background: #F4F4F4;
+    width: 47%;
+    margin: 1rem 0 0 0;
+    padding: 1.5rem 1rem;
+    -moz-border-radius: 0.5rem;
+    -webkit-border-radius: 0.5rem;
+    border-radius: 0.5rem;
+    text-align: center;
+}
+
+.main-container .card-container .grey-card .card-value {
+    color: #1A1A1A;
+    font-size: 2rem;
+    line-height: 2.5rem;
+    font-weight: 500;
+    overflow-wrap: break-word;
+}
+
+.main-container .card-container .grey-card .card-label {
+    color: #1A1A1A;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    margin: 0.5rem 0 0 0;
+}
+
+.grey-section {
+    background: #F4F4F4;
+    width: 100%;
+    height: 100%;
+    padding: 1.5rem;
+    position: relative;
+    -moz-border-radius: 0.5rem;
+    -webkit-border-radius: 0.5rem;
+    border-radius: 0.5rem;
+}
+
+.grey-section .title {
+    color: #1A1A1A;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    margin: 0 0 1rem 0;
+}
+
+@media only screen and (min-width: 768px) {
+    .main-container .card-container {
+        flex-wrap: nowrap;
+    }
+
+    .main-container .card-container .grey-card {
+        width: 25%;
+        padding: 1.5rem;
+    }
+
+    .main-container .card-container .grey-card .card-value {
+        font-size: 2.25rem;
+        line-height: 3.375rem;
+        overflow-wrap: break-word;
+    }
+}
+.chart-container {
+    position: relative;
+    height: 280px;      /* Add this — critical! */
+    width: 100%;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}

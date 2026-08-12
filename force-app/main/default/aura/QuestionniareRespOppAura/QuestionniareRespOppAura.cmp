@@ -1,0 +1,8 @@
+<aura:component
+    implements="force:lightningQuickAction"
+    access="global">
+ 
+    <c:questionnaireMasterAndResp
+        oncloseaction="{!c.handleClose}" />
+ 
+</aura:component>

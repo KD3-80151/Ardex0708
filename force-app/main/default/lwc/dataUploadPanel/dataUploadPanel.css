@@ -1,0 +1,72 @@
+.du-panel { padding: 1.25rem 1.5rem; }
+
+.du-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.du-title { font-size: 1.35rem; font-weight: 700; color: #1b2a4a; margin: 0; }
+.du-sub { font-size: 0.85rem; color: #7a869a; margin: 0.15rem 0 0; }
+.du-head-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+.du-btn { display: inline-flex; align-items: center; gap: 0.4rem; height: 2.4rem; padding: 0 1rem;
+    border-radius: 0.55rem; font-weight: 600; font-size: 0.85rem; cursor: pointer; border: 1px solid transparent; }
+.du-btn-ic { margin-top: -1px; }
+.du-btn-light { background: #fff; color: #2b3a5c; border-color: #d7dceb; }
+.du-btn-light:hover { background: #f4f6fb; }
+.du-btn-primary { background: #1b2a4a; color: #fff; }
+.du-btn-primary:hover:not(:disabled) { background: #26365c; }
+.du-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.du-file-input { display: none; }
+
+.du-drop { margin: 1.1rem 0; border: 2px dashed #cdd5e6; border-radius: 0.8rem; background: #fafbfe;
+    padding: 2rem 1rem; text-align: center; cursor: pointer; transition: all 0.15s ease; }
+.du-drop:hover, .du-drop-over { border-color: #4c6ef5; background: #f2f5ff; }
+.du-drop-icon { color: #8b97b3; }
+.du-drop-title { margin-top: 0.6rem; font-weight: 700; color: #35415c; }
+.du-drop-sub { font-size: 0.78rem; color: #97a1b8; margin-top: 0.15rem; }
+
+.du-banner { display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 0.9rem; border-radius: 0.5rem;
+    font-size: 0.85rem; font-weight: 600; margin: 0.5rem 0 0.9rem; }
+.du-banner-ic { margin-top: -1px; }
+.du-banner-ok { background: #e6f7ed; color: #1b7a43; border: 1px solid #a9e0bf; }
+.du-banner-err { background: #fdecec; color: #b42318; border: 1px solid #f4b5ad; }
+
+.du-section-title { font-size: 0.95rem; font-weight: 700; color: #35415c; margin: 1.2rem 0 0.5rem;
+    padding-bottom: 0.35rem; border-bottom: 2px solid #eef1f6; }
+
+.du-table-wrap { overflow-x: auto; border: 1px solid #e5e9f2; border-radius: 0.6rem; }
+.du-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+.du-th { background: #1b2a4a; color: #fff; text-align: left; padding: 0.6rem 0.8rem; font-weight: 600;
+    white-space: nowrap; }
+.du-th-sno { width: 3.5rem; }
+.du-td { padding: 0.55rem 0.8rem; border-bottom: 1px solid #eef1f6; color: #2b3a5c; }
+.du-td-sno { color: #97a1b8; }
+.du-td-msg { color: #b42318; font-size: 0.8rem; }
+.du-row:nth-child(even) .du-td { background: #fbfcfe; }
+.du-row-ok .du-td { background: #edfaf1 !important; }
+.du-row-err .du-td { background: #fdecec !important; }
+
+.du-badge { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 0.35rem; font-size: 0.72rem; font-weight: 700; }
+.du-badge-ok { background: #1b7a43; color: #fff; }
+.du-badge-err { background: #b42318; color: #fff; }
+
+.du-loading { padding: 1rem; text-align: center; }
+
+.du-pager { display: flex; align-items: center; justify-content: space-between; margin-top: 0.7rem; }
+.du-page-info { font-size: 0.82rem; color: #7a869a; }
+.du-page-btns { display: flex; gap: 0.3rem; }
+.du-nav { width: 2rem; height: 2rem; border-radius: 0.4rem; border: 1px solid #d7dceb; background: #fff;
+    color: #2b3a5c; cursor: pointer; font-size: 1rem; }
+.du-nav:hover:not(:disabled) { background: #f4f6fb; }
+.du-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* numbered pagination + save */
+.du-page { min-width: 2rem; height: 2rem; padding: 0 0.4rem; border-radius: 0.4rem; border: 1px solid #d7dceb;
+    background: #fff; color: #2b3a5c; cursor: pointer; font-size: 0.82rem; font-weight: 600; }
+.du-page:hover { background: #f4f6fb; }
+.du-page-active { background: #1b2a4a; color: #fff; border-color: #1b2a4a; }
+.du-page-gap { padding: 0 0.3rem; color: #97a1b8; align-self: center; }
+.du-banner-info { background: #eaf1ff; color: #234a8a; border: 1px solid #b6cdf5; }
+.du-save-row { display: flex; justify-content: flex-end; margin-top: 0.9rem; }
+.du-save-btn { height: 2.5rem; padding: 0 1.6rem; font-size: 0.9rem; }
+.du-existing-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.du-filter { min-width: 16rem; flex: 0 1 22rem; }
+.du-filter-input { width: 100%; }

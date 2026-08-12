@@ -1,0 +1,273 @@
+<template>
+    <div class="mainDivTravelInsights">
+        <h1 class="travelName">Scheduler Insights</h1>
+
+        <div style="width: 100%;">
+            <c-travel-insights-monthbar is-desktop={isDesktop} onselectedmonth={handleSelectedMonth}>
+            </c-travel-insights-monthbar>
+        </div>
+
+        <div class="wrapper">
+            <div class="header-wrapper">
+                <template if:true={hasBeatPlanData}>
+                    <div class="card-header">
+                        <div class="title-section">
+                            <h2 class="travelInsightName">{beatPlanName}</h2>
+                            <!-- <template if:true={isDesktop}>
+                                <span class="slds-p-right_xx-large createdOn">Created On:
+                                    {schedulerInsightData.createdDate}</span>
+                                <span class="slds-p-left_xx-large createdOn">Approved By:
+                                    {schedulerInsightData.approvedBy}</span>
+                            </template>
+                            <template if:false={isDesktop}>
+                                <div class="createdOn">Created On: {schedulerInsightData.createdDate}</div>
+                                <div class="slds-p-top_xx-small slds-p-bottom_x-small createdOn">Approved By:
+                                    {schedulerInsightData.approvedBy}</div>
+                            </template> -->
+                        </div>
+                        <!-- <div class="status-section">
+                            <div class={schedulerInsightData.approvalButtonClass}>
+                                <div class="icon-wrapper">
+                                    <lightning-icon icon-name={schedulerInsightData.iconName}
+                                        alternative-text="Approved" size="x-small" class="check-icon">
+                                    </lightning-icon>
+                                </div>
+                                <span class="text">{schedulerInsightData.approvalStatus}</span>
+                            </div>
+                        </div> -->
+                    </div>
+                </template>
+                <template if:false={hasBeatPlanData}>
+                    <div class="slds-col slds-size_1-of-1 card-header">
+                        <span class="noBeatText">No Beat Plan Available for {formattedMonth}</span>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 bgWhite slds-align_absolute-center">
+                        <img src={noBeatPlanImg} alt="No Beat Plan" class="no-beat-plan-image" />
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <template if:true={hasBeatPlanData}>
+            <div class="slds-p-bottom_small">
+            <div class="dashboard">
+                <template if:true={isDesktop}>
+                    <div class="formattedMonth formattedMonthWidth">{formattedMonth}</div>
+                </template>
+                <template for:each={kpiList} for:item="item">
+                    <c-kpi-donut key={item.id} label={item.label} value={item.value} total={item.total}
+                        bg-color={item.bgColor}></c-kpi-donut>
+                </template>
+            </div>
+        </div>
+            <!-- Tabs -->
+            <div class="slds-tabs_default slds-m-bottom_medium">
+                <!-- <div class="slds-tabs_default">
+                <ul class="slds-tabs_default__nav" role="tablist">
+                    <template for:each={tabs} for:item="tab">
+                        <li key={tab.id} class={tab.class} role="presentation">
+                            <a class="slds-tabs_default__link"
+                               name={tab.label}
+                               onclick={handleSelect}
+                               role="tab"
+                               tabindex="0">
+                                {tab.label}
+                            </a>
+                        </li>
+                    </template>
+                </ul>
+        
+                
+                <template if:true={showBeatStatus}>
+                    <div class="slds-tabs_default__content slds-show" role="tabpanel">
+                        
+                    </div>
+                </template>
+        
+                <template if:true={showVisits}>
+                    <div class="slds-tabs_default__content slds-show" role="tabpanel">
+                        
+                    </div>
+                </template>
+        
+                <template if:true={showMeetings}>
+                    <div class="slds-tabs_default__content slds-show" role="tabpanel">
+                       
+                    </div>
+                </template>
+            </div> -->
+
+
+                <lightning-tabset>
+                    <lightning-tab label="Visits" value="tab1" onactive={handleTabChange}>
+
+                    </lightning-tab>
+                    <lightning-tab label="Activities" value="tab2" onactive={handleTabChange}>
+
+                    </lightning-tab>
+                </lightning-tabset>
+            </div>
+
+            <!-- Table -->
+            <template if:true={isDesktop}>
+                <template if:true={showVisits}>
+                    <template if:true={hasBeatPlanData}>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Client Name</th>
+                                        <th>Visit DateTime</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>Travelled Distance</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={paginatedTravelInsightsRecs} for:item="row">
+                                        <tr key={row.Id}>
+                                            <td>{row.SNo}</td>
+                                            <td>{row.ClientName}</td>
+                                            <td>{row.Visit_Date_Time__c }</td>
+
+                                            <td class="status-pill-table">
+                                                <span style={row.bgColor}
+                                                    class="slds-badge slds-p-horizontal_small slds-theme_alert-texture">
+                                                    {row.Visit_Type__c}
+                                                </span>
+
+                                            </td>
+                                            <td class="status-pill-table">
+                                                <span style={row.statusBgColor}
+                                                    class="slds-badge slds-p-horizontal_small slds-theme_alert-texture">
+                                                    {row.Visit_Status__c}
+                                                </span>
+
+                                            </td>
+
+                                            <td>{row.Travelled_Distance__c}</td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="slds-align_absolute-center slds-m-top_large">
+                            <c-custom-pagination-comp class="jobPagination" list={visitList}
+                                onpagechanged={jobPaginationCallback}>
+                            </c-custom-pagination-comp>
+                        </div>
+                    </template>
+                    <template if:false={hasBeatPlanData}>
+                        <strong class="slds-align_absolute-center">No Visit Records Found To {formattedMonth} Month
+                        </strong>
+                    </template>
+
+                </template>
+                <template if:false={showVisits}>
+                    <template if:true={hasTasks}>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Client Name</th>
+                                        <th>Subject</th>
+                                        <th>Status</th>
+                                        <th>Visit Name</th>
+                                        <th>Closed Date</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={paginatedTravelInsightsRecs} for:item="row">
+                                        <tr key={row.id}>
+                                            <td>{row.SNo}</td>
+                                            <td>{row.ClientName}</td>
+                                            <td>{row.Subject}</td>
+                                            <td class="status-pill-table">
+                                                <span style={row.statusBgColor}
+                                                    class="slds-badge slds-p-horizontal_small slds-theme_alert-texture">
+                                                    {row.Status}
+                                                </span>
+                                            </td>
+                                            <td if:true={row.What}>{row.What.Name}</td>
+                                            <td>{row.ActivityDate}</td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="slds-align_absolute-center slds-m-top_large">
+                            <c-custom-pagination-comp class="jobPagination" list={taskList}
+                                onpagechanged={jobPaginationCallback}>
+                            </c-custom-pagination-comp>
+                        </div>
+                    </template>
+                    <template if:false={hasTasks}>
+                        <strong class="slds-align_absolute-center">No Activity Records Found To {formattedMonth} Month
+                        </strong>
+                    </template>
+                </template>
+
+            </template>
+            <template if:false={isDesktop}>
+                <template if:true={showVisits}>
+                    <template if:true={hasBeatPlanData}>
+                        <template for:each={paginatedTravelInsightsRecs} for:item="item">
+                            <div key={item.slNo} class="card">
+                                <div><strong>Client Name:</strong> {item.ClientName}</div>
+                                <div><strong>Visit DateTime:</strong> {item.Visit_Date_Time__c}</div>
+                                <div><strong>Type: </strong> <span style={item.bgColor}
+                                        class="slds-badge slds-p-horizontal_small slds-theme_alert-texture status-pill-table">{item.Visit_Type__c}</span>
+                                </div>
+                                <div><strong>Status: </strong><span style={item.statusBgColor}
+                                        class="slds-badge slds-p-horizontal_small slds-theme_alert-texture status-pill-table">{item.Visit_Status__c}</span>
+                                </div>
+                                <div><strong>Travelled Distance: </strong>{item.Travelled_Distance__c}</div>
+                            </div>
+
+                        </template>
+                        <div class="slds-align_absolute-center slds-m-top_large">
+                            <c-custom-pagination-comp class="jobPagination" list={visitList}
+                                onpagechanged={jobPaginationCallback}>
+                            </c-custom-pagination-comp>
+                        </div>
+                    </template>
+                    <template if:false={hasBeatPlanData}>
+                        <strong class="slds-align_absolute-center">No Visit Records Found To {formattedMonth} Month
+                        </strong>
+                    </template>
+                </template>
+                <template if:false={showVisits}>
+                    <template if:true={hasTasks}>
+                        <template for:each={paginatedTravelInsightsRecs} for:item="item">
+                            <div key={item.slNo} class="card">
+                                <div><strong>Client Name: </strong>{item.ClientName}</div>
+                                <div><strong>Subject: </strong>{item.Subject}</div>
+                                <div><strong>Status: </strong><span style={item.statusBgColor}
+                                        class="slds-badge slds-p-horizontal_small slds-theme_alert-texture status-pill-table">{item.Status}</span>
+                                </div>
+                                <div if:true={item.What}><strong>Visit Name:</strong> {item.What.Name}</div>
+                                <div><strong>Closed Date: </strong>{item.ActivityDate}</div>
+                            </div>
+                        </template>
+                        <div class="slds-align_absolute-center slds-m-top_large">
+                            <c-custom-pagination-comp class="jobPagination" list={taskList}
+                                onpagechanged={jobPaginationCallback}>
+                            </c-custom-pagination-comp>
+                        </div>
+                    </template>
+                    <template if:false={hasTasks}>
+                        <strong class="slds-align_absolute-center">No Activity Records Found To {formattedMonth} Month
+                        </strong>
+                    </template>
+                </template>
+            </template>
+        </template>
+
+
+    </div>
+</template>

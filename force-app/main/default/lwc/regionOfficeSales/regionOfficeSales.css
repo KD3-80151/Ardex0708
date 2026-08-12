@@ -1,0 +1,99 @@
+.ros-container {
+    --ros-navy: #1b2a6b;
+    --ros-border: #e3e8f4;
+    font-family: 'Avenir Next', 'Avenir', 'Segoe UI', 'Trebuchet MS', Roboto, system-ui, sans-serif;
+    padding: 1.5rem 1.75rem;
+}
+
+/* KPI cards */
+.ros-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
+.ros-kpi { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; border-radius: 0.9rem; color: #2b2f38; border: 1px solid #e6ebf5; box-shadow: 0 3px 10px rgba(27,42,107,0.07); }
+.ros-kpi-icon { display: flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem; border-radius: 0.7rem; flex: 0 0 auto; }
+.ros-kpi-text { display: flex; flex-direction: column; line-height: 1.15; }
+.ros-kpi-value { font-size: 1.3rem; font-weight: 700; }
+.ros-kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; font-weight: 700; }
+.ros-kpi-hint { font-size: 0.64rem; color: #9aa2b3; font-style: italic; }
+.ros-kpi-ov { background: linear-gradient(135deg,#f2ecff,#faf7ff); } .ros-kpi-ov .ros-kpi-icon { background: #9775fa; } .ros-kpi-ov .ros-kpi-value { color: #6741d9; }
+.ros-kpi-ns { background: linear-gradient(135deg,#eafaef,#f6fdf8); } .ros-kpi-ns .ros-kpi-icon { background: #51cf66; } .ros-kpi-ns .ros-kpi-value { color: #2b8a3e; }
+.ros-kpi-rg { background: linear-gradient(135deg,#eef6ff,#f7fbff); } .ros-kpi-rg .ros-kpi-icon { background: #4dabf7; } .ros-kpi-rg .ros-kpi-value { color: #1971c2; }
+.ros-kpi-of { background: linear-gradient(135deg,#fff7e6,#fffdf6); } .ros-kpi-of .ros-kpi-icon { background: #f0a500; } .ros-kpi-of .ros-kpi-value { color: #b8860b; }
+
+/* filter bar */
+.pwm-filters { align-items: flex-end; background: linear-gradient(120deg,#eaf1ff,#f1e9ff 42%,#ffe9f4); border-radius: 1rem; margin: 0 0 1.5rem 0; padding: 1.15rem 1.25rem 1.25rem 1.35rem; box-shadow: 0 6px 18px rgba(76,63,158,0.14); border: 1px solid #e0d4fb; position: relative; overflow: visible; row-gap: 0.5rem; }
+.pwm-filters::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(180deg,#4c6ef5,#9775fa 50%,#f06595); border-radius: 1rem 0 0 1rem; }
+.pwm-filter-field { position: relative; }
+.pwm-flabel { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+.pwm-flabel-a { color: #1971c2; } .pwm-flabel-b { color: #7048e8; }
+.pwm-filter-actions { display: flex; align-items: flex-end; gap: 0.6rem; padding-bottom: 1px; }
+.pwm-clear-btn { display: inline-flex; align-items: center; gap: 0.4rem; height: 2.5rem; padding: 0 1.1rem;
+    border-radius: 0.6rem; font-weight: 700; font-size: 0.85rem; cursor: pointer; color: #ae3ec9;
+    background: #fff; border: 1.5px solid #eebefa; transition: all 0.14s ease; }
+.pwm-clear-btn:hover { background: #fdf4ff; }
+.pwm-btn-icon { margin-top: -1px; }
+.ros-refresh { align-self: flex-end; }
+
+/* Excel export button (green) */
+.ros-export-btn { align-self: flex-end; }
+.ros-export-btn ::part(button) {
+    background: linear-gradient(135deg, #2f9e44, #51cf66);
+    border-color: #2b8a3e;
+    color: #fff;
+}
+.ros-export-btn ::part(button):hover,
+.ros-export-btn ::part(button):focus { background: linear-gradient(135deg, #2b8a3e, #40c057); }
+.ros-export-btn ::part(button):disabled { background: #b7ddc0; border-color: #b7ddc0; color: #f4fbf6; }
+.ros-spinner { position: relative; min-height: 8rem; }
+
+/* table */
+.ros-table-scroll { overflow-x: auto; border: 1px solid var(--ros-border); border-radius: 0.85rem; box-shadow: 0 4px 16px rgba(27,42,107,0.08); }
+.ros-table { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; background: #fff; font-size: 0.86rem; }
+.ros-table th, .ros-table td { border-right: 1px solid var(--ros-border); border-bottom: 1px solid var(--ros-border); white-space: nowrap; padding: 0.55rem 0.8rem; }
+
+/* group header */
+.ros-title-row th { color: #fff; text-align: center; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 0.76rem; padding: 0.6rem 0.75rem; text-shadow: 0 1px 2px rgba(0,0,0,0.22); position: sticky; top: 0; z-index: 5; }
+.ros-fixed-group { background: linear-gradient(135deg,#141e4f,#2c3f9e); position: sticky; left: 0; z-index: 7; }
+.ros-total-group { background: linear-gradient(135deg,#b8860b,#f0a500); border-left: 3px solid #fff; }
+.ros-div-group { border-left: 3px solid #fff; }
+.ros-div-c0 { background: linear-gradient(135deg,#0b7285,#0ca678); } .ros-div-c1 { background: linear-gradient(135deg,#6741d9,#9775fa); }
+.ros-div-c2 { background: linear-gradient(135deg,#c2255c,#f06595); } .ros-div-c3 { background: linear-gradient(135deg,#e8590c,#ff922b); }
+.ros-div-c4 { background: linear-gradient(135deg,#1971c2,#4dabf7); } .ros-div-c5 { background: linear-gradient(135deg,#2f9e44,#69db7c); }
+
+/* sub header */
+.ros-subhead-row th { background: #ffffff; color: var(--ros-navy); text-align: left; vertical-align: top; font-size: 0.74rem; padding: 0.4rem 0.55rem; position: sticky; top: 2rem; z-index: 4; border-bottom: 3px solid #e3e8f4; }
+.ros-th, .ros-th-sub { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.1; min-width: 5.5rem; }
+.ros-num-head .ros-th-sub { align-items: center; min-width: 6.5rem; padding: 0.2rem 0.3rem; border-radius: 0.4rem; }
+.ros-l { font-weight: 700; font-size: 0.76rem; }
+.ros-h { font-size: 0.6rem; font-weight: 500; font-style: italic; color: #8a93ac; white-space: normal; }
+.ros-sub-total { background: #fff4d6; color: #8a5a00; } .ros-sub-total .ros-h { color: #a9781f; }
+.ros-sub-c0 { background: #e3faf3; color: #087f5b; } .ros-sub-c1 { background: #f0ebff; color: #5f3dc4; }
+.ros-sub-c2 { background: #ffdeeb; color: #a61e4d; } .ros-sub-c3 { background: #fff0e0; color: #d9480f; }
+.ros-sub-c4 { background: #e2f0ff; color: #1864ab; } .ros-sub-c5 { background: #e4fbe7; color: #2b8a3e; }
+.ros-sub-c0 .ros-h, .ros-sub-c1 .ros-h, .ros-sub-c2 .ros-h, .ros-sub-c3 .ros-h, .ros-sub-c4 .ros-h, .ros-sub-c5 .ros-h { color: inherit; opacity: 0.8; }
+
+/* body */
+.ros-body-row:nth-child(even) td { background: #f6f9ff; }
+.ros-body-row:hover td { background: #fff6df; }
+.ros-table td { color: #2c2f36; vertical-align: middle; }
+.ros-num { text-align: right; font-variant-numeric: tabular-nums; }
+.ros-region { font-weight: 600; color: #12203f; }
+.ros-total-cell { background: #fffbef; font-weight: 700; }
+.ros-body-row:hover .ros-total-cell { background: #fff2cc; }
+
+/* subtotal + grand rows */
+.ros-subtotal td { background: #eaf0ff !important; font-weight: 700; color: #1b2a6b; border-top: 2px solid #b9c6ef; }
+.ros-subtotal .ros-region { color: #1b2a6b; }
+.ros-grand td { background: linear-gradient(90deg,#1b2a6b,#3b3b98) !important; color: #fff !important; font-weight: 800; border-top: 2px solid #141e4f; }
+.ros-grand .ros-total-cell { background: transparent !important; color: #ffd43b !important; }
+
+/* sticky first cols */
+.ros-sticky { position: sticky; background: #fff; z-index: 2; }
+.ros-body-row:nth-child(even) .ros-sticky { background: #f6f9ff; }
+.ros-body-row:hover .ros-sticky { background: #fff6df; }
+.ros-subtotal .ros-sticky { background: #eaf0ff !important; }
+.ros-grand .ros-sticky { background: #1b2a6b !important; color: #fff !important; }
+.ros-subhead-row .ros-sticky { z-index: 6; background: #ffffff; }
+.ros-col-region { left: 0; min-width: 6rem; }
+.ros-col-office { left: 6rem; min-width: 11rem; white-space: normal; }
+.ros-col-city { left: 17rem; min-width: 8rem; white-space: normal; }
+
+.ros-empty { min-height: 12rem; color: #5c6270; }

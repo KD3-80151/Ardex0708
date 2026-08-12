@@ -1,0 +1,116 @@
+<template>
+    <div class="pgt-container">
+        <div class="pgt-kpi-row">
+            <template for:each={summaryCards} for:item="card">
+                <div key={card.key} class={card.cls}>
+                    <div class="pgt-kpi-icon"><lightning-icon icon-name={card.icon} size="small" variant="inverse"></lightning-icon></div>
+                    <div class="pgt-kpi-text">
+                        <span class="pgt-kpi-value">{card.value}</span>
+                        <span class="pgt-kpi-label">{card.label}</span>
+                        <span class="pgt-kpi-hint">{card.hint}</span>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <div class="slds-grid slds-gutters slds-wrap pwm-filters">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 pwm-filter-field">
+                <label class="pwm-flabel pwm-flabel-a"><lightning-icon icon-name="utility:date_input" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Fiscal Year</span></label>
+                <lightning-combobox variant="label-hidden" value={selectedFiscalYearId} options={fyOptions} onchange={handleFyChange}></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 pwm-filter-field">
+                <label class="pwm-flabel pwm-flabel-b"><lightning-icon icon-name="utility:event" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Month</span></label>
+                <lightning-combobox variant="label-hidden" value={selectedMonth} options={monthOptions} onchange={handleMonthChange}></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 pwm-filter-field">
+                <label class="pwm-flabel pwm-flabel-c"><lightning-icon icon-name="utility:search" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Sales User</span></label>
+                <lightning-input type="search" variant="label-hidden" placeholder="Sales user name…" value={nameInput} onchange={handleNameInput} oncommit={handleSearch}></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-1 pwm-filter-actions">
+                <button class="pwm-search-btn" onclick={handleSearch}><lightning-icon icon-name="utility:search" size="xx-small" variant="inverse" class="pwm-btn-icon"></lightning-icon><span>Search</span></button>
+                <button class="pwm-clear-btn" onclick={handleClear}><lightning-icon icon-name="utility:close" size="xx-small" class="pwm-btn-icon"></lightning-icon><span>Clear</span></button>
+                <button class="pgt-export-btn" onclick={handleExport} disabled={disableExport}><lightning-icon icon-name="utility:download" size="xx-small" variant="inverse" class="pwm-btn-icon"></lightning-icon><span>{exportLabel}</span></button>
+                <lightning-button-icon icon-name="utility:refresh" variant="border-filled" alternative-text="Refresh" title="Refresh" onclick={handleRefresh} disabled={isLoading} class="pgt-refresh"></lightning-button-icon>
+            </div>
+        </div>
+
+        <template if:true={isLoading}><div class="pgt-spinner"><lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner></div></template>
+        <template if:true={errorMessage}><div class="slds-p-around_medium"><div class="slds-notify slds-notify_alert slds-alert_error" role="alert"><lightning-icon icon-name="utility:error" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon><span>{errorMessage}</span></div></div></template>
+
+        <template if:true={hasRows}>
+            <div class="pgt-table-scroll">
+                <table class="pgt-table">
+                    <thead>
+                        <tr class="pgt-title-row">
+                            <th colspan="9" scope="colgroup">Product Group Sales vs Target · {selectedMonth} · {fyName}</th>
+                        </tr>
+                        <tr class="pgt-subhead-row">
+                            <th class="pgt-sticky pgt-col-sno"><div class="pgt-th"><span class="pgt-l">S.No.</span></div></th>
+                            <th class="pgt-sticky pgt-col-code"><div class="pgt-th"><span class="pgt-l">Sales User Code</span></div></th>
+                            <th><div class="pgt-th"><span class="pgt-l">Sales User Name</span></div></th>
+                            <th><div class="pgt-th"><span class="pgt-l">Branch</span></div></th>
+                            <th><div class="pgt-th"><span class="pgt-l">Region</span></div></th>
+                            <th><div class="pgt-th"><span class="pgt-l">Division Code</span></div></th>
+                            <th class="pgt-num-head"><div class="pgt-th"><span class="pgt-l">Sales Target</span></div></th>
+                            <th class="pgt-num-head"><div class="pgt-th"><span class="pgt-l">Actuals</span></div></th>
+                            <th class="pgt-num-head"><div class="pgt-th"><span class="pgt-l">% Achievement</span></div></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rows} for:item="row">
+                            <tr key={row.key} class="pgt-body-row">
+                                <td class="pgt-sticky pgt-col-sno">{row.serial}</td>
+                                <td class="pgt-sticky pgt-col-code">{row.salesUserCode}</td>
+                                <td class="pgt-name">{row.salesUserName}</td>
+                                <td class="pgt-branch">{row.branch}</td>
+                                <td>{row.region}</td>
+                                <td><span class="pgt-div-chip">{row.divisionCode}</span></td>
+                                <td class="pgt-num">{row.salesTarget}</td>
+                                <td class="pgt-num pgt-actual">{row.actuals}</td>
+                                <td class="pgt-ach">
+                                    <template if:true={row.isPill}><span class={row.achClass}>{row.achievement}</span></template>
+                                    <template if:false={row.isPill}>{row.achievement}</template>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+
+            <template if:true={showPagination}>
+                <div class="pwm-pagination">
+                    <div class="pwm-page-info">{pageInfo}</div>
+                    <div class="pwm-page-controls">
+                        <div class="pwm-page-size"><span class="pwm-rows-label">Rows</span>
+                            <lightning-combobox variant="label-hidden" label="Rows per page" value={pageSize} options={pageSizeOptions} onchange={handlePageSizeChange} dropdown-alignment="auto" class="pwm-rows-combo"></lightning-combobox>
+                        </div>
+                        <div class="pwm-pager">
+                            <button class="pwm-nav-btn" onclick={goFirst} disabled={disablePrev} title="First">«</button>
+                            <button class="pwm-nav-btn" onclick={goPrev} disabled={disablePrev} title="Previous">‹</button>
+                            <template for:each={pageWindow} for:item="pg">
+                                <template if:true={pg.isGap}><span key={pg.key} class="pwm-page-gap">…</span></template>
+                                <template if:false={pg.isGap}><button key={pg.key} class={pg.btnClass} data-page={pg.number} onclick={handlePageClick}>{pg.number}</button></template>
+                            </template>
+                            <button class="pwm-nav-btn" onclick={goNext} disabled={disableNext} title="Next">›</button>
+                            <button class="pwm-nav-btn" onclick={goLast} disabled={disableNext} title="Last">»</button>
+                        </div>
+                        <div class="pwm-goto"><span class="pwm-goto-label">Go to</span>
+                            <lightning-input type="number" variant="label-hidden" min="1" max={totalPages} value={goToValue} placeholder="#" class="pwm-goto-input" onchange={handleGoToInput} oncommit={handleGoToCommit}></lightning-input>
+                            <button class="pwm-nav-btn pwm-goto-btn" onclick={handleGoToCommit}>Go</button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </template>
+
+        <template if:true={showEmpty}>
+            <div class="pgt-empty slds-p-around_xx-large slds-align_absolute-center">
+                <div class="slds-text-align_center">
+                    <lightning-icon icon-name="utility:target" size="large" class="slds-m-bottom_small"></lightning-icon>
+                    <p class="slds-text-heading_small">No targets or actuals for {selectedMonth} · {fyName}</p>
+                    <p class="slds-text-body_small">Try a different Fiscal Year or Month.</p>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,290 @@
+.outer-container {
+    min-height: 50vh; /* Full screen height */
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Center vertically AND horizontally */
+    background: #eef5fc;
+    padding: 0;
+    width: 100%;
+    zoom: 200% !important; /* Remove scaling distortion */
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: auto;  /* Remove 100vh from here */
+    width: 100%;
+}
+.form-container {
+    width: 1000px;     
+    max-width: 100%;   
+    padding: 30px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    margin: 0 auto;
+    height: fit-content;    
+}
+.custom-label {
+display: block;
+font-weight: 700;  
+margin-bottom: 0.35rem;
+color: #16325c;    
+}
+
+.req {
+color: red;
+margin-left: 0.25rem;
+font-weight: 700;
+}
+
+.field {
+margin-bottom: 0.9rem;
+}
+
+
+.form-container {
+    width:80%;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    border-radius: 15px;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+    background-color: white;
+
+}
+/* .lightning-input .slds-form-element__label,
+lightning-combobox .slds-form-element__label {
+    font-weight: bold;
+} */
+.slds-form-element__label{
+    font-weight: 600;
+    color: #333;
+}
+
+.form-title {
+text-align: center;
+display: flex;
+justify-content: center;
+align-items: center   ;
+margin-bottom: 25px;
+color: #0070d2;
+font-weight: bold;
+font-size: 1.4rem;
+}
+
+lightning-input,
+lightning-combobox {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.product-section {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.input-section {
+    position: relative;
+    width: 100%;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.dropdown {
+    position: absolute;
+    width: 100%;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-top: 2px;
+    max-height: 150px;
+    overflow-y: auto;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    list-style: none;
+    padding: 0;
+}
+
+.dropdown li {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.dropdown li:hover {
+    background-color: #f2f2f2;
+}
+
+.chip-container {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
+.chip {
+    background-color: #565656;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+}
+
+.close-btn {
+    margin-left: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #fff;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.custom-submit-btn {
+    --slds-c-button-brand-color-background: #3c8df7;
+    --slds-c-button-text-color: white;
+    width: 100%;
+}
+
+/* Desktop-specific styles */
+@media (min-width: 990px) {
+    .outer-container {
+        padding: 1rem;
+        zoom : 100% !important;
+    }
+    
+    .form-container {
+        max-width: 500px;
+        margin: auto;
+    }
+    
+    .custom-submit-btn {
+        width: auto;
+    }
+}
+
+/* Additional mobile optimizations */
+@media (max-width: 480px) {
+    .form-title {
+        font-size: 1.3rem;
+    }
+    
+    lightning-input,
+    lightning-combobox {
+        margin-bottom: 10px;
+    }
+    
+    .search-input {
+        padding: 8px;
+    }
+    
+    .chip {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+     .outer-container {
+        zoom: 100% !important; /* Prevents squashing layout on mobile */
+        
+    }
+
+    .container {
+        margin-top: 40%;
+        margin-bottom: 40%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* Vertically center */
+        align-items: center;     /* Horizontally center */
+        height: 100vh;           /* Take full screen height */
+        text-align: center;
+        padding: 0 10px;
+    }
+
+    .thankYou {
+        max-width: 70%;
+        height: auto;
+        margin-bottom: 20px;
+        border-radius: 50%;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+        font-weight: bold;
+        color: green;
+        margin: 0;
+    }
+
+}
+
+
+/* Toast styles */
+.toast {
+    position: fixed;
+    top: 20px;             
+    left: 50%;             
+    transform: translateX(-50%); 
+    border-radius: 5px;
+    color: white;
+    z-index: 1000;
+    min-width: 250px;
+    max-width: 500px;
+    height: auto;
+    padding: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    text-align: center;    
+}
+
+.success-toast { background-color: green; }
+.error-toast { background-color: red; }
+.info-toast { background-color: blue; }
+
+
+.closed-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+   
+    padding: 0.75rem;
+    border-radius: 8px;
+}
+
+.message h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #2e7d32;
+}
+
+
+.end-date {
+    font-size: 0.9rem;
+    color: #333;
+}
+.thankYou{
+    height: 40%;
+    width: 40%;
+    border-radius: 50%;
+}
+.container {
+    text-align: center; 
+    align-items: center;
+    font-size: 30px;
+    color: green;
+}

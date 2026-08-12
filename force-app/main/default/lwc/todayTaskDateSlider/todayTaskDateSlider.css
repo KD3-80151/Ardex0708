@@ -1,0 +1,62 @@
+.date-slider-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 5px;
+}
+
+.date-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.date-button {
+    background-color: white;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 16px;
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    /* transition: all 0.5s ease; */
+    box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.date-button:hover {
+    background-color: #E8F3FD;
+}
+
+.date-button.selected {
+    background-color: #3578e5;
+    color: white;
+    font-weight: bold;
+}
+
+.month-label {
+    font-size: 12px;
+    color: gray;
+}
+
+.selected-info {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+    color: #1d4db2;
+    margin-bottom: 10px;
+}
+
+.monthBarIcons {
+    --sds-c-icon-color-foreground-default: #4285f4;
+    /* background-color: #4285f4; */
+    padding: 10px;
+    padding-bottom: 20px;;
+    border-radius: 50%;
+    cursor: pointer;
+    flex-shrink: 0;
+}

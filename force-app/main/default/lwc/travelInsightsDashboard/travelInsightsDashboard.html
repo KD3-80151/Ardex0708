@@ -1,0 +1,118 @@
+<template>
+    <div class="mainDivTravelInsights">
+        <div class="travelInsightsHeaderBar">
+            <template if:true={isDesktop}>
+                <h1 class="travelName slds-p-bottom_medium">Travel Insights</h1>
+            </template>
+            <div>
+                <c-travel-insights-monthbar is-desktop={isDesktop} onselectedmonth={handleSelectedMonth}></c-travel-insights-monthbar>
+            </div>
+        </div>
+    </div>
+    <div class="wrapper">
+        
+
+        <template if:true={hasTravelDetails}>
+            <div class="card-header">
+                <div class="title-section">
+                    <h2 class="travelInsightName">{selectedTravelInsight.travelInsName}</h2>
+                    <!-- <template if:true={isDesktop}>
+                        <span class="slds-p-right_xx-large createdOn">Created On: {selectedTravelInsight.createdDate}</span>
+                        <span class="slds-p-left_xx-large createdOn">Approved By: {selectedTravelInsight.approvedBy}</span>
+                    </template> -->
+                    <!-- <template if:false={isDesktop}>
+                        <div class="createdOn">Created On: {selectedTravelInsight.createdDate}</div>
+                        <div class="slds-p-top_xx-small slds-p-bottom_x-small createdOn">Approved By: {selectedTravelInsight.approvedBy}</div>
+                    </template> -->
+                </div>
+                <div class="status-section">
+                    <!-- <div class={selectedTravelInsight.approvalButtonClass}>
+                        <div class="icon-wrapper">
+                            <lightning-icon icon-name={selectedTravelInsight.iconName} alternative-text="Approved"
+                                size="x-small" class="check-icon">
+                            </lightning-icon>
+                        </div>
+                        <span class="text">{selectedTravelInsight.approvalStatus}</span>
+                    </div> -->
+                </div>
+            </div>
+            <div class="slds-grid slds-grid_vertical">
+                <!-- <div class="">
+                    <button onclick={submitForApproval} class={selectedTravelInsight.submitForApprovalCss}>Send for Approval</button>
+                </div> -->
+                <div class="">
+                    <template if:true={isDesktop} >
+                        <div class="table-container ">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>SN</th>
+                                        <th>Date</th>
+                                        <th>Start Time</th>
+                                        <th>End Time</th>
+                                        <th>Distance Travelled in KM</th>
+                                       
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={paginatedTravelInsightsRecs} for:item="record">
+                                        <tr key={record.slNo}>
+                                            <td>{record.slNo}</td>
+                                            <td>{record.startDateOnly}</td>
+                                            <td>{record.startTimeOnly}</td>
+                                            <td>{record.endTimeOnly}</td>
+                                            <td>{record.totalDistance}</td>
+                                           
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="slds-align_absolute-center slds-m-top_large">
+                            <c-custom-pagination-comp class="jobPagination" list={selectedTravelInsight.travelDetails}
+                                onpagechanged={jobPaginationCallback}></c-custom-pagination-comp>
+                        </div>
+                    </template>
+                   
+                    <template if:false={isDesktop}>
+                        <template for:each={paginatedTravelInsightsRecs} for:item="item">
+                            <div key={item.slNo} class="card">
+                                <div class="date">Date: <span class="mobileCardRight">{item.startDate}</span></div>
+                                <div class="row">
+                                    <div class="mobileCardLeft">Start Time: <span class="mobileCardRight">{item.startTimeOnly}</span></div>
+                                    
+                                </div>
+                                <div class="row">
+                                    <div class="mobileCardLeft">Distance Travelled: <span class="mobileCardRight">{item.totalDistance}</span></div>
+                                </div>
+                                <div class="row">
+                                    <div class="mobileCardLeft">End Time: <span class="mobileCardRight">{item.endTimeOnly}</span></div>
+                                </div>
+                               
+                            </div>
+                            
+                        </template>
+                         <div class="slds-align_absolute-center slds-m-top_large">
+                            <c-custom-pagination-comp class="jobPagination" list={selectedTravelInsight.travelDetails}
+                                onpagechanged={jobPaginationCallback}></c-custom-pagination-comp>
+                        </div>
+                    </template>
+                     
+                </div>
+            </div>
+        </template>
+        <template if:false={hasTravelDetails}>
+            <div class="slds-col slds-size_1-of-1 card-header">
+                <span class="noBeatText">No Travel Record Available for {formattedMonth}</span>
+            </div>
+        
+            <div class="slds-col slds-size_1-of-1 bgWhite">
+                <div class="slds-grid slds-grid_vertical slds-align_absolute-center">
+                    <img src={noDataImg} alt="No Beat Plan" class="no-beat-plan-image" />
+                    <!-- <div>No Travel records Available</div> -->
+                </div>
+            </div>
+        </template>        
+        
+    </div>
+</template>

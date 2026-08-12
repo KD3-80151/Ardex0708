@@ -1,0 +1,34 @@
+<template>
+    <lightning-card title="Price Book Entries" icon-name="standard:pricebook">
+           <div class="header-container">
+        <lightning-icon 
+            icon-name="action:refresh" 
+            class="refresh-icon" 
+            alternative-text="refresh" 
+            size="small" 
+            title="Refresh" 
+            onclick={handleRefresh}>
+        </lightning-icon>
+
+        
+    </div>
+        <template if:true={loading}>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </template>
+
+        <template if:false={loading}>
+            <template if:true={pricebookEntries.length}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={pricebookEntries}
+                    columns={columns}
+                    hide-checkbox-column="true">
+                </lightning-datatable>
+            </template>
+
+            <template if:false={pricebookEntries.length}>
+                <p class="slds-p-around_medium">No Price Book Entries found for this product.</p>
+            </template>
+        </template>
+    </lightning-card>
+</template>

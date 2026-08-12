@@ -1,0 +1,1155 @@
+<template>
+    <template if:true={showSpinner}>
+        <div class="spinner-overlay">
+            <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+        </div>
+    </template>
+    <template if:true={mainScreen}>
+        <div class="mainConatiner">
+            <div class="header">
+                <h1 class="heading">{currentDateString}</h1>
+                <div class="slds-show_large">
+                    <template if:true={showButtons}>
+                        <template if:true={hasTodayVisits}>
+                            <button name="startDay"
+                                class="slds-m-right_xx-small slds-button slds-button_success custom-button mobileButton"
+                                onclick={updateLatLong} disabled={disableStartDay}>Start Day</button>
+                            <button name="endDay"
+                                class="slds-m-right_xx-small slds-button slds-button_success custom-button mobileButton"
+                                onclick={updateLatLong} disabled={disableEndDay}>End Day</button>
+                        </template>
+                    </template>
+                    <template if:true={showVisitButton}>
+                        <button class="slds-button slds-button_success custom-button mobileButton"
+                            onclick={redirectToCreateVisitComp}>Create Visit</button>
+                    </template>
+                </div>
+            </div>
+            <c-today-task-date-slider ondatechange={handleDateChange}></c-today-task-date-slider>
+            <div class="slds-hide_large button-cont">
+                <template if:true={showButtons}>
+                    <template if:true={hasTodayVisits}>
+                        <button name="startDay"
+                            class="slds-m-right_xx-small slds-button slds-button_success custom-button mobileButton"
+                            onclick={updateLatLong} disabled={disableStartDay}>Start Day</button>
+                        <button name="endDay"
+                            class="slds-m-right_xx-small slds-button slds-button_success custom-button mobileButton"
+                            onclick={updateLatLong} disabled={disableEndDay}>End Day</button>
+                    </template>
+                </template>
+                <template if:true={showVisitButton}>
+                    <button class="slds-button slds-button_success custom-button mobileButton"
+                        onclick={redirectToCreateVisitComp}>Create Visit</button>
+                </template>
+            </div>
+            <template if:true={showNoTasksMessage}>
+                <div class="noTaskcard">
+                    <img class="noTaskImg" src={noTasksImg} alt="No Tasks for today!">
+                    <div class="noTaskText">Yaay! No task for today. </div>
+                </div>
+            </template>
+            <template if:false={showNoTasksMessage}>
+                <div class="sub-container slds-p-around_xx-small">
+                    <div class="slds-grid slds-gutters slds-m-top_xx-small">
+                        <div class="task-container slds-col slds-large-size_1-of-2">
+                            <template for:each={todayVisits} for:item="visit">
+                                <div key={visit.Name} class="task-card slds-grid slds-gutters">
+                                    <lightning-icon icon-name="standard:contact_list" alternative-text="Task"
+                                        size="small" class="contact_list"></lightning-icon>
+                                    <div class="task-info slds-m-vertical_small">
+                                        <div class="task-card-header slds-m-bottom_xx-small">
+                                            <span key={visit.relatedId} class="con-name link"
+                                                data-id={visit.relatedId} onclick={handleClickName}>
+                                                {visit.relatedName}
+                                            </span>
+                                            <div class={visit.statusCss}>{visit.Visit_Status__c}</div>
+                                        </div>
+                                        <div class="slds-grid slds-gutters">
+                                            <div
+                                                class="slds-grid slds-gutters slds-wrap slds-col slds-size_1-of-1 slds-small-size_8-of-12 slds-large-size_1-of-1">
+                                                <div
+                                                    class="slds-col slds-size_2-of-2 slds-medium-size_1-of-2 slds-m-bottom_xx-small key1">
+                                                    Visit Id: <span class="value1">{visit.Name}</span></div>
+                                                <div
+                                                    class="slds-col slds-size_2-of-2 slds-medium-size_1-of-2 slds-m-bottom_xx-small key1">
+                                                    Visit Type: <span class="value1">{visit.Visit_Type__c}</span></div>
+                                                <div
+                                                    class="slds-col slds-size_2-of-2 slds-medium-size_1-of-2 slds-m-bottom_xx-small key1">
+                                                    Time: <span class="value1">{visit.visitTime}</span></div>
+                                                <div
+                                                    class="slds-col slds-size_2-of-2 slds-medium-size_1-of-2 slds-m-bottom_xx-small key1">
+                                                    Duration: <span class="value1">{visit.Duration}</span></div>
+                                                <div class="slds-col slds-size_2-of-2 slds-medium-size_1-of-2 slds-m-bottom_xx-small link"
+                                                    data-id={visit.Name} onclick={openInMap}> Open In Maps </div>
+                                            </div>
+                                        </div>
+                                        <div class="">
+                                            <template if:true={showButtons}>
+                                                <template if:false={visit.showAcceptReject}>
+                                                    <template if:true={visit.showAcceptButton}>
+                                                        <button
+                                                            class="slds-button slds-button_success custom-button desktop-mobile-button mobileButton"
+                                                            onclick={acceptRejectVisit} id={visit.Id}
+                                                            name="Accepted">Accept</button>
+                                                    </template>
+                                                    <template if:true={visit.showRejectButton}>
+                                                        <button
+                                                            class="slds-button slds-button_success custom-button desktop-mobile-button mobileButton"
+                                                            onclick={openRejectPopUp} id={visit.Id}
+                                                            name="Cancelled">Reject</button>
+                                                    </template>
+                                                </template>
+                                                <template if:true={disableStartDay}>
+                                                    <template if:false={visit.isCancelledOrCompletedVisit}>
+                                                        <button
+                                                            class="slds-button slds-button_success custom-button desktop-mobile-button mobileButton"
+                                                            disabled={disableAmmend} id={visit.Id}
+                                                            onclick={openAmmendPopUp}>Ammend</button>
+                                                            <!-- -------------------------------------- -->
+                                                        <template if:true={visit.showStartVisit}>
+                                                            <button
+                                                                class="slds-button slds-button_success custom-button desktop-mobile-button mobileButton"
+                                                                id={visit.Id} onclick={handleVisit} name="checkIn"
+                                                                disabled={disableStartVisit}>Check-In</button>
+                                                        </template>
+                                                    </template>
+                                                    <template if:true={visit.isCancelledOrCompletedVisit}>
+                                                        <button
+                                                            class="slds-button slds-button_success custom-button desktop-mobile-button mobileButton"
+                                                            id={visit.Id} onclick={handleVisit} name="view">View Visit</button>
+                                                    </template>
+                                                </template>
+                                            </template>
+                                            <template if:false={showButtons}>
+                                                <button
+                                                    class="slds-button slds-button_success custom-button desktop-mobile-button mobileButton"
+                                                    id={visit.Id} onclick={handleVisit}>View Visit</button>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                        <template if:true={isDesktop}>
+                            <div class="slds-show_large slds-col slds-size_1-of-2">
+                                <iframe src={visualforceUrl} width="100%" height="500px"
+                                    onload={loadVisitRouteMap}></iframe>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <div class="slds-hide_large fixed-footer">
+                <lightning-icon icon-name="custom:custom106" size="medium" alternative-text="Location"
+                    class="custom-icon-custom106" onclick={openMobileRouteMap}></lightning-icon>
+            </div>
+        </div>
+    </template>
+    <template if:true={visitSvreen}>
+        <div>
+            <lightning-icon icon-name="utility:back" alternative-text="Back" size="small" class="iconCursor"
+                onclick={handleBack}></lightning-icon>
+        </div>
+        <div class="slds-p-bottom_small slds-align_absolute-center slds-hide_large">
+            <!-- -----------------------comment---------------------------- -->
+            <template if:true={visitRecord.showCheckInCheckOut}>
+                <button class="slds-m-right_xx-small slds-button slds-button_success custom-button mobileButton"
+                    onclick={updateVisit} id={visitRecord.Id} name="checkIn"
+                    disabled={visitRecord.disableCheckIn}>Check-In</button>
+                <button class="slds-m-right_xx-small slds-button slds-button_success custom-button mobileButton"
+                    onclick={updateVisit} id={visitRecord.Id} name="checkOut"
+                    disabled={visitRecord.disableCheckOut}>Check-Out</button>
+            </template>
+            <!-- <template if:false={visitRecord.showCheckInCheckOut}>
+                <div class="no-records slds-align_absolute-center">“Kindly check out of your previous visit to begin this visit.”</div>
+            </template> -->
+        </div>
+        <div class="visitMainContainer slds-grid slds-gutters">
+            <div class="dataContainer slds-col slds-size_12-of-12 slds-large-size_8-of-12">
+                <div class="clientInfo">
+
+                    <div class="visit-header">
+                        <lightning-icon icon-name="standard:contact_list" alternative-text="Task" size="medium"
+                            class="contact_list slds-m-around_small">
+                        </lightning-icon>
+
+                        <span class="conName link" onclick={handleClickName}
+                            data-id={visitRecord.relatedId}>
+                            &nbsp;{visitRecord.relatedName}
+                        </span>
+                        
+                        <span class="refresh-icon" onclick={handleRefreshClick}>
+                            <lightning-icon
+                                icon-name="utility:refresh"
+                                size="small"
+                                class="refresh-icon"
+                                title="Refresh"
+                                onclick={handleRefreshClick}>
+                            </lightning-icon>
+                        </span>
+
+                    </div>
+
+                    <div class="slds-grid slds-wrap slds-gutters slds-m-around_x-small">
+                        <div class="slds-col slds-size_6-of-12 slds-large-size_4-of-12 value2 slds-m-bottom_x-small">
+                            Visit Id:<span class="key2">&nbsp;{visitRecord.Name}</span></div>
+                        <div class="slds-col slds-size_6-of-12 slds-large-size_4-of-12 value2 slds-m-bottom_x-small">
+                            Visit Type:<span class="key2">&nbsp;{visitRecord.Visit_Type__c}</span></div>
+                        <div class="slds-col slds-size_6-of-12 slds-large-size_4-of-12 value2 slds-m-bottom_x-small">
+                            Visit Time:<span class="key2">&nbsp;{visitRecord.visitTime}</span></div>
+                        <!-- <div class="slds-col slds-size_6-of-12 slds-large-size_4-of-12 value2 slds-m-bottom_x-small">
+                            Night Stay:<span class="key2">&nbsp;{visitRecord.Night_Stay}</span></div> -->
+                        <div class="slds-col slds-size_6-of-12 slds-large-size_4-of-12 value2 slds-m-bottom_x-small">
+                            <template if:true={visitRecord.isOpportunity}>
+                                Opportunity Stage:<span class="key2">&nbsp;{visitRecord.Opportunity__r.StageName}</span>
+                            </template>
+                            <template if:false={visitRecord.isOpportunity}>
+                                <template if:true={isSiteReady}>
+                                    Site Status:<span class="key2">&nbsp;{visitRecord.siteStatus}</span></template>
+                            </template>
+                        </div>
+                        <div class="slds-col slds-size_6-of-12 slds-large-size_4-of-12 value2 slds-m-bottom_x-small">
+                            Visit Status:<span class="key2">&nbsp;{visitRecord.Visit_Status__c}</span></div>
+                        <div class="slds-col slds-size_6-of-12 slds-large-size_8-of-12 value2 slds-m-bottom_x-small">
+                            Visit Description:<span class="key2">&nbsp;{visitRecord.Visit_Description}</span></div>
+                        <div class="slds-col slds-size_6-of-12 slds-large-size_8-of-12 value2 slds-m-bottom_x-small">
+                            Visit Feedback:<span class="key2">&nbsp;{visitRecord.Visit_Feedback}</span></div>
+                    </div>
+                </div>
+                <div class="clientData slds-p-around_small">
+                    <div class="buttonContainer ">
+                        <template if:true={visitRecord.showCheckInCheckOut}>
+                            <div class="slds-grid slds-wrap slds-align_absolute-center">
+                                <!-- ---------------------------------------------------- -->
+                                <!-- <button
+                                    class="slds-m-around_xx-small slds-button slds-button_success custom-button slds-show_large mobileButton"
+                                    onclick={updateVisit} id={visitRecord.Id} name="checkIn"
+                                    disabled={visitRecord.disableCheckIn}>Check-In</button> -->
+                                <!-- <button
+                                    class="slds-m-around_xx-small slds-button slds-button_success custom-button mobileButton"
+                                    onclick={updateVisitRecord} id={visitRecord.Id} name="loganActivity"
+                                    disabled={visitRecord.disableBeforeCheckIn}>Log an Activity</button>
+                                <template if:true={visitRecord.showOppBtn}>
+                                    <button
+                                        class="slds-m-around_xx-small slds-button slds-button_success custom-button mobileButton"
+                                        onclick={updateVisitRecord} id={visitRecord.Id} name="createOpp"
+                                        disabled={visitRecord.disableBeforeCheckIn}>Opportunity</button>
+                                </template>
+                                <template if:true={visitRecord.showSampleButton}>
+                                    <button
+                                        class="slds-m-around_xx-small slds-button slds-button_success custom-button mobileButton"
+                                        onclick={openSamplePopup} id={visitRecord.Id} name="createSample"
+                                        disabled={visitRecord.disableBeforeCheckIn}>Sample</button>
+                                </template>
+                                <button
+                                    class="slds-m-around_xx-small slds-button slds-button_success custom-button mobileButton"
+                                    onclick={updateVisitRecord} id={visitRecord.Id} name="uploadPictures"
+                                    disabled={visitRecord.disableBeforeCheckIn}>Upload</button> -->
+                                <!-- <button
+                                    class="slds-m-around_xx-small slds-button slds-button_success custom-button mobileButton"
+                                    onclick={updateVisitRecord} id={visitRecord.Id} name="callLog"
+                                    disabled={visitRecord.disableBeforeCheckIn}>Log a Call</button> -->
+                                <!-- <button
+                                    class="slds-m-around_xx-small slds-button slds-button_success custom-button mobileButton"
+                                    onclick={updateVisitRecord} id={visitRecord.Id} name="visitFeedBack"
+                                    disabled={visitRecord.disableBeforeCheckIn}>Visit Feedback</button>
+                                <template if:true={visitRecord.showProjectStage}>
+                                    <button class="slds-m-around_xx-small slds-button slds-button_success custom-button mobileButton"
+                                        onclick={updateOppOrProjStage} id={visitRecord.Id} name="projStage"
+                                        disabled={visitRecord.disableBeforeCheckIn}>Project Stage</button>
+                                </template>
+                                <template if:true={visitRecord.isProject}>
+                                    <template if:false={isSiteReady}>
+                                        <button class="slds-m-around_xx-small slds-button slds-button_success custom-button mobileButton"
+                                        onclick={updateProjSiteStatus} id={visitRecord.Id} name="projStage"
+                                        disabled={visitRecord.disableBeforeCheckIn}>Site Status</button></template>
+                                </template> -->
+                                <!-- <template if:true={visitRecord.isOpportunity}>
+                                    <button
+                                        class="slds-m-around_xx-small slds-button slds-button_success custom-button mobileButton"
+                                        onclick={updateOppOrProjStage} id={visitRecord.Id} name="oppStage"
+                                        disabled={visitRecord.disableBeforeCheckIn}>Opportunity Stage</button>
+                                </template> -->
+                                <!-- <button
+                                    class="slds-m-around_xx-small slds-button slds-button_success custom-button mobileButton"
+                                    onclick={openOutcomeStatus} id={visitRecord.Id} name="visitOutput"
+                                    disabled={visitRecord.disableBeforeCheckIn}>Visit Output</button>
+                                <button
+                                    class="slds-m-around_xx-small slds-button slds-button_success custom-button slds-show_large mobileButton"
+                                    onclick={updateVisit} id={visitRecord.Id} name="checkOut"
+                                    disabled={visitRecord.disableCheckOut}>Check-Out</button> -->
+
+                                <button
+                                    class="slds-m-around_xx-small slds-button slds-button_success custom-button mobileButton" onclick={handleCheckoutClick}
+                                    id={visitRecord.Id} name="checkOut" disabled={visitRecord.disableCheckOut}>
+                                    Check-Out</button>
+                            </div>
+                            <template if:true={showActionPopup}>
+                                <section role="dialog" class="slds-modal slds-fade-in-open">
+                                    <div class="slds-modal__container">
+                            
+                                        <header class="slds-modal__header">
+                                            <h2 class="slds-text-heading_medium">Select Action</h2>
+                                        </header>
+                            
+                                        <div class="slds-modal__content slds-p-around_medium">
+                            
+                                            <lightning-combobox label="Select Action" value={selectedAction} options={actionOptions}
+                                                onchange={handleActionChange}>
+                                            </lightning-combobox>
+                            
+                                        </div>
+                            
+                                        <!-- <footer class="slds-modal__footer">
+                                            <lightning-button label="Cancel" onclick={closeActionPopup}></lightning-button>
+                                             <button
+                                                class="slds-m-around_xx-small slds-button slds-button_success custom-button slds-show_large mobileButton"
+                                                onclick={updateVisit} id={visitRecord.Id} name="checkOut"
+                                                disabled={visitRecord.disableCheckOut}>Check-Out</button>
+                                        </footer> -->
+
+                                        <footer class="slds-modal__footer custom-footer">
+                                            <div class="footer-row">
+                                                <lightning-button label="Cancel" onclick={closeActionPopup}>
+                                                </lightning-button>
+                                        
+                                                <lightning-button variant="success" label="Check-Out" onclick={updateVisit} id={visitRecord.Id} name="checkOut"
+                                                    disabled={visitRecord.disableCheckOut}>
+                                                </lightning-button>
+                                            </div>
+                                        </footer>
+                            
+                                    </div>
+                                </section>
+                            
+                                <div class="slds-backdrop slds-backdrop_open"></div>
+                            </template>
+                        </template>
+                        <!-- <template if:false={visitRecord.showCheckInCheckOut}>
+                            <div class="no-records slds-align_absolute-center">“Kindly Check-Out of your previous visit to begin this visit.”</div>
+                        </template> -->
+                    </div>
+                    <template if:true={visitRecord.showCheckInCheckOut}>
+                        <div class="slds-tabs_default">
+                            <ul class="slds-tabs_default__nav" role="tablist">
+                                <template for:each={tabs} for:item="tab">
+                                    <li key={tab.id} class={tab.class} role="presentation">
+                                        <span class="slds-tabs_default__link" data-name={tab.label} onclick={handleSelect}
+                                            role="tab" tabindex="0"> {tab.label} </span>
+                                    </li>
+                                </template>
+                            </ul>
+                            <!-- Tab Panels -->
+                            <template if:true={showActivities}>
+                                <div class="slds-tabs_default__content slds-show" role="tabpanel">
+                                    <template if:true={activities}>
+                                        <div class="table-container slds-show_large">
+                                            <table>
+                                                <thead>
+                                                    <tr>
+                                                        <th>SN</th>
+                                                        <th>Assigned to</th>
+                                                        <th>Subject</th>
+                                                        <th>Status</th>
+                                                        <th>Priority</th>
+                                                        <th>Due Date</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={paginatedTasks} for:item="row">
+                                                        <tr key={row.Id}>
+                                                            <td>{row.sn}</td>
+                                                            <td>{row.Owner.Name}</td>
+                                                            <td>{row.Subject}</td>
+                                                            <td>{row.Status}</td>
+                                                            <td>{row.Priority}</td>
+                                                            <td>{row.ActivityDate}</td>
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="cards-container slds-hide_large">
+                                            <template for:each={activities} for:item="row">
+                                                <div class="card" key={row.Id}>
+                                                    <!-- <div class="row"> -->
+                                                    <div><strong>Assigned to:</strong> {row.Owner.Name}</div>
+                                                    <div><strong>Subject:</strong> {row.Subject}</div>
+                                                    <div class="status">
+                                                        <strong>Status:</strong>
+                                                        <span class="status-pill">{row.Status}</span>
+                                                    </div>
+                                                    <!-- </div> -->
+                                                    <!-- <div class="row"> -->
+                                                    <div><strong>Status:</strong> {row.Status}</div>
+                                                    <!-- <div><strong>From Address:</strong> {row.FromAddress}</div> -->
+                                                    <!-- </div>
+                                                <div class="row"> -->
+                                                    <div><strong>Priority:</strong> {row.Priority}</div>
+                                                    <div><strong>Due Date:</strong> {row.ActivityDate}</div>
+                                                    <!-- </div> -->
+                                                </div>
+                                            </template>
+                                        </div>
+                                        <div class="slds-align_absolute-center slds-m-top_large slds-show_large">
+                                            <c-custom-pagination-comp class="jobPagination" list={activities}
+                                                onpagechanged={handleTaskPageChange}></c-custom-pagination-comp>
+                                        </div>
+                                    </template>
+                                    <template if:false={activities}>
+                                        <div class="no-records">No Activities for this visit.</div>
+                                    </template>
+                                </div>
+                            </template>
+                            <template if:true={showEmails}>
+                                <div class="slds-tabs_default__content slds-show" role="tabpanel">
+                                    <template if:true={emailData}>
+                                        <div class="table-container slds-show_large">
+                                            <table>
+                                                <thead>
+                                                    <tr>
+                                                        <th>SN</th>
+                                                        <!-- <th>Client Name</th> -->
+                                                        <th>Subject</th>
+                                                        <th>From Name</th>
+                                                        <th>From Address</th>
+                                                        <th>To Address</th>
+                                                        <th>Message Date</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={paginatedEmails} for:item="row">
+                                                        <tr key={row.Id}>
+                                                            <td>{row.sn}</td>
+                                                            <!-- <td>{visitRecord.Account__r.Name}</td> -->
+                                                            <td>{row.Subject}</td>
+                                                            <td>{row.FromName}</td>
+                                                            <td>{row.FromAddress}</td>
+                                                            <td>{row.ToAddress}</td>
+                                                            <td>{row.MessageDate}</td>
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="slds-align_absolute-center slds-m-top_large slds-show_large">
+                                            <c-custom-pagination-comp class="jobPagination" list={emailData}
+                                                onpagechanged={handleEmailPageChange}></c-custom-pagination-comp>
+                                        </div>
+                                        <div class="cards-container slds-hide_large">
+                                            <template for:each={emailData} for:item="row">
+                                                <div class="card" key={row.Id}>
+                                                    <!-- <div class="row"> -->
+                                                    <!-- <div><strong>Client Name:</strong> {visitRecord.Account__r.Name}</div> -->
+                                                    <div><strong>Subject:</strong> {row.Subject}</div>
+                                                    <!-- </div>
+                                                <div class="row"> -->
+                                                    <div><strong>From Name:</strong> {row.FromName}</div>
+                                                    <div><strong>From Address:</strong> {row.FromAddress}</div>
+                                                    <!-- </div>
+                                                <div class="row"> -->
+                                                    <div><strong>To Address:</strong> {row.ToAddress}</div>
+                                                    <div><strong>Message Date:</strong> {row.MessageDate}</div>
+                                                    <!-- </div> -->
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    <template if:false={emailData}>
+                                        <div class="no-records">No Emails for this visit.</div>
+                                    </template>
+                                </div>
+                            </template>
+                            <template if:true={showPastVisits}>
+                                <template if:true={hasRelatedVisits}>
+                                    <div class="slds-tabs_default__content slds-show" role="tabpanel">
+                                        <div class="table-container slds-show_large">
+                                            <table>
+                                                <thead>
+                                                    <tr>
+                                                        <th>SN</th>
+                                                        <th>Visit Type</th>
+                                                        <th>Visit Id</th>
+                                                        <th>Visit Date</th>
+                                                        <th>Visit Time</th>
+                                                        <th>Visit Status</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={paginatedRelVisits} for:item="row">
+                                                        <tr key={row.Id}>
+                                                            <td>{row.sn}</td>
+                                                            <td>{row.Visit_Type__c}</td>
+                                                            <td>{row.Name}</td>
+                                                            <td>{row.visitDate}</td>
+                                                            <td>{row.visitTime}</td>
+                                                            <td>{row.Visit_Status__c}</td>
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="cards-container slds-hide_large">
+                                            <template for:each={relVisits} for:item="row">
+                                                <div class="card" key={row.Id}>
+                                                    <!-- <div class="row"> -->
+                                                    <div><strong>Visit Type:</strong> {row.Visit_Type__c}</div>
+                                                    <div class="status">
+                                                        <strong>Visit Status :</strong>
+                                                        <span class="status-pill">{row.Visit_Status__c}</span>
+                                                    </div>
+                                                    <!-- </div>
+                                                <div class="row"> -->
+                                                    <div><strong>Visit Type:</strong> {row.Visit_Type__c}</div>
+                                                    <div><strong>Visit Id:</strong> {row.Name}</div>
+                                                    <!-- </div>
+                                                <div class="row"> -->
+                                                    <div><strong>Visit Date:</strong> {row.visitDate}</div>
+                                                    <div><strong>Visit Time:</strong> {row.visitTime}</div>
+                                                    <!-- </div> -->
+                                                </div>
+                                            </template>
+                                        </div>
+                                        <div class="slds-align_absolute-center slds-m-top_large slds-show_large">
+                                            <c-custom-pagination-comp class="jobPagination" list={relVisits}
+                                                onpagechanged={handleRelVisitsPageChange}></c-custom-pagination-comp>
+                                        </div>
+                                    </div>
+                                </template>
+                                <template if:false={hasRelatedVisits}>
+                                    <div class="no-records">No related Visits for this visit.</div>
+                                </template>
+                            </template>
+                            <template if:true={showDocs}>
+                                <div class="slds-tabs_default__content slds-show" role="tabpanel">
+                                    <template if:true={hasDocs}>
+                                        <div class="table-container slds-show_large">
+                                            <table>
+                                                <thead>
+                                                    <tr>
+                                                        <th>SN</th>
+                                                        <th>Document Title</th>
+                                                        <!-- <th>Description</th> -->
+                                                        <th>Date Added</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={paginatedDocs} for:item="row">
+                                                        <tr key={row.Id}>
+                                                            <td>{row.sn}</td>
+                                                            <td>{row.Name}</td>
+                                                            <!-- <td>{row.Description}</td> -->
+                                                            <td>{row.CreatedDate}</td>
+                                                            <td>
+                                                                <lightning-icon icon-name="action:preview"
+                                                                    size="x-small" data-id={row.Id}
+                                                                    alternative-text="Preview" title="Preview"
+                                                                    onclick={handleDocPreview}></lightning-icon>
+                                                            </td>
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="slds-align_absolute-center slds-m-top_large slds-show_large">
+                                            <c-custom-pagination-comp class="jobPagination" list={docs}
+                                                onpagechanged={handleDocPageChange}></c-custom-pagination-comp>
+                                        </div>
+                                        <div class="cards-container slds-hide_large">
+                                            <template for:each={docs} for:item="row">
+                                                <div class="card" key={row.Id}>
+                                                    <!-- <div class="row"> -->
+                                                    <div><strong>Document Title:</strong> {row.Name}</div>
+                                                    <!-- </div>
+                                                <div class="row"> -->
+                                                    <!-- <div><strong>Description:</strong> {row.Description}</div> -->
+                                                    <div>
+                                                        <lightning-icon icon-name="action:preview" size="x-small"
+                                                            data-id={row.Id} alternative-text="Preview" title="Preview"
+                                                            onclick={handleDocPreview}></lightning-icon>
+                                                    </div>
+                                                    <!-- </div>
+                                                <div class="row"> -->
+                                                    <div><strong>Date Added:</strong> {row.CreatedDate}</div>
+                                                    <!-- </div> -->
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    <template if:false={hasDocs}>
+                                        <div class="no-records">No Documents for this visit.</div>
+                                    </template>
+                                </div>
+                            </template>
+                            <template if:true={showSample}>
+                                <div class="slds-tabs_default__content slds-show" role="tabpanel">
+                                    <template if:true={samples}>
+                                        <!-- Desktop table -->
+                                        <div class="table-container slds-show_large">
+                                            <table>
+                                                <thead>
+                                                    <tr>
+                                                        <th>SN</th>
+                                                        <th>Name</th>
+                                                        <th>Invoice Number</th>
+                                                        <th>Sample Asignee</th>
+                                                        <!-- <th>Required Date</th>
+                                                        <th>Dispatch Date</th> -->
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={paginatedSamples} for:item="row">
+                                                        <tr key={row.Id}>
+                                                            <td>{row.sn}</td>
+                                                            <td>
+                                                                <span class="link" data-id={row.Id}
+                                                                    onclick={handleRowClick}>{row.Name}</span>
+                                                            </td>
+
+                                                            <td>{row.Invoice_Number__c}</td>
+                                                            <td>{row.Sample_Asignee__c }</td>
+                                                            <!-- <td>{row.Sample_Required_Date__c}</td>
+                                                            <td>{row.Sample_Dispatch_Date__c}</td> -->
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <!-- Desktop pagination -->
+                                        <div class="slds-align_absolute-center slds-m-top_large slds-show_large">
+                                            <c-custom-pagination-comp class="jobPagination" list={samples}
+                                                onpagechanged={handleSamplePageChange}></c-custom-pagination-comp>
+                                        </div>
+
+                                        <!-- Mobile cards -->
+                                        <div class="cards-container slds-hide_large">
+                                            <template for:each={samples} for:item="row">
+                                                <div class="card" key={row.Id}>
+                                                    <div>
+                                                        <span class="link" data-id={row.Id}
+                                                            onclick={handleRowClick}>
+                                                            <strong>Name:</strong>
+                                                            {row.Name}
+                                                        </span>
+                                                    </div>
+                                                    <div><strong>Invoice Number:</strong> {row.Invoice_Number__c}</div>
+                                                    <div><strong>Sample Assignee:</strong> {row.Sample_Asignee__c }
+                                                    </div>
+                                                    <!-- <div><strong>Required Date:</strong> {row.Sample_Required_Date__c}
+                                                    </div>
+                                                    <div><strong>Dispatch Date:</strong> {row.Sample_Dispatch_Date__c}
+                                                    </div> -->
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+
+                                    <template if:false={samples}>
+                                        <div class="no-records">No Samples for this visit.</div>
+                                    </template>
+                                </div>
+                            </template>
+                            <template if:true={showOpps}>
+                                <div class="slds-tabs_default__content slds-show" role="tabpanel"> <template
+                                        if:true={opportunities}>
+                                        <!-- Desktop table -->
+                                        <div class="table-container slds-show_large">
+                                            <table>
+                                                <thead>
+                                                    <tr>
+                                                        <th>SN</th>
+                                                        <th>Name</th>
+                                                        <th>Account</th>
+                                                        <th>Division Code</th>
+                                                        <th>Stage</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody> <template for:each={paginatedOpportunities} for:item="row">
+                                                        <tr key={row.Id}>
+                                                            <td>{row.sn}</td>
+                                                            <td>{row.Name}</td>
+                                                            <td>{row.AccountName}</td>
+                                                            <td>{row.Division_Code__c}</td>
+                                                            <td>{row.StageName}</td>
+                                                        </tr>
+                                                    </template> </tbody>
+                                            </table>
+                                        </div>
+                                        <!-- Desktop pagination -->
+                                        <div class="slds-align_absolute-center slds-m-top_large slds-show_large">
+                                            <c-custom-pagination-comp class="jobPagination" list={opportunities}
+                                                onpagechanged={handleOpportunityPageChange}></c-custom-pagination-comp>
+                                        </div>
+
+                                        <!-- Mobile cards -->
+                                        <div class="cards-container slds-hide_large">
+                                            <template for:each={opportunities} for:item="row">
+                                                <div class="card" key={row.Id}>
+                                                    <div><strong>Name:</strong> {row.Name}</div>
+                                                    <div><strong>Account:</strong> {row.AccountName}</div>
+                                                    <div><strong>Division Code:</strong> {row.Division_Code__c}</div>
+                                                    <div><strong>Stage:</strong> {row.StageName}</div>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+
+                                    <template if:false={opportunities}>
+                                        <div class="no-records">No Opportunities for this visit.</div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+
+                </div>
+            </div>
+            <!-- Visit Specific Map using Mapbox from VF Page -->
+            <div class="mapContainer slds-col slds-size_12-of-12 slds-large-size_4-of-12 slds-m-bottom_small">
+                <iframe src={visualforceUrl} width="100%" height="350px" onload={loadVisitMap}></iframe>
+            </div>
+        </div>
+    </template>
+
+    <!--Pop up to ask opportunity creation confirmation-->
+    <template if:true={showOppCreationConfirmation}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-02" aria-modal="true"
+            aria-describedby="modal-content-id-1122" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container custom-modal-width">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close  close-btn-mobile "
+                        title="Close" onclick={closeConfirmation}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="bare"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-1122" class="slds-text-heading_medium slds-hyphenate"><b>Confirmation
+                            Message</b></h2>
+                </header>
+                <template if:true={visitRecord.Lead__c}>
+                    <template if:false={visitRecord.Lead__r.isConverted}>
+                        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1122">
+                            <div class="slds-text-heading_small slds-p-around_large">This Lead is currently in the Qualification
+                                stage. Are you sure you want to move ahead with creation?</div>
+                        </div>
+                        <footer class="slds-modal__footer">
+                            <lightning-button icon-name="utility:close" onclick={closeConfirmation} label="No" variant="border"
+                                class="footer-button"> </lightning-button>
+                            <lightning-button icon-name="utility:check" onclick={confirmOppCreation} label="Yes" variant="brand"
+                                class="slds-m-left_small footer-button"> </lightning-button>
+                        </footer>
+                    </template>
+                    <template if:true={visitRecord.Lead__r.isConverted}>
+                        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1123">
+                            <div class="slds-text-heading_small slds-p-around_large">This Lead is already converted you can't
+                                convert it again!</div>
+                        </div>
+                        <footer class="slds-modal__footer">
+                            <lightning-button icon-name="utility:close" onclick={closeConfirmation} label="Ok" variant="border"
+                                class="footer-button"> </lightning-button>
+                            <!-- <lightning-button icon-name="utility:check" onclick={confirmOppCreation} label="Yes" variant="brand"
+                                class="slds-m-left_small footer-button"> </lightning-button> -->
+                        </footer>
+                    </template>
+                </template>
+                <template if:false={visitRecord.Lead__c}>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1124">
+                        <div class="slds-text-heading_small slds-p-around_large">This Lead is currently in the Qualification
+                            stage. Are you sure you want to move ahead with creation?</div>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button icon-name="utility:close" onclick={closeConfirmation} label="No" variant="border"
+                            class="footer-button"> </lightning-button>
+                        <lightning-button icon-name="utility:check" onclick={confirmOppCreation} label="Yes" variant="brand"
+                            class="slds-m-left_small footer-button"> </lightning-button>
+                    </footer>
+                </template>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Pop up to update opp/project stage -->
+    <template if:true={showOppProjStageUpdate}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-02" aria-modal="true"
+            aria-describedby="modal-content-id-1922" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container custom-modal-width">
+
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close "
+                        title="Close" onclick={closeOppProjStageUpdate}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="bare"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium slds-hyphenate"><b>Update Stage</b></h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <!-- <template if:true={visitRecord.isOpportunity}>
+                        <lightning-record-edit-form record-id={visitRecord.Opportunity__c} object-api-name="Opportunity"
+                            onsuccess={handleSuccess} onerror={handleError} class="editForm">
+                            <lightning-messages></lightning-messages>
+                            <lightning-input-field disabled field-name="Name"></lightning-input-field>
+                            <lightning-input-field disabled field-name="Division_Code__c"></lightning-input-field>
+                            <lightning-input-field disabled field-name="Project__c"></lightning-input-field>
+                            <lightning-input-field disabled field-name="AccountId"></lightning-input-field>
+                            <lightning-input-field disabled field-name="Type"></lightning-input-field>
+                            <lightning-input-field field-name="StageName"></lightning-input-field>
+                        </lightning-record-edit-form>
+                    </template> -->
+
+                    <template if:true={visitRecord.showProjectStage}>
+                        <lightning-record-edit-form record-id={visitRecord.showProjectStageId} object-api-name="Project__c"
+                            onsuccess={handleSuccess} onerror={handleError} class="editForm">
+                            <lightning-messages></lightning-messages>
+                            <lightning-input-field disabled field-name="Name"></lightning-input-field>
+                            <lightning-input-field disabled field-name="Project_Types__c"></lightning-input-field>
+                            <lightning-input-field disabled field-name="Project_Category__c"></lightning-input-field>
+                            <lightning-input-field disabled field-name="GST_Number__c"></lightning-input-field>
+                            <lightning-input-field field-name="Project_Purpose__c"></lightning-input-field>
+                            <lightning-input-field field-name="Project_Stage__c"></lightning-input-field>
+                            <lightning-input-field field-name="Project_Sub_Status__c"></lightning-input-field>
+                        </lightning-record-edit-form>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button icon-name="utility:close" onclick={closeOppProjStageUpdate} label="Cancel"
+                        variant="border" class="footer-button"></lightning-button>
+                    <lightning-button icon-name="utility:check" onclick={handleSave} label="Save" variant="brand"
+                        class="slds-m-left_small footer-button"></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+
+    <!-- Pop up for updating the output status -->
+    <template if:true={openOutcomeStatusPopup}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-701" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close "
+                        title="Close" onclick={closeOutcomeStatus}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="bare"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-701" class="slds-text-heading_medium slds-hyphenate">Output Status</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-701">
+                    <lightning-combobox name="Output_Status__c" label="Output Status"
+                        value={visitToUpdate.Output_Status__c} options={outputStatusOptions}
+                        onchange={visitToUpdateChange} required></lightning-combobox>
+                    <template if:true={showAmendReason}>
+                        <lightning-input type="datetime" name="Next_Visit_Date__c" label="Next Visit Date"
+                            value={visitToUpdate.Next_Visit_Date__c} onchange={visitToUpdateChange} required>
+                        </lightning-input>
+                        <lightning-textarea name="Ammend_Reason__c" label="Amend Reason"
+                            value={visitToUpdate.Ammend_Reason__c} onchange={visitToUpdateChange} required>
+                        </lightning-textarea>
+                    </template>
+                    <template if:true={showFollowUp}>
+                        <lightning-input type="datetime" name="Follow_up_Date_Time__c" label="Follow-up Date Time"
+                            value={visitToUpdate.Follow_up_Date_Time__c} onchange={visitToUpdateChange} required>
+                        </lightning-input>
+                    </template>
+                    <template if:true={showOutcomeSummary}>
+                        <lightning-textarea name="Outcome_Summary__c" label="Outcome Summary"
+                            value={visitToUpdate.Outcome_Summary__c} onchange={visitToUpdateChange} required>
+                        </lightning-textarea>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeOutcomeStatus}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={updateOutputVisit}
+                        id={selectedVisitId}>Submit</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Pop up to create sample and line items -->
+    <template if:true={showSamplePopup}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-112" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container custom-modal-width">
+                <button class="slds-button slds-button_icon slds-modal__close " title="Close"
+                    onclick={closeSamplePopup}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="bare"
+                        size="small"></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <!-- <header class="slds-modal__header">
+                    
+                    <h2 id="modal-heading-011" class="slds-text-heading_medium slds-hyphenate"><b>New Sample</b></h2>
+                </header> -->
+                <div class="slds-modal__content" id="modal-content-id-221">
+                    <c-create-sample-under-journey record-id={selectedJourneyId} visit-id={visitRecord.Id}
+                        onclose={handleSampleClose}></c-create-sample-under-journey>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Pop up to show route map in mobile map only -->
+    <template if:true={showMobileRouteMap}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close "
+                        title="Close" onclick={closeMobileRouteMap}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="bare"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-0115" class="slds-text-heading_medium slds-hyphenate">Route Map</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-22">
+                    <template if:false={isDesktop}>
+                        <iframe src={visualforceUrl} width="100%" height="500px" onload={loadVisitRouteMap}></iframe>
+                    </template>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!--- Pop Up to preview the documen ts under a visit-->
+    <template if:true={docPreview}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close "
+                        title="Close" onclick={hidePreview}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="bare"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-012" class="slds-text-heading_medium slds-hyphenate">Preview</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-23">
+                    <img src={url} width="100%" height="500px"></img>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Pop up to reject the visit  -->
+    <template if:true={showRejectPopup}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close "
+                        title="Close" onclick={hideRejectPopup}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="bare"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Reject Visit</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <lightning-textarea name="rejectReason" label="Reject Reason" value={rejectReason}
+                        onchange={handleChange} required></lightning-textarea>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={hideRejectPopup}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={acceptRejectVisit} name="Cancelled"
+                        id={selectedVisitId}>Reject Visit</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Pop up for rescheduling the visit -->
+    <template if:true={showAmmendPopUp}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close "
+                        title="Close" onclick={hideAmmendPopup}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="bare"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Ammend Visit</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                    <lightning-input type="datetime" name="ammendDateTime" label="Visit Date Time"
+                        value={ammendDateTime} onchange={handleChange} required></lightning-input>
+                    <lightning-textarea name="ammendReason" label="Ammend Reason" value={ammendReason}
+                        onchange={handleChange} required></lightning-textarea>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={hideAmmendPopup}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={acceptRejectVisit} name="Ammend"
+                        id={selectedVisitId}>Submit</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Pop up for field Visit Status -->
+    <template if:true={visitButtons.visitFeedBack}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-03" aria-modal="true"
+            aria-describedby="modal-content-id-3" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close "
+                        title="Close" onclick={handleCancel}>
+                        <!-- onclick={hideAmmendPopup}> -->
+                        <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="bare"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-03" class="slds-text-heading_medium slds-hyphenate">FeedBack Visit</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-3">
+                    <lightning-input type="text" label="Feedback" value={visitFeedback} onchange={handleFeedbackChange}>
+                    </lightning-input>
+
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={handleCancel}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={visitUpdateFeedBack} name="Ammend"
+                        id={selectedVisitId}>Submit</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+
+    <!-- Pop up for upload notes -->
+    <template if:true={visitButtons.uploadPictures}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-04" aria-modal="true"
+            aria-describedby="modal-content-id-4" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close "
+                        title="Close" onclick={handleCancel}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="bare"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-04" class="slds-text-heading_medium slds-hyphenate">Upload Files</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-6">
+                     
+                   <div class="upload-container">
+
+                        <img src={img} alt="My Image" class="upload-illustration" />
+
+                        <div class="drag-drop-container" ondrop={handleDrop} ondragover={handleDragOver}
+                            ondragleave={handleDragLeave}>
+
+                            <p class="drag-text">Drag and drop a file here</p>
+
+                        </div>
+
+                        <div class="custom-file-input">
+                            <input type="file" data-id="file-input" onchange={handleFileChange} class="file-input" />
+                            <label class="custom-label">Browse File</label>
+                        </div>
+
+                        <template if:true={selectedFile}>
+                            <p class="file-name">{selectedFile.name}</p>
+                        </template>
+
+                    </div>
+
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={handleCancel}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={handleUpload} name="Ammend"
+                        disabled={isUploadButtonDisabled} id={selectedVisitId}>Submit</button>
+                </footer>
+                <template if:true={isLoading}>
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </template>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <!-- Pop up for update Project Status -->
+    <template if:true={showProjectSiteStatusPopup}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-site-status" aria-modal="true"
+            aria-describedby="modal-content-site-status" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container custom-modal-width">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close "
+                    title="Close" onclick={handleSiteStatusCancel}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="bare"
+                        size="small"></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                    <h2 id="modal-heading-site-status" class="slds-text-heading_medium slds-hyphenate">
+                        <b>Update Site Status</b>
+                    </h2>
+                </header>
+                <div id="modal-content-site-status" class="slds-modal__content slds-p-around_medium">
+                    <lightning-record-edit-form record-id={visitRecord.Project__c} object-api-name="Project__c"
+                        onsuccess={handleProjStUpdSuccess} onerror={handleProjStUpdError} class="projEditForm">
+                        <lightning-messages></lightning-messages>
+                        <template if:false={isSiteReady}>
+                            <lightning-input-field field-name="Site_Status__c"></lightning-input-field>
+                        </template>
+                    </lightning-record-edit-form>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button icon-name="utility:close" onclick={handleSiteStatusCancel} label="Cancel"
+                        variant="border" class="footer-button"></lightning-button>
+                    <lightning-button icon-name="utility:check" onclick={handleSiteStatusSave} label="Save"
+                        variant="brand" class="slds-m-left_small footer-button">
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+
+        <!-- Backdrop -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+     <!-- Pop up to create new opportuntiy -->
+    <template if:true={showNewOpportunityScreen}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-112" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container custom-modal-width">
+                <button class="slds-button slds-button_icon slds-modal__close " title="Close"
+                    onclick={closeNewOppPopup}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="bare"
+                        size="small"></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <template if:true={visitRecord.accountApproved}>
+                    <div class="slds-modal__content" id="modal-content-id-221a">
+                        <c-navigate-to-new-opp record-id={visitRecord.Account__c} visit-id={visitRecord.Id}
+                            onclose={closeNewOppPopup} oncloseopp ={closeNewOppPopup}></c-navigate-to-new-opp>
+                    </div>
+                </template>
+                <template if:false={visitRecord.accountApproved}>
+                    <div>
+                         <p style="color: red; font-weight: bold;">
+                            The visit's Account is not approved. Please contact your administrator to approve the account..
+                        </p>
+                    </div>
+                </template>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+
+</template>

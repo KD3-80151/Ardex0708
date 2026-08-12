@@ -1,0 +1,21 @@
+.chart-container {
+    width: 100%;
+    height: 100%; /* ✅ Makes sure chart fills parent */
+    position: relative;
+}
+
+canvas.barChart {
+    display: block;
+    height: 100% !important;
+    width: 100% !important;
+}
+.chart-container {
+    position: relative;
+    height: 280px;      
+    width: 100%;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}

@@ -1,0 +1,51 @@
+<template>
+    <template if:true={isAssignedLogisticAssignee}>
+        <div class="container">
+            <div class="main-head">Logistic Approval Form</div>
+            <template if:false={isRejected}>
+                <p class="header">Please accept or reject the record based on the inventory status of the sample line items
+                    associated.</p>
+                <div class="btn-container">
+                    <div class="acpt-btn" data-name="acpt" disabled={sent} onclick={openPopUp}>Accept/Propose New Date</div>
+                    <!-- <div class="rjct-btn" data-name="rjct" disabled={sent} onclick={handleClick}>Reject</div> -->
+                </div>
+            </template>
+            <template if:true={isRejected}>
+                <p style="font-size:1rem;">Please tell us why you’re rejecting this record:</p>
+                <lightning-textarea label="" value={rejectionReason} onchange={handleChange}></lightning-textarea>
+                <div style="margin:1rem;display:flex;justify-content:center;">
+                    <div class="acpt-btn" disabled={sent} data-name="submit" onclick={handleClick}>Submit</div>
+                </div>
+            </template>
+        </div>
+
+        <template if:true={isShowModal}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close" onclick={closePopUp}> 
+                            <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                                size="small"></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Logistic Approval</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <lightning-input label="Current Dispatch Date" value={originalSampleDispatchDate} type="date" disabled> </lightning-input>
+                        <lightning-input type="checkbox" label="Do you want to change this date?" onchange={handleCheckboxChange}> </lightning-input>
+                        <template if:true={isEditable}>
+                            <lightning-input type="date" label="Sample Dispatch Date" value={sample.Sample_Dispatch_Date__c} onchange={handleDateChange}></lightning-input>
+                        </template>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={closePopUp}>Cancel</button>
+                        <button class="slds-button slds-button_brand" data-name="acpt" onclick={handleClick}>Submit</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </template>
+</template>

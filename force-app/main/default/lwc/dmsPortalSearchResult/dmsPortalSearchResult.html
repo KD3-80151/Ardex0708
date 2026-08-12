@@ -1,0 +1,592 @@
+<template>
+    <div class="">
+        <strong class="slds-align_absolute-center">PRODUCTS</strong>
+        <div class="d-flex gap-2 align-items-center filter mt-3">
+            <p>Selected Division Code: <b>{showselectedDivisionCode}</b></p>
+        </div>
+        <div>
+            <p>Selected Product Family: <b>{productFamily}</b></p>
+        </div>
+        <template if:true={filteredProductsCount} >
+            <div><button class="slds-text-align_right add-to-cart1" onclick={handleAddToCart1} >Add To Cart</button></div>
+            <div class="desktop">
+                <table>
+                    <thead>
+                        <th>SI.No</th>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <template if:true={hasDivisionCode}><th>Price</th></template>
+                        <th>Family</th>
+                        <th>Quantity</th>
+                    </thead>
+                    <tbody>
+                        <template for:each={filteredProducts} for:item="product">
+                            <tr key={product.Id}>
+                                <td>{product.sNo}</td>
+                                <td class="image"><img src={product.image} height="80px" width="40px"></img></td>
+                                <td class="text-primary text-decoration-underline" style="cursor: pointer;" data-id={product.Id} onclick={showDetails}>{product.Name}</a></td>
+                                <template if:true={hasDivisionCode}><td>{product.formattedListPrice}</td></template>
+                                <td>{product.Family}</td>
+                                <td>
+                                    <div class="icon-head">
+                                        <span class="icon" data-id={product.Id} onclick={handleMinus}>-</span>
+                                            <input style="width: 50px;" data-id={product.Id} type="number" value={product.quantity} onchange={handleQuantityChange} class="quantity-input" min="0" ></input>
+                                        <span class="icon" data-id={product.Id} onclick={handlePlus}>+</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mobile">
+                <div class="row">
+                    <template for:each={filteredProducts} for:item="product">
+                        <div class="col-6 col-sm-4 col-xl-3 p-1" key={product.Id}>
+                            <div class="d-flex flex-column justify-content-between product-card">
+                                    <div class="thumb" data-id={product.Id} onclick={showDetails}>
+                                        <img src={product.image} alt={product.Name} title={product.Name}/>
+                                        <!-- <span class="badge bg-{product.stockClass} position-absolute top-0 start-0 m-2">{product.stockStatus}</span> -->
+                                        <!-- <span class={product.stockBadgeClass}>{product.stock}</span> -->
+                                        <!-- <div class="quantity-badge position-absolute top-0 end-0 m-2">80</div> -->
+                                    </div>
+                                    <div class="d-flex flex-column product-card-body">
+                                        <h3 class="text-truncate">{product.Name}</h3>
+                                        <template if:true={hasDivisionCode}><p class="weight">{product.formattedListPrice}</p></template>
+                                        <h4>
+                                            Product Family
+                                            <span>{product.Family}</span>
+                                        </h4>
+                                        <div class="row g-2 product-card-footer">
+                                            <div class="col-12 col-xl-6">
+                                                <div class="quantity">
+                                                    <span class="icon" data-id={product.Id} onclick={handleMinus}>-</span>
+                                                    <input type="number" value={product.quantity} data-id={product.Id} oninput={handleQuantityChange} min="0"/>
+                                                    <span class="icon" data-id={product.Id} onclick={handlePlus}>+</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-xl-6">
+                                                <!-- <button class="btn cstm-btn p-2 w-100" data-id={product.Id} onclick={handleAddToCart1}>Add to cart</button> -->
+                                            </div>
+                                        </div>
+                                        <!-- <button class="btn btn-outline-primary btn-sm mt-2 w-100" >VIEW DETAILS</button> -->
+                                    </div>
+                            </div>
+                        </div>
+                    </template> 
+                </div>
+            </div>
+            <template if:true={showSidePanel}>
+                <div class="back-drop" onclick={closeSidePanel}></div>
+                <c-dms-portal-dealer-inventory-details
+                    onclosesidepanel={hideSidePanel}
+                    is-product-details="true"
+                    product-details={selectedProduct}>
+                </c-dms-portal-dealer-inventory-details>
+            </template>
+            <template if:true={addNewAddrComp}>
+            <div class="back-drop" onclick={hideSidePanel2}></div>
+            <c-dms-reusable-address-panel onclosesidepanel={hideSidePanel2} is-address-details="true"
+                logged-account={loggedAccount}></c-dms-reusable-address-panel>
+        </template>
+        </template>
+        <template if:false={filteredProductsCount}>
+            <p class="slds-align_absolute-center text-danger">No Products with the search</p>
+        </template>
+    </div>
+    <div class="">
+        <strong class="slds-align_absolute-center">ORDERS</strong>
+        <template if:true={filteredOrdersCount} >
+            <div class="desktop">
+                <table>
+                    <thead>
+                        <th>SI.No</th>
+                        <th>Order Number</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Details</th>
+                    </thead>
+                    <tbody>
+                        <template for:each={filteredOrders} for:item="order">
+                            <tr key={order.Id}>
+                                <td>{order.sNo}</td>
+                                <td>{order.OrderNumber}</td>
+                                <td>{order.Total_Amount__c}</td>
+                                <td><span style={order.statusBgColor} class="slds-badge slds-p-horizontal_small slds-theme_alert-texture" >{order.Order_Status_External__c}</span></td>
+                                <td><button class="view-datails-button" data-id={order.Id} onclick={hanldeViewDetails}>View Details</button></td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+           <div class="mobile">
+                <div class="row">
+                    <template for:each={filteredOrders} for:item="order">
+                        <div class="col-6 col-sm-4 col-xl-3 p-1" key={order.Id}>
+                            <div class="d-flex flex-column justify-content-between product-card" style="min-height: auto;">
+                                    <!-- <div class="thumb" data-id={order.Id} onclick={showDetails}> -->
+                                        <!-- <img src={order.image} alt={order.Name} title={order.Name}/> -->
+                                        <!-- <span class="badge bg-{product.stockClass} position-absolute top-0 start-0 m-2">{product.stockStatus}</span> -->
+                                        <!-- <span class={product.stockBadgeClass}>{product.stock}</span> -->
+                                        <!-- <div class="quantity-badge position-absolute top-0 end-0 m-2">80</div> -->
+                                    <!-- </div> -->
+                                    <div class="d-flex flex-column product-card-body">
+                                        <h3 class="text-truncate">{order.OrderNumber}</h3>
+                                        <p>
+                                            Status &nbsp;
+                                            <span style={order.statusBgColor} class="slds-badge slds-p-horizontal_small slds-theme_alert-texture slds-align_absolute-right" >{order.Order_Status_External__c}</span>
+                                        </p>
+                                        <p class="weight"><strong>Total Amount :</strong>{order.TotalAmount}</p>
+                                        <div class="row g-2 product-card-footer">
+                                            <!-- <div class="col-12 col-xl-6">
+                                                <div class="quantity">
+                                                    <span class="icon" data-id={order.Id} onclick={handleMinus}>-</span>
+                                                    <input type="number" value={product.quantity} data-id={order.Id} oninput={handleQuantityChange} min="0"/>
+                                                    <span class="icon" data-id={product.Id} onclick={handlePlus}>+</span>
+                                                </div>
+                                            </div> -->
+                                            <div class="col-12 col-xl-6">
+                                                <button class="btn cstm-btn p-2 w-100" data-id={order.Id} onclick={hanldeViewDetails}>View Details</button>
+                                            </div>
+                                        </div>
+                                        <!-- <button class="btn btn-outline-primary btn-sm mt-2 w-100" >VIEW DETAILS</button> -->
+                                    </div>
+                            </div>
+                        </div>
+                    </template> 
+                </div>
+            </div>
+        </template>
+        <template if:false={filteredOrdersCount}>
+            <p class="slds-align_absolute-center text-danger">No Orders with the search</p>
+        </template>
+    </div>
+    <template if:true={showProvisionCodesModal}>
+        <div class="modal fade show d-block custom-modal" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <button type="button" class="close-outside" onclick={closeProvisionCodesModal}
+                        title="Close">&times;</button>
+                    <div class="modal-body">
+                        <template if:false={hasproductFamily}>
+                            <div>
+                                <h1 style="padding-left: 0px;margin-left:0px;font-family: 'Poppins', sans-serif;font-size: 1.2rem;font-weight: 500;"
+                                  class="form-check form-check-inline mb-2 heading ">Select Product Family<span style="color: rgb(223, 14, 14);">*</span></h1>
+                                <label for="family" class="label"></label>
+                                <select id="family" class="form-select" onchange={handleChange}>
+                                    <template for:each={familyOptions} for:item="option">
+                                        <option value={option.value} key={option.value}>{option.label}</option>
+                                    </template>
+                                </select>
+                               <template if:true={hasDiffFamily}>                                   
+                                    <p style="color: red;">
+                                        You have selected products from multiple product families. Please choose products from the same family to proceed.
+                                    </p>
+                                </template>
+
+                                <template if:true={showSelectFamily}>
+                                    <p style="color: red;">Please select Product family to proceed</p>
+                                </template>
+                                <template if:false={showProvisionCodesModalParent}>
+                                    <div class="d-flex justify-content-center gap-3 mt-3">
+                                    <!-- <button class="btn cstm-btn-outline rounded-3 slds-m-top_medium"
+                                        onclick={handleaddressBack}>BACK</button> -->
+                                    <button class="btn cstm-btn rounded-3 slds-m-top_medium" onclick={handleAddressNext}
+                                        data-id="shoppingCart">SAVE</button>
+                                </div>
+                                </template>
+                            </div>
+                        </template>
+                    <template if:true={showProvisionCodesModalParent}>
+                        <!-- DIvision code section -->
+                        <h1 style="padding-left: 0px;margin-left:0px;font-family: 'Poppins', sans-serif;font-size: 1.2rem;font-weight: 500;"
+                            class="form-check form-check-inline mb-2 heading ">Select Division Code</h1>
+                        <!-- <div class="d-flex justify-content-between"> -->
+                            <template if:true={divisioncodes.length}>
+                                <div class="d-flex flex-wrap custom-radio-row " style="padding-left: 0px;margin: 0px;">
+                                    <template for:each={divisioncodes} for:item="code">
+                                        <div key={code.value} class="form-check form-check-inline">
+                                            <input type="radio" class="form-check-input" name="division" id={code.value}
+                                                value={code.value} checked={code.selected}
+                                                onchange={handleDivisionCodeChange} />
+                                            <label class="form-check-label" for={code.value}>{code.label}</label>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                            <!-- <template if:true={is07Or08Code}>
+                                <template if:false={show0708AddressModal}>
+                                    <div class="dropdown-container"> -->
+                                        <!-- <div class="main-text">Select Project</div> -->
+                                        <!-- <lightning-input type="search" placeholder="Type to search..." label="Select Project" required value={searchProjectKey} onchange={handleSearchProject}> </lightning-input>
+                                        <template if:true={filteredOptions.length}>
+                                            <div class="dropdown">
+                                                <template for:each={filteredOptions} for:item="option">
+                                                    <div key={option.value}
+                                                        class="dropdown-item"
+                                                        data-value={option.value}
+                                                        onclick={handleSelectProject}>
+                                                        {option.label}
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+                                        <template if:true={showProjectError}>
+                                            <p class="form-check form-check-inline mb-2 "
+                                                style="padding-left: 0px;margin: 0px;color:red">Select Project To Proceed
+                                            </p>
+                                        </template>
+                                    </div>
+                                    <h1 style="padding-left: 0px;margin-top:2%;margin-left:0px;font-family: 'Poppins', sans-serif;font-size: 0.8rem;font-weight: 500;"
+                                        class="form-check form-check-inline mb-2 heading ">Enter Quote Number(eg -:
+                                        XXXXXX02)</h1>
+                                    <input type="text" oninput={handleEstiamteChange} placeholder="eg :- 00000002"
+                                        value={userEstimate} class="estimate-input " required>
+                                    <button class="btn cstm-btn rounded-3 slds-m-left_large slds-m-vertical_medium"
+                                        onclick={handleCodeNext} data-id="shoppingCart ">Verify</button>
+                                    <template if:true={requireEstimateMsg}>
+                                        <p class="form-check form-check-inline mb-2 "
+                                            style="padding-left: 0px;margin: 0px;color:red">Enter Quote Number To Proceed
+                                        </p>
+                                    </template>
+                                </template>
+                            </template> -->
+                        <!-- </div> -->
+                        <!-- <template if:false={is07Or08Code}> -->
+                            <!-- <div class="d-flex fex-row justify-content-center gap-3"> -->
+                            <!-- <button class="btn cstm-btn-outline rounded-3 slds-m-top_medium" onclick={handleCloseModal}>BACK</button> -->
+                            <!-- <button class="btn cstm-btn rounded-3 slds-m-top_medium" onclick={handleCodeNext} data-id="shoppingCart">Verify</button> -->
+                            <!-- </div> -->
+                        <!-- </template> -->
+                        <!-- Intimate sales section/Estimate Validation -->
+                        <!-- <template if:true={showIntimateToOWner}>
+                            <div class="d-flex flex-row justify-content-center gap-3">
+                                <i class="error pb-4 fa-solid fa-circle-exclamation slds-align_absolute-center slds-m-top_medium"></i>
+                            </div>
+                            <div class="h5 slds-align_absolute-center" style="font-weight:600; max-width: 90%;">Entered quote number is either incorrect or the quote has expired.
+                            Click Intimate Sales to notify Sales, or Use Standard Price.</div>
+
+                            <div class="d-flex fex-row justify-content-center gap-3">
+                                <button class="btn cstm-btn-outline rounded-3 slds-m-top_medium"
+                                    onclick={handleReEnterEstimate}>Use Standard Price</button>
+                                <button class="btn cstm-btn rounded-3 slds-m-top_medium" onclick={handleIntimateSales}
+                                    data-id="shoppingCart">Intimate Sales</button>
+                            </div>
+                        </template>
+                        <template if:true={showIntimateSales}>
+                            <div class="d-flex flex-row justify-content-center gap-3">
+                                <i
+                                    class="error pb-4 fa-solid fa-circle-exclamation slds-align_absolute-center slds-m-top_medium"></i>
+                            </div>
+                            <p class="fw-bold h5 slds-align_absolute-center">Sales have been intimated Please wait for
+                                response.</p>
+                            <div class="d-flex fex-row justify-content-center gap-3">
+                                <button class="btn cstm-btn rounded-3 slds-m-top_medium" onclick={handleCloseModal}
+                                    data-id="shoppingCart">OK</button>
+                            </div>
+                        </template> -->
+                        <!-- Address section -->
+                        <template if:true={show0522MOdal}>
+                            <div class="main-address-section">
+                                <div class="address-section">
+                                    <!-- <div class="dropdown-container"> -->
+                                        <!-- <div class="main-text">Select Project</div> -->
+                                        <!-- <lightning-input type="search" placeholder="Type to search..." label="Select Project" required value={searchProjectKey} onchange={handleSearchProject}> </lightning-input>
+                                        <template if:true={filteredOptions.length}>
+                                            <div class="dropdown">
+                                                <template for:each={filteredOptions} for:item="option">
+                                                    <div key={option.value}
+                                                        class="dropdown-item"
+                                                        data-value={option.value}
+                                                        onclick={handleSelectProject}>
+                                                        {option.label}
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+                                        <template if:true={showProjectError}>
+                                            <p class="form-check form-check-inline mb-2 "
+                                                style="padding-left: 0px;margin: 0px;color:red">Select Project To Proceed
+                                            </p>
+                                        </template>
+                                    </div> -->
+                                    <div class="d-flex justify-content-between align-items-center my-3">
+                                        <div class="main-text">Shipping Address</div>
+                                        <div class="btn-add" onclick={openAddNewAddrComp}>ADD NEW ADDRESS</div>
+                                    </div>
+
+                                    <template if:true={formattedAddresses.length}>
+                                        <div class="address-table-body">
+                                            <table class="address-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="leftTH">Select</th>
+                                                        <th>Address</th>
+                                                        <th class="leftRH">Source</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={formattedAddresses} for:item="addr">
+                                                        <tr key={addr.id}>
+                                                            <td>
+                                                                <input type="radio" name="address" id={addr.id}
+                                                                    data-id={addr.id} checked={addr.selected}
+                                                                    onchange={handleAddrSelect} />
+                                                            </td>
+                                                            <td>
+                                                                <label for={addr.id}
+                                                                    class="addr-label">{addr.address}</label>
+                                                            </td>
+                                                            <td>{addr.source}</td>
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="mobile-card">
+                                            <template for:each={formattedAddresses} for:item="addr">
+                                                <div key={addr.id}>
+                                                    <div class="slds-grid slds-grid-align_left slds-gutters addr-card">
+                                                        <div class="slds-col slds-size_1-of-12">
+                                                            <lightning-input
+                                                                type="radio"
+                                                                name="address2"
+                                                                id={addr.id}
+                                                                data-id={addr.id}
+                                                                checked={addr.selected}
+                                                                onchange={handleAddrSelect}>
+                                                            </lightning-input>
+                                                        </div>
+                                                        <div class="slds-col slds-size_11-of-12">
+                                                            <p><strong>Address : </strong>{addr.address}</p>
+                                                            <p><strong>Source : </strong>{addr.source}</p>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+
+                                    <template if:false={formattedAddresses.length}>
+                                        <div class="no-address">
+                                            <p>You don't have any addresses.</p>
+                                        </div>
+                                    </template>
+                                </div>
+
+
+                                <div class="d-flex justify-content-center gap-3 mt-3">
+                                    <!-- <button class="btn cstm-btn-outline rounded-3 slds-m-top_medium"
+                                        onclick={handleaddressBack}>BACK</button> -->
+                                    <button class="btn cstm-btn rounded-3 slds-m-top_medium" onclick={handleAddressNext}
+                                        data-id="shoppingCart">Save</button>
+                                </div>
+                            </div>
+                        </template>
+                        <template if:true={show0708AddressModal}>
+                            <!-- <h1 style="padding-left: 0px;margin-top:2%;margin-left:0px;font-family: 'Poppins', sans-serif;font-size: 0.8rem;font-weight: 500;"
+                                class="form-check form-check-inline mb-2 heading ">Enter Quote Number(eg -:
+                                XXXXXX02)</h1> -->
+                            <!-- <lightning-record-picker label="Select Quote" placeholder="Search Quotes..." object-api-name="Quote" onchange={handleQuoteChange} value={selectedQuoteId}></lightning-record-picker> -->
+                            <!-- <div class="d-flex flex-row justify-content-center gap-3"> -->
+                            <!-- <button class="btn cstm-btn-outline rounded-3 slds-m-top_medium" onclick={handleCloseModal}>BACK</button> -->
+                            <!-- <input type="text" oninput={handleEstiamteChange} placeholder="eg :- 00000002"
+                                value={userEstimate} class="estimate-input " disabled>
+                            <div class="address-section">
+                                <div class="dropdown-container"> -->
+                                    <!-- <div class="main-text">Select Project</div> -->
+                                    <!-- <lightning-input type="search" placeholder="Type to search..." label="Select Project" required value={searchProjectKey} onchange={handleSearchProject}> </lightning-input>
+                                    <template if:true={filteredOptions.length}>
+                                        <div class="dropdown">
+                                            <template for:each={filteredOptions} for:item="option">
+                                                <div key={option.value}
+                                                    class="dropdown-item"
+                                                    data-value={option.value}
+                                                    onclick={handleSelectProject}>
+                                                    {option.label}
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    <template if:true={showProjectError}>
+                                        <p class="form-check form-check-inline mb-2 "
+                                            style="padding-left: 0px;margin: 0px;color:red">Select Project To Proceed
+                                        </p>
+                                    </template>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div class="main-text">Shipping Address</div> -->
+                                    <!-- <div class="btn-add" onclick={openAddNewAddrComp}>ADD NEW ADDRESS</div> -->
+                                <!-- </div> -->
+
+                                <template if:true={formattedAddressesOf0708.length}>
+                                    <div class="address-table-body">
+                                        <table class="address-table">
+                                            <thead>
+                                                <tr>
+                                                    <th class="leftTH">Select</th>
+                                                    <th>Address</th>
+                                                    <th class="leftRH">Source</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <template for:each={formattedAddressesOf0708} for:item="addr">
+                                                    <tr key={addr.Id}>
+                                                        <td>
+                                                            <input type="radio" name="address" id={addr.id}
+                                                                data-id={addr.id} checked={addr.selected}
+                                                                onchange={handle0708AddrSelect} />
+                                                        </td>
+                                                        <td>
+                                                            <label for={addr.id}
+                                                                class="addr-label">{addr.address}</label>
+                                                        </td>
+                                                        <td>{addr.source}</td>
+                                                    </tr>
+                                                </template>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="mobile-card">
+                                            <template for:each={formattedAddressesOf0708} for:item="addr">
+                                                <div key={addr.id}>
+                                                    <div class="slds-grid slds-grid-align_left slds-gutters addr-card">
+                                                        <div class="slds-col slds-size_1-of-12">
+                                                            <lightning-input
+                                                                type="radio"
+                                                                name="address2"
+                                                                id={addr.id}
+                                                                data-id={addr.id}
+                                                                checked={addr.selected}
+                                                                onchange={handleAddrSelect}>
+                                                            </lightning-input>
+                                                        </div>
+                                                        <div class="slds-col slds-size_11-of-12">
+                                                            <p><strong>Address : </strong>{addr.address}</p>
+                                                            <p><strong>Source : </strong>{addr.source}</p>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </div>
+                                </template>
+
+                                <template if:false={formattedAddressesOf0708.length}>
+                                    <div class="no-address">
+                                        <p>You don’t have any addresses.</p>
+                                    </div>
+                                </template>
+                            </div>
+
+                            <div class="d-flex justify-content-center gap-3 mt-3">
+                                <!-- <button class="btn cstm-btn-outline rounded-3 slds-m-top_medium"
+                                    onclick={handle0708addressBack}>BACK</button> -->
+                                <button class="btn cstm-btn rounded-3 slds-m-top_medium" onclick={handle0708AddressNext}
+                                    data-id="shoppingCart">Save</button>
+                            </div>
+                        </template>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Backdrop -->
+        <div class="modal-backdrop fade show"></div>
+    </template>
+    <template if:true={showErrorModal}>
+        <div class="modal fade show d-block add-to-cart" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content rounded-4 shadow-sm">
+                    <div class="modal-body">
+                        <i class="error pb-4 fa-solid fa-circle-exclamation"></i>
+                        <p class="fw-bold h5">Please add atleast 1 product with 1 quantity for adding it to cart!</p>
+                        <div class="d-flex flex-row gap-3 justify-content-center">
+                            <button class="btn cstm-btn-outline rounded-3" onclick={handleCloseModal}>BACK</button>
+                            <!-- <button class="btn cstm-btn rounded-3" onclick={openComponent} data-id="shoppingCart">GO TO CART</button> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Backdrop -->
+        <div class="modal-backdrop fade show"></div>
+    </template>
+     <template if:true={showDecisionModal}>
+        <div class="modal fade show d-block add-to-cart" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content rounded-4 shadow-sm">
+                    <div class="modal-body">
+                        <i class="error pb-4 fa-solid fa-circle-exclamation"></i>
+                        <p class="fw-bold h5">Please add Products to the Cart or click on dismiss to cancel..</p>
+                        <div class="d-flex flex-row gap-3 justify-content-center">
+                            <button class="btn cstm-btn-outline rounded-3" onclick={handleDismiss}>Dismiss</button>
+                            <button class="btn cstm-btn rounded-3" onclick={handleAddToCart1} data-id="shoppingCart">Add To CART</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Backdrop -->
+        <div class="modal-backdrop fade show"></div>
+    </template>
+    <template if:true={showSuccessModal}>
+            <div class="modal fade show d-block add-to-cart" tabindex="-1" role="dialog">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                    <div class="modal-content rounded-4 shadow-sm">
+                        <div class="modal-body">
+                            <h1>Product added to cart</h1>  
+                            <p>Go to cart to proceed to checkout to complete your purchase.</p>
+                            <div class="d-flex fex-row justify-content-center gap-3">
+                                <button class="btn cstm-btn-outline rounded-3" onclick={handleCloseModal}>BACK</button>
+                                <button class="btn cstm-btn rounded-3" onclick={openComponent} data-id="shoppingCart">GO TO CART</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Backdrop -->
+            <div class="modal-backdrop fade show"></div>
+    </template>
+    <template if:true={showClearCart}>
+        <div class="modal fade show d-block add-to-cart" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content rounded-4 shadow-sm">
+                    <div class="modal-body">
+                        <i class="error pb-4 fa-solid fa-circle-exclamation"></i>
+                        <p class="fw-bold h5">To Proceed ahead either clear your cart or place your order!</p>
+                        <div class="d-flex flex-row gap-3 justify-content-center">
+                            <button class="btn cstm-btn-outline rounded-3" onclick={clearCart}>CLEAR CART</button>
+                            <button class="btn cstm-btn rounded-3" onclick={openComponent} data-id="shoppingCart">PLACE ORDER</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Backdrop -->
+        <div class="modal-backdrop fade show"></div>
+    </template>
+    <template if:true={hasQuote}>
+        <div class="modal fade show d-block add-to-cart" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content rounded-4 shadow-sm">
+                    <div class="modal-body">
+                        <i class="error pb-4 fa-solid fa-circle-exclamation"></i>
+                        <p class="fw-bold h5">The current cart already associated with the quote,To Proceed ahead either clear your cart or place your order!</p>
+                        <div class="d-flex flex-row gap-3 justify-content-center">
+                            <button class="btn cstm-btn-outline rounded-3" onclick={clearCart2}>CLEAR CART</button>
+                            <button class="btn cstm-btn rounded-3" onclick={openComponent} data-id="shoppingCart">PLACE ORDER</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Backdrop -->
+        <div class="modal-backdrop fade show"></div>
+    </template>
+    <template if:true={showViewDetailsDashboard}>
+        <div class="back-drop" onclick={closeSidePanel}></div>
+        <c-dms-reusable-side-panel oncancelorder={handleCancelEvent} onclosesidepanel={closeSidePanel} is-order-details="true"   order-details={orderDetails} logged-account={loggedAccount} logged-user={loggedUser} status-steps={statusSteps}></c-dms-reusable-side-panel>
+    </template>
+</template>

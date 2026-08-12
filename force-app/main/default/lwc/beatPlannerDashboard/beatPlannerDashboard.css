@@ -1,0 +1,449 @@
+.mainDivTravelInsights{
+    background-color: #F3F3F3;
+    padding: 20px 8px;
+}
+.travelName{
+    color: #0158A5;
+    font-size: 20px;
+    font-weight: 600;
+}
+.wrapper {
+    padding: 0 11px;;
+    background: #F3F3F3;
+}
+@media (max-width: 767px) {
+    .wrapper {
+        background: #F3F3F3;
+        padding: 0% !important;
+    }
+}
+@media (max-width: 767px) {
+    .mainDivTravelInsights{
+        background-color: #F3F3F3;
+        padding: 0% !important;
+    }
+}
+.main-container {
+    background: #f5f5f5;
+}
+.week-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+@media (max-width: 767px) {
+    .week-card{
+        background: white;
+        padding: 10px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+}
+.week-header {
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+@media (max-width: 767px) {
+    .week-header {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+}
+.week-body {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+@media (max-width: 767px) {
+    .week-body {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+}
+.tag {
+    display: inline-block;
+    padding: 2px 0px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+}
+@media (max-width: 767px) {
+    .tag {
+        display: inline-block;
+        padding: 2px 0px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        color: white;
+    }
+}
+.tabsetPadding{
+    padding: 0px;
+}
+@media (max-width: 767px) {
+    .tabsetPadding{
+        padding: 10px 0;
+    }
+}
+.site-visit {
+    background-color: #4A90E2;
+}
+.cp-visit {
+    background-color: #7ED321;
+}
+.new-partner {
+    background-color: #EB5569;
+}
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    flex-wrap: wrap;
+}
+
+.title-section h2 {
+    margin: 0;
+    font-size: 23px;
+}
+
+.travelInsightName{
+    padding-bottom: 10px;
+}
+@media (max-width: 767px) {
+    .travelInsightName{
+        padding-bottom: 0px;
+    }
+}
+@media (max-width: 767px) {
+    .title-section h2 {
+        margin: 0;
+        font-size: 18px;
+    }
+}
+.header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: linear-gradient(90deg, #6DA2EA, #DFB5FF);
+    border-radius: 8px;
+    color: white;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.totalHeaderCounts{
+    font-size: 14px;
+    background: white;
+    color: black;
+    padding: 5px 25px;
+    border-radius: 5px;
+    margin-right: 20px;
+    margin-top: 5px;
+}
+@media (max-width: 767px) {
+    .totalHeaderCounts{
+        font-size: 12px;
+        background: white;
+        color: black;
+        padding: 5px 8px;
+        border-radius: 5px;
+        margin-right: 5px;
+        margin-top: 10px;
+    }
+}
+.title-section{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.counts{
+    color: #6DA2EA;
+    font-weight: 600;
+    padding-left: 10px;
+}
+.status-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 15px;
+}
+
+.pendingCss {
+    background: #FF9A3C;
+    color: white;
+    padding: 2px 2px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+.approvedCss{
+    background: #00C6B7;
+    color: white;
+    padding: 2px 2px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+.approve-btn {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+th {
+    background: #2b77da;
+    color: white;
+    font-weight: 500;
+}
+.travelPendingCss {
+    background: #e0e0e0;
+    color: #333;
+    padding: 0.3rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+.travelApprovedCss {
+    background: #DFF1D0;
+    color: #149418;
+    padding: 0.3rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+.travelUnderApprovalCss{
+    background: #FFF7DC;
+    color: #FEA100;
+    padding: 0.3rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+.approvedButtonCss {
+    display: inline-flex;
+    align-items: center;
+    background-color: #00C6B7;
+    border-radius: 40px;
+    padding: 3px 10px 3px 2px;
+    font-weight: 400;
+    font-size: 14px;
+    color: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.pendingButtonCss{
+    display: inline-flex;
+    align-items: center;
+    background-color: #FF9A3C;
+    border-radius: 40px;
+    padding: 3px 10px 3px 2px;
+    font-weight: 400;
+    font-size: 14px;
+    color: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.approvedButtonCss .icon-wrapper {
+    background-color: white;
+    border-radius: 50%;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    width: 24px;
+    height: 24px;
+}
+.pendingButtonCss .icon-wrapper {
+    background-color: white;
+    border-radius: 50%;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    width: 24px;
+    height: 24px;
+}
+.approvedButtonCss .check-icon {
+    --sds-c-icon-color-foreground-default: #00C6B7;
+}
+.pendingButtonCss .check-icon {
+    --sds-c-icon-color-foreground-default: #FF9A3C;
+}
+.card {
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 10px;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.status {
+    display: flex;
+    align-items: center;
+}
+.container {
+    display: flex;
+    width: 100%;
+}
+.section {
+    box-sizing: border-box;
+}
+.section-35 {
+    width: 35%;
+    margin-right: 10px;
+}
+.section-65 {
+    width: 65%;
+}
+.paddingRight{
+    padding-right: 0;
+}
+.whiteIcon{
+    --sds-c-icon-color-foreground-default: white;
+    padding-right: 10px;
+}
+.createBeatPlan{
+    cursor: pointer;
+    padding: 7px 20px 7px 20px;
+    background: #6BBD6E;
+    border-radius: 4px;
+}
+.noBeatText{
+    font-size: 16px;
+    font-weight: 600;
+    padding: 5px;
+}
+.bgWhite{
+    background: white;
+    /* border-radius: 4px; */
+}
+.approvalImg{
+    width: 30%;
+    padding-top: 35px;
+}
+.approvalSent{
+    font-size: 18px;
+    font-weight: 600;
+}
+.sendForApp{
+    background-color: #6BBD6E;
+    padding: 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+}
+.slds-modal__header{
+    border: none;
+    float: left;
+}
+.paddingTop{
+    padding-top: 30px;
+}
+.paddingTop2{
+    padding-top: 20px;
+}
+.targetCss{
+    border: 1px solid #666666;
+    padding: 5px;
+    border-radius: 4px;
+}
+.targetNumWidth{
+    width: 50%;
+}
+.footerMonthlyBeatPlan{
+    background-color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+}
+.buttonColors{
+    color: white;
+    background-color: #6BBD6E;
+    border: 1px solid #6BBD6E;
+    cursor: pointer;
+}
+.targetCard{
+    border: 1px solid #666666;
+    border-radius: 4px;
+    padding-bottom: 25px;
+}
+.closeIcon{
+    cursor: pointer;
+}
+.locationText{
+    color: white;
+    font-size: 17px;
+    font-weight: 500;
+}
+.routePlan {
+    background-color: #6CA1E9;
+    border-radius: 4px;
+    padding: 12px;
+}
+.icon {
+    margin-right: 0.25rem;
+    --sds-c-icon-color-foreground-default: white;
+}
+.widthCss{
+    width: 70%;
+}
+.clientName{
+    font-size: 14px;
+    background: white;
+    padding: 7px;
+    border-radius: 4px;
+    margin: 10px;
+    cursor: pointer;
+}
+.clientName1{
+    border-radius: 4px;
+    margin: 10px;
+}
+.clientHeader{
+    padding: 4px 0 4px 10px;
+}
+.redColor{
+    background-color: red;
+}
+.greenColor{
+    background-color: #6BBD6E;
+}
+.blueColor{
+    background-color: #026BF9;
+}
+.orangeColor{
+    background-color: #cc8500;
+}
+.blackColor{
+    background-color: #333333;
+}

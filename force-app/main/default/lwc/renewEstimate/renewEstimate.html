@@ -1,0 +1,34 @@
+<template>
+        <lightning-card >
+            <div class="slds-p-around_medium">
+                <div class="slds-align_absolute-center slds-text-heading_small">Renew Quote</div>
+                <!-- Expiration Date (read-only) -->
+                <lightning-input
+                    label="Expiration Date"
+                    type="date"
+                    value={expirationDate}
+                    disabled>
+                </lightning-input>
+
+                <!-- Renew Expiration Date (editable) -->
+                <lightning-input
+                    label="Renew Expiration Date"
+                    type="date"
+                    value={renewExpirationDate}
+                    onchange={handleDateChange}>
+                </lightning-input>
+
+                <!-- Save button -->
+                <div class="slds-m-top_small slds-align_absolute-center">
+                    <lightning-button
+                        label="Save"
+                        variant="brand"
+                        onclick={handleSaveClick}
+                        disabled={isSaving}>
+                    </lightning-button>
+                </div>
+
+            </div>
+        </lightning-card>
+
+</template>

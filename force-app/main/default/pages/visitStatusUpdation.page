@@ -1,0 +1,114 @@
+<apex:page controller="visitStatusController" action="{!init}" sidebar="false" showHeader="false">
+    <style>
+        .center-align {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 85vh;
+        margin: 0;
+        flex-direction: column;
+        }
+        textarea {
+        width: 300px;
+        height: 100px;
+        }
+        .submit-btn {
+        margin-top: 10px;
+        }
+        .reject-form .form-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: #f9f9f9;
+        padding: 20px 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        width: 350px;
+        }
+        
+        .form-label {
+        font-weight: bold;
+        margin-bottom: 8px;
+        font-size: 16px;
+        color: #333;
+        text-align: left;
+        width: 100%;
+        }
+        
+        .form-textarea {
+        width: 100%;
+        height: 120px;
+        padding: 10px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        resize: vertical;
+        box-sizing: border-box;
+        margin-bottom: 15px;
+        }
+        
+        .form-submit {
+        background-color: #0070d2;
+        color: white;
+        padding: 10px 20px;
+        font-size: 15px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        }
+        
+        .form-submit:hover {
+        background-color: #005fb2;
+        }
+        
+    </style>
+    
+    <apex:pageMessages />
+    
+    <div class="center-align">
+        <apex:image url="{!$Resource.ArdexEnduraLogo}" alt="Ardex Endura Logo" width="200" style="margin-bottom:20px;"/>
+        <apex:outputPanel rendered="{!responseAlreadySubmitted}">
+            <apex:image url="{!$Resource.responseSubmitted}" alt="Response Submitted" width="300" height="300"/>
+        </apex:outputPanel>
+        
+        <apex:outputPanel rendered="{!isTimedOut}">
+            <apex:image url="{!$Resource.timedOut}" alt="Timed Out" width="300" height="300"/>
+        </apex:outputPanel>
+        
+        <apex:outputPanel rendered="{!showVisitAccepted}">
+            <apex:image url="{!$Resource.visitAccepted}" alt="Visit Accepted" width="300" height="300"/>
+        </apex:outputPanel>
+        
+        <apex:outputPanel rendered="{!showRejectForm}">
+            <apex:form styleClass="reject-form">
+                <div class="form-container">
+                    <label for="rejectReason" class="form-label">Please tell us why you’re rejecting this record:</label>
+                    <apex:inputTextarea value="{!rejectReason}" id="rejectReason" styleClass="form-textarea"/>
+                    <apex:commandButton value="Submit" action="{!submitRejectReason}" styleClass="form-submit"/>
+                </div>
+            </apex:form>
+        </apex:outputPanel>
+        
+        <apex:outputPanel rendered="{!showAssignToDealer}">
+            <apex:form >
+                <label for="rejectReason" class="form-label">Please select any of the Dealer:</label>
+                <apex:pageBlock >
+                    <apex:pageBlockSection >
+                        <apex:selectList value="{!selectedUserId}" size="1">
+                            <apex:selectOptions value="{!picklistOptions}"/>
+                        </apex:selectList>
+                    </apex:pageBlockSection>
+                </apex:pageBlock>
+                <apex:commandButton value="Submit" action="{!assignToDealer}" styleClass="form-submit"/>
+            </apex:form>
+        </apex:outputPanel>
+        
+        <apex:outputPanel rendered="{!showThankYou}">
+            <apex:image url="{!$Resource.thankyouVisit}" alt="Thank You" width="300" height="300"/>
+        </apex:outputPanel>
+         <apex:outputPanel rendered="{!showRejectImage}">
+            <apex:image url="{!$Resource.thankyou3}" alt="Thank You" width="300" height="300"/>
+        </apex:outputPanel>
+    </div>
+</apex:page>

@@ -1,0 +1,199 @@
+<template>
+  <template if:true={quoteExpired}>
+        <div class="slds-align_absolute-center slds-m-around_medium"
+          style="width: 100%; height:100%; font-weight:500; font-size:large; color:red;">
+          This quote has expired. Please renew it to proceed further!
+        </div>
+  </template>
+  <template if:false={quoteExpired}>
+    <template if:false={showVerificationPending}>
+      <template if:true={showSecondScreen}>
+        <template if:true={isLoading}>
+          <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </template>
+        <template if:false={isLoading}>
+          
+              <div class="slds-m-top_medium" style="width: 100%; height:100%">
+                <div class="header slds-align_absolute-center">
+                  <lightning-icon icon-name="standard:orders" size="medium"></lightning-icon>&nbsp;&nbsp;&nbsp;Create Sales
+                  Indent
+                </div>
+                <div class="slds-grid slds-gutters slds-m-around_medium slds-align_absolute-center">
+                  <div class="slds-col slds-size_2-of-3">
+                      <lightning-input 
+                          type="text" 
+                          label="PO Number" 
+                          value={poNumber}
+                          onchange={handlePONumberChange}
+                          disabled={hasPO} 
+                          required>
+                      </lightning-input>
+                  </div>
+                  
+                  <template if:false={hasPO}>
+                      <div class="slds-col slds-size_1-of-3 slds-p-top_large">
+                          <lightning-button 
+                              label="Search" 
+                              variant="brand"
+                              onclick={handleSearchPO}>
+                          </lightning-button>
+                      </div>
+                  </template>
+                </div>
+                <template if:true={POLineItems.length}>
+                  <div class="slds-show_large slds-show_medium scrollable-table-container">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered ">
+                      <thead>
+                        <tr class="slds-line-height_reset" style="padding: 10px;">
+                          <th scope="col">
+                            <div class="slds-truncate">S.NO</div>
+                          </th>
+                          <th scope="col" style="width: 300px;">
+                            <div class="slds-truncate">Product</div>
+                          </th>
+                          <th scope="col">
+                            <div class="slds-truncate">Unit Price</div>
+                          </th>
+                          <!-- <th scope="col"><div class="slds-truncate">Discount(%)</div></th> -->
+                          <th scope="col">
+                            <div class="slds-truncate">Available Quantity</div>
+                          </th>
+                          <th scope="col">
+                            <div class="slds-truncate">Quantity</div>
+                          </th>
+                          <th scope="col">
+                            <div class="slds-truncate">Total Price</div>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <template for:each={itemsTodisplay} for:item="item">
+                          <tr key={item.Id}>
+                            <td>{item.index}</td>
+                            <td>
+                              <div class="slds-grid slds-grid_vertical-align-center">
+                                <div class="slds-m-right_small">
+                                  <img class="slds-avatar slds-avatar_small" src={item.imageUrl} alt={item.ProductId__r.Name}
+                                  style="width: 40px; height: 40px;" />
+                                </div>
+
+                                <div style="white-space: normal;">
+                                  <div class="slds-text-title_bold">{item.ProductId__r.Name}</div>
+                                  <div class="slds-text-color_weak">{item.ProductId__r.ProductCode}</div>
+                                </div>
+                              </div>
+                            </td>
+
+
+                            <td>{item.price}</td>
+                            <!-- <td>{item.Discount}%</td> -->
+                            <td>
+                              {item.Remaining_Quantity__c}
+                            </td>
+                            <td>
+                              <lightning-input type="number" value={item.itemQty} data-id={item.Id} min="0"
+                                max={item.Remaining_Quantity__c}
+                                message-when-range-overflow="Entered quantity exceeds available quantity"
+                                message-when-range-underflow="Quantity cannot be less than zero"
+                                onchange={handleQuantityChange}>
+                              </lightning-input>
+                            </td>
+                            <td>{item.totalPrice}</td>
+                          </tr>
+                        </template>
+                      </tbody>
+                    </table>
+                  </div>
+                  <!-- Mobile / Narrow view -->
+<div class="slds-hide_large">
+    <div class="mobile-card-list">
+        <template for:each={itemsTodisplay} for:item="item">
+            <div key={item.Id} class="slds-card mobile-card">
+                <div class="slds-p-around_small">
+
+                    <!-- Header row: S.No + Product -->
+                    <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_x-small mobile-header-row">
+
+                        <span class="slds-text-title_bold slds-m-right_x-small">
+                            {item.index}.
+                        </span>
+
+                        <img class="slds-avatar slds-avatar_small slds-m-right_x-small"
+                             src={item.imageUrl}
+                             alt={item.ProductId__r.Name} />
+
+                        <div class="mobile-product-info">
+                            <div class="slds-text-title_bold slds-truncate">
+                                {item.ProductId__r.Name}
+                            </div>
+                            <div class="slds-text-color_weak slds-text-body_small slds-truncate">
+                                {item.ProductId__r.ProductCode}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Unit Price -->
+                    <div class="slds-grid slds-grid_align-spread slds-m-bottom_x-small">
+                        <span class="left-label">Unit Price</span>
+                        <span>{item.price}</span>
+                    </div>
+
+                    <!-- Available Quantity -->
+                    <div class="slds-grid slds-grid_align-spread slds-m-bottom_x-small">
+                        <span class="left-label">Available Qty</span>
+                        <span>{item.Remaining_Quantity__c}</span>
+                    </div>
+
+                    <!-- Quantity Input -->
+                    <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-m-bottom_x-small">
+                        <span class="left-label">Quantity</span>
+                        <lightning-input
+                            class="compact-input"
+                            type="number"
+                            value={item.itemQty}
+                            data-id={item.Id}
+                            min="0"
+                            max={item.Remaining_Quantity__c}
+                            variant="label-hidden"
+                            message-when-range-overflow="Entered quantity exceeds available quantity"
+                            message-when-range-underflow="Quantity cannot be less than zero"
+                            onchange={handleQuantityChange}>
+                        </lightning-input>
+                    </div>
+
+                    <!-- Total Price -->
+                    <div class="slds-grid slds-grid_align-spread">
+                        <span class="left-label">Total Price</span>
+                        <span>{item.totalPrice}</span>
+                    </div>
+
+                </div>
+            </div>
+        </template>
+    </div>
+</div>
+
+                  <div class="slds-align_absolute-center slds-m-top_large">
+                    <c-custom-pagination-comp class="jobPagination" list={POLineItems} onpagechanged={jobPaginationCallback}></c-custom-pagination-comp>
+                  </div>
+                </template>
+              </div>
+              <div class="slds-p-around_medium slds-grid slds-grid_align-end footer-fixed">
+                <lightning-button variant="neutral" label="Close" onclick={handleClose}></lightning-button>
+                <lightning-button class="slds-m-left_small" variant="brand" label="Create" onclick={handleCreateOrder}>
+                </lightning-button>
+              </div>
+        </template>
+      </template>
+    </template>
+    <template if:true={showVerificationPending}>
+      <div class="slds-align_absolute-center slds-m-around_medium"
+          style="width: 100%; height:100%; font-weight:500; font-size:large; color:red;">
+          Please verify documents to proceed further!
+        </div>
+    </template>
+      <template if:true={showFirstScreen}>
+      <c-create-p-o-from-quote record-id={recordId} onclose={handleClose} oncreatepo={handleCreatePO} oncancelclick={handleChildCLose} child="true"></c-create-p-o-from-quote>
+      </template>
+  </template>
+</template>

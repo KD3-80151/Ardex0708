@@ -1,0 +1,137 @@
+<apex:page showHeader="false" sidebar="false" applyHtmlTag="false" applyBodyTag="false">
+    <html>
+        <head>
+            <title>Route Map</title>
+            <script src="{!URLFOR($Resource.mapboxJs)}"></script>
+            <link href="{!URLFOR($Resource.mapboxCss)}" rel="stylesheet" />
+            <style>
+                body { margin: 0; padding: 0; }
+                #map { height: 100vh; width: 100%; }
+                .mapboxgl-popup-content {
+                    padding: 10px;
+                    border-radius: 4px;
+                }
+            </style>
+        </head>
+        <body>
+            <div id="map"></div>
+            <script>
+                const ACCESS_TOKEN = '{!$Label.mapBoxAccessToken}';
+                mapboxgl.accessToken = ACCESS_TOKEN;
+                
+                window.addEventListener('message', (event) => {
+                    if (event.data && event.data.type === 'SEND_LOCATIONS') {
+                        const locations = event.data.locations;
+                        renderMap(locations);
+                    }
+                });
+                
+                function renderMap(locations) {
+                    if (!locations || locations.length === 0) {
+                        console.error('No locations provided');
+                        return;
+                    }
+
+                    const map = new mapboxgl.Map({
+                        container: 'map',
+                        style: 'mapbox://styles/mapbox/streets-v11',
+                        center: locations[0].coords,
+                        zoom: 12
+                    });
+
+                    map.on('load', () => {
+                        const createCustomMarker = (color) => {
+                            return `<svg width="30" height="40" viewBox="0 0 30 40" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M15 0C6.715 0 0 6.715 0 15c0 10.5 15 25 15 25s15-14.5 15-25c0-8.285-6.715-15-15-15z" fill="${color}"/>
+                                <circle cx="15" cy="15" r="5" fill="#FFFFFF"/>
+                            </svg>`;
+                        };
+
+                        // Check if we have a designated start location
+                        const hasStartLocation = locations.length > 0 && locations[0].isStartLocation;
+                        
+                        // Add markers
+                        locations.forEach((loc, index) => {
+                            let color;
+                            if (hasStartLocation) {
+                                if (index === 0) {
+                                    color = '#2ECC71'; // Start location color (green)
+                                } else if (index === locations.length - 1) {
+                                    color = '#E74C3C'; // Last location color (red)
+                                } else {
+                                    color = '#3498DB'; // Intermediate locations (blue)
+                                }
+                            } else {
+                                color = '#9B59B6'; // All locations same color (purple) when no start
+                            }
+                            
+                            const svgString = createCustomMarker(color);
+                            const svgUrl = `data:image/svg+xml,${encodeURIComponent(svgString)}`;
+                            
+                            const el = document.createElement('div');
+                            el.className = 'marker';
+                            el.style.backgroundImage = `url("${svgUrl}")`;
+                            el.style.width = '30px';
+                            el.style.height = '40px';
+                            el.style.backgroundSize = '100%';
+
+                            const popup = new mapboxgl.Popup({ offset: 25 })
+                                .setText(loc.name);
+                            
+                            new mapboxgl.Marker(el)
+                                .setLngLat(loc.coords)
+                                .setPopup(popup)
+                                .addTo(map);
+                        });
+
+                        // Only calculate route if we have a start location and multiple points
+                        if (hasStartLocation && locations.length > 1) {
+                            const coordinates = locations.map(l => l.coords.join(',')).join(';');
+                            fetch(`https://api.mapbox.com/directions/v5/mapbox/driving/${coordinates}?geometries=geojson&access_token=${ACCESS_TOKEN}`)
+                                .then(res => res.json())
+                                .then(data => {
+                                    if (data.routes && data.routes[0]) {
+                                        map.addSource('route', {
+                                            type: 'geojson',
+                                            data: {
+                                                type: 'Feature',
+                                                properties: {},
+                                                geometry: data.routes[0].geometry
+                                            }
+                                        });
+                                        
+                                        map.addLayer({
+                                            id: 'route',
+                                            type: 'line',
+                                            source: 'route',
+                                            layout: {
+                                                'line-join': 'round',
+                                                'line-cap': 'round'
+                                            },
+                                            paint: {
+                                                'line-color': '#3887be',
+                                                'line-width': 5,
+                                                'line-opacity': 0.75
+                                            }
+                                        });
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('Error fetching route:', error);
+                                });
+                        }
+
+                        // Fit bounds to all markers
+                        const bounds = new mapboxgl.LngLatBounds();
+                        locations.forEach(loc => bounds.extend(loc.coords));
+                        map.fitBounds(bounds, { 
+                            padding: {top: 50, bottom: 50, left: 50, right: 50},
+                            maxZoom: 13, 
+                            minZoom: 11 
+                        });
+                    });
+                }
+            </script>
+        </body>
+    </html>
+</apex:page>

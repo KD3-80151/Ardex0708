@@ -1,0 +1,857 @@
+<template>
+    <template if:false={isLoading}>
+        <div class="mainDiv">
+            <p class="heading">Orders OverView</p>
+            <div>
+                <div class="orders-tabs">
+                    <ul class="nav nav-tabs">
+                        <template for:each={tabs} for:item="tab">
+                            <li class="nav-item" key={tab.id}>
+                                <button
+                                    class={tab.class}
+                                    data-id={tab.id}
+                                    onclick={handleTabClick}
+                                    type="button">
+                                    {tab.label}
+                                </button>
+                            </li>
+                        </template>
+                    </ul>
+                    <div class="tab-content">
+                        <template if:true={isUpcoming}>
+                            <template if:true={hasUpcomingOrders}>
+                                <template if:true={tileView}>
+                                    <div class="card-container">
+                                        <template for:each={upcomingOrders} for:item="order">
+                                            <div key={order.Id} class="order-card d-flex flex-column justify-content-between h-auto">
+                                                <div class="order-info">
+                                                    <p class="order-id">{order.OrderNumber}</p>
+                                                    <!-- <div class="product-name">{order.pdts}</div> -->
+                                                    <span class="status-badge">Upcoming</span>
+                                                </div>
+                                                <div class="order-header">
+                                                    <div class="scrollable-images">
+                                                        <template for:each={order.OrderItems} for:item="orderItem">
+                                                            <img key={orderItem.Id} src={orderItem.imageUrl} title={orderItem.Product2.Name} alt="Product image" class="product-image" />
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                                <p class="shipping">Shipping Address</p>
+                                                <p class="shipping-address">{order.shippingAddress}</p>
+                                                <div class="order-info">
+                                                    <div class="labels">
+                                                        <p class="quantity">Total Amount:</p>
+                                                    </div>
+                                                    <div class="values">
+                                                        <p class="quantityValue">{order.TotalAmount}</p>
+                                                    </div>
+                                                </div>
+                                                <template if:true={order.editable}>
+                                                    <div class="viewDetailsBtn mb-2" onclick={editOrder} data-id={order.Id}>Edit Order</div>
+                                                </template>
+                                                <div class="button-group">
+                                                    <div class="orderButtonCancel" onclick={cancelOrderRecord} data-id={order.Id}>Cancel Order</div>
+                                                    <div class="orderButtonSelect" onclick={handleSidePanel} data-id={order.Id} data-key="track">Track Order</div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                                <template if:true={listView}>
+                                    <div class="container-fluid">
+                                        <div class="card-body p-0">
+                                            <table class="table table-hover align-middle mb-0">
+                                                <thead class="table-light">
+                                                    <tr>
+                                                        <th>Order #</th>
+                                                        <th>Products</th>
+                                                        <th>Shipping Address</th>
+                                                        <th>Amount</th>
+                                                        <!-- <th>Status</th> -->
+                                                        <th class="text-center">Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={upcomingOrders} for:item="order">
+                                                        <tr key={order.Id}>
+                                                            <td class="fw-semibold">{order.OrderNumber}</td>
+                                                            <td class="d-flex align-items-center gap-2 flex-wrap">
+                                                                <template for:each={order.OrderItems} for:item="orderItem">
+                                                                    <img key={orderItem.Id}
+                                                                        src={orderItem.imageUrl}
+                                                                        alt="Product image"
+                                                                        title={orderItem.Product2.Name}
+                                                                        class="rounded"
+                                                                        style="width: 48px; height: 48px; object-fit: cover;">
+                                                                </template>
+                                                            </td>
+                                                            <td>{order.shippingAddress}</td>
+                                                            <td>{order.TotalAmount}</td>
+                                                            <!-- <td>
+                                                                <span class="status-badge">Upcoming</span>
+                                                            </td> -->
+                                                            <!-- Actions Menu -->
+                                                            <td class="text-center">
+                                                                <lightning-button-menu
+                                                                    alternative-text="Actions"
+                                                                    icon-name="utility:rows"
+                                                                    menu-alignment="auto"
+                                                                    onselect={handleMenuSelect}
+                                                                    data-id={order.Id}>
+                                                                    <template if:true={order.editable}>
+                                                                        <lightning-menu-item label="Edit Order" value="edit" data-id={order.Id}></lightning-menu-item>
+                                                                    </template>
+                                                                    <lightning-menu-item label="CANCEL ORDER" value="cancel" data-id={order.Id}></lightning-menu-item>
+                                                                    <lightning-menu-item label="TRACK ORDER" value="track" data-id={order.Id} data-key="track"></lightning-menu-item>
+                                                                </lightning-button-menu>
+                                                            </td>
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template> 
+                            <template if:false={hasUpcomingOrders}>
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h3 class="card-title" style=" font-weight: bolder;">Upcoming Orders Not Found</h3>
+                                        <p class="card-text">You don’t have any cancelled orders at the moment. Please contact support for futher assistance</p>
+                                    </div>      
+                                </div>
+                            </template> 
+                        </template>
+                        
+                        <!-- <template if:true={isPending}>
+                            <div class="card-container">
+                                <template for:each={pendingOrders} for:item="order">
+                                    <div key={order.Id} class="order-card">
+                                        <template for:each={order.OrderItems} for:item="orderItem">
+                                            <div key={orderItem.Id}>
+                                                <div class="order-header">
+                                                    <img src={order.imageUrl} alt="Product image" class="product-image" />
+                                                    <div class="order-info">
+                                                        <p class="order-id">{order.OrderNumber}</p>
+                                                        <p class="product-name">{orderItem.Product2.Name}</p>
+                                                    </div>
+                                                    <span class="status-badge-pending">Pending</span>
+                                                </div>
+                                                <p class="shipping">Shipping Address</p>
+                                                <p class="shipping-address">{order.shippingAddress}</p>
+                                                <div class="order-info">
+                                                    <div class="labels">
+                                                        <p class="quantity">Quantity:</p>
+                                                        <p class="quantity">Total Amount:</p>
+                                                    </div>
+                                                    <div class="values">
+                                                        <p class="quantityValue">{orderItem.Quantity}</p>
+                                                        <p class="quantityValue">₹{orderItem.TotalPrice}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                        <div class="button-group">
+                                            <div class="orderButtonCancel" onclick={cancelOrder}>Cancel Order</div>
+                                            <div class="orderButtonSelect" onclick={trackOrder} data-id={order.Id}>Track Order</div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template> -->
+                        <template if:true={isCompleted}>
+                            <template if:true={hasCompletedOrders}>
+                                <template if:true={tileView}>
+                                    <div class="card-container">
+                                        <template for:each={completedOrders} for:item="order">
+                                            <div key={order.Id} class="order-card d-flex flex-column justify-content-between h-auto">
+                                                <div class="order-info">
+                                                    <p class="order-id">{order.OrderNumber}</p>
+                                                    <!-- <div class="product-name">{order.pdts}</div> -->
+                                                    <span class="status-badge-completed">Completed</span>
+                                                </div>
+                                                <div class="order-header">
+                                                    <div class="scrollable-images">
+                                                        <template for:each={order.OrderItems} for:item="orderItem">
+                                                            <img key={orderItem.Id} src={orderItem.imageUrl} title={orderItem.Product2.Name} alt="Product image" class="product-image" />
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                                <p class="shipping">Shipping Address</p>
+                                                <p class="shipping-address">{order.shippingAddress}</p>
+                                                <div class="order-info">
+                                                    <div class="labels">
+                                                        <p class="quantity">Total Amount:</p>
+                                                    </div>
+                                                    <div class="values">
+                                                        <p class="quantityValue">{order.TotalAmount}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="button-group">
+                                                    <!-- <div class="orderButtonCancel" onclick={openReturnModal} data-id={order.Id}>RETURN ORDER</div> -->
+                                                    <div class="orderButtonSelect" onclick={handleSidePanel} data-id={order.Id} data-key="complete">VIEW DETAILS</div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                                <template if:true={listView}>
+                                    <div class="container-fluid">
+                                        <div class="card-body p-0">
+                                            <table class="table table-hover align-middle mb-0">
+                                                <thead class="table-light">
+                                                    <tr>
+                                                        <th>Order #</th>
+                                                        <th>Products</th>
+                                                        <th>Shipping Address</th>
+                                                        <th>Amount</th>
+                                                        <!-- <th>Status</th> -->
+                                                        <th class="text-center">Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={completedOrders} for:item="order">
+                                                        <tr key={order.Id}>
+                                                            <td class="fw-semibold">{order.OrderNumber}</td>
+                                                            <td class="d-flex align-items-center gap-2 flex-wrap">
+                                                                <template for:each={order.OrderItems} for:item="orderItem">
+                                                                    <img key={orderItem.Id}
+                                                                        src={orderItem.imageUrl}
+                                                                        alt="Product image"
+                                                                        title={orderItem.Product2.Name}
+                                                                        class="rounded"
+                                                                        style="width: 48px; height: 48px; object-fit: cover;">
+                                                                </template>
+                                                            </td>
+                                                            <td>{order.shippingAddress}</td>
+                                                            <td>{order.TotalAmount}</td>
+                                                            <!-- <td>
+                                                                <span class="status-badge-completed">Completed</span>
+                                                            </td> -->
+                                                            <!-- Actions Menu -->
+                                                            <td class="text-center">
+                                                                <lightning-button-menu
+                                                                    alternative-text="Actions"
+                                                                    icon-name="utility:rows"
+                                                                    menu-alignment="auto"
+                                                                    onselect={handleMenuSelect}
+                                                                    data-id={order.Id}>
+                                                                    <!-- <template if:true={order.editable}>
+                                                                        <lightning-menu-item label="Edit Order" value="edit" data-id={order.Id}></lightning-menu-item>
+                                                                    </template> -->
+                                                                    <!-- <lightning-menu-item label="RETURN ORDER" value="return" data-id={order.Id}></lightning-menu-item> -->
+                                                                    <lightning-menu-item label="BUY AGAIN" value="buyAgain" data-id={order.Id}></lightning-menu-item>
+                                                                    <lightning-menu-item label="VIEW DETAILS" value="complete" data-id={order.Id} data-key="complete"></lightning-menu-item>
+                                                                </lightning-button-menu>
+                                                            </td>
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:false={hasCompletedOrders}>
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h3 class="card-title" style=" font-weight: bolder;">No Completed Orders</h3>
+                                        <p class="card-text">You don’t have any completed orders at the moment. Please contact support if you need assistance.</p>
+                                    </div>      
+                                </div>  
+                            </template>
+                        </template>
+                        <template if:true={isCancelled}>
+                            <template if:true={hasCancelledOrders}>
+                                <template if:true={tileView}>
+                                    <div class="card-container">
+                                        <template for:each={cancelledOrders} for:item="order">
+                                            <div key={order.Id} class="order-card d-flex flex-column justify-content-between h-auto">
+                                                <div class="order-info">
+                                                    <p class="order-id">{order.OrderNumber}</p>
+                                                    <!-- <div class="product-name">{order.pdts}</div> -->
+                                                    <span class="status-badge-cancelled">Cancelled</span>
+                                                </div>
+                                                <div class="order-header">
+                                                    <div class="scrollable-images">
+                                                        <template for:each={order.OrderItems} for:item="orderItem">
+                                                            <img key={orderItem.Id} src={orderItem.imageUrl} title={orderItem.Product2.Name} alt="Product image" class="product-image" />
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                                <p class="shipping">Shipping Address</p>
+                                                <p class="shipping-address">{order.shippingAddress}</p>
+                                                <div class="order-info">
+                                                    <div class="labels">
+                                                        <p class="quantity">Total Amount:</p>
+                                                    </div>
+                                                    <div class="values">
+                                                        <p class="quantityValue">{order.TotalAmount}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="button-group">
+                                                    <div class="orderButtonCancel" onclick={reOrder} data-id={order.Id}>BUY AGAIN</div>
+                                                    <div class="orderButtonSelect" onclick={handleSidePanel} data-id={order.Id} data-key="cancel">VIEW DETAILS</div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                                <template if:true={listView}>
+                                    <div class="container-fluid">
+                                        <div class="card-body p-0">
+                                            <table class="table table-hover align-middle mb-0">
+                                                <thead class="table-light">
+                                                    <tr>
+                                                        <th>Order #</th>
+                                                        <th>Products</th>
+                                                        <th>Shipping Address</th>
+                                                        <th>Amount</th>
+                                                        <!-- <th>Status</th> -->
+                                                        <th class="text-center">Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={cancelledOrders} for:item="order">
+                                                        <tr key={order.Id}>
+                                                            <td class="fw-semibold">{order.OrderNumber}</td>
+                                                            <td class="d-flex align-items-center gap-2 flex-wrap">
+                                                                <template for:each={order.OrderItems} for:item="orderItem">
+                                                                    <img key={orderItem.Id}
+                                                                        src={orderItem.imageUrl}
+                                                                        alt="Product image"
+                                                                        title={orderItem.Product2.Name}
+                                                                        class="rounded"
+                                                                        style="width: 48px; height: 48px; object-fit: cover;">
+                                                                </template>
+                                                            </td>
+                                                            <td>{order.shippingAddress}</td>
+                                                            <td>{order.TotalAmount}</td>
+                                                            <!-- <td>
+                                                                <span class="status-badge-cancelled">Cancelled</span>
+                                                            </td> -->
+                                                            <!-- Actions Menu -->
+                                                            <td class="text-center">
+                                                                <lightning-button-menu
+                                                                    alternative-text="Actions"
+                                                                    icon-name="utility:rows"
+                                                                    menu-alignment="auto"
+                                                                    onselect={handleMenuSelect}
+                                                                    data-id={order.Id}>
+                                                                    <!-- <template if:true={order.editable}>
+                                                                        <lightning-menu-item label="Edit Order" value="edit" data-id={order.Id}></lightning-menu-item>
+                                                                    </template> -->
+                                                                    <!-- <lightning-menu-item label="BUY AGAIN" value="buyAgain" data-id={order.Id}></lightning-menu-item> -->
+                                                                    <lightning-menu-item label="VIEW DETAILS" value="cancelled" data-id={order.Id} data-key="cancel"></lightning-menu-item>
+                                                                </lightning-button-menu>
+                                                            </td>
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:false={hasCancelledOrders}>
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h3 class="card-title" style=" font-weight: bolder;">Cancelled Orders Not Found</h3>
+                                        <p class="card-text">You don’t have any cancelled orders at the moment. Please contact support if you need assistance.</p>
+                                    </div>      
+                                </div>  
+                                </template>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <template if:true={showSidePanel}>
+            <div class="overlay" onclick={closeSidePanel}></div>
+            <c-dms-reusable-side-panel oncancelorder={handleCancelEvent} onreorder={reOrder} onclosesidepanel={hideSidePanel} is-order-details="true" track={track} complete-detail={completeDetail} cancelled-detail={cancelledDetail} order-details={orderDetails} logged-account={loggedAccount} logged-user={loggedUser} status-steps={statusSteps}></c-dms-reusable-side-panel>
+        </template>
+
+        <template if:true={showCancelOrderPopup}>
+            <div class="modal fade show d-block" id="cancelOrderModal" tabindex="-1" aria-labelledby="cancelOrderModalLabel">
+                <div class="modal-dialog modal-lg modal-dialog-centered" style="max-width: 400px;">
+                    <div class="modal-content rounded-4 shadow-sm px-4">
+                        <div class="modal-body">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="slds-grid slds-grid_vertical slds-align_absolute-center cancelDiv">
+                                    <img src={cancelOrder} alt="Cancel Order" class="cancelImg m-4" />
+                                    <p class="h4">Cancel Order</p>
+                                    <p class="h6 cancel-header">Are you sure you want to Cancel the Order?</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footerMonthlyBeatPlan">
+                            <div class="orderButtonCancel" onclick={hideCancelOrderPopup}>BACK</div>
+                            <div class="orderButtonSelect" onclick={confirmCancel}>YES, PROCEED</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-backdrop fade show"></div>
+        </template>
+        <template if:true={quoteExpiryModal}>
+            <div class="modal fade show d-block" id="quoteExpiryModal" tabindex="-1" aria-labelledby="quoteExpiryModalLabel">
+                <div class="modal-dialog modal-lg modal-dialog-centered" style="max-width: 400px;">
+                    <div class="modal-content rounded-4 shadow-sm px-4">
+                        <div class="modal-body">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="slds-grid slds-grid_vertical slds-align_absolute-center cancelDiv">
+                                    <i class="error pb-4 fa-solid fa-circle-exclamation slds-align_absolute-center slds-m-top_medium"></i>
+                                    <p class="h4">Error!</p>
+                                    <p class="h6 cancel-header">The order you are trying to reorder is associated with an expired Quote Please contact your sales member for further details.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footerMonthlyBeatPlan">
+                            <div class="orderButtonCancel" onclick={hideCancelOrderPopup}>BACK</div>
+                            <!-- <div class="orderButtonSelect" onclick={confirmCancel}>YES, PROCEED</div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-backdrop fade show"></div>
+        </template>
+        <template if:true={showMisMatchError}>
+            <div class="modal fade show d-block" id="quoteExpiryModal2" tabindex="-1" aria-labelledby="quoteExpiryModalLabel">
+                <div class="modal-dialog modal-lg modal-dialog-centered" style="max-width: 400px;">
+                    <div class="modal-content rounded-4 shadow-sm px-4">
+                        <div class="modal-body">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="slds-grid slds-grid_vertical slds-align_absolute-center cancelDiv">
+                                    <i class="error pb-4 fa-solid fa-circle-exclamation slds-align_absolute-center slds-m-top_medium"></i>
+                                    <!-- <p class="h4">Cannot Proceed with Reorder!</p> -->
+                                    <p class="h5 cancel-header">Your cart already contains items from a different Division code or quote.To continue, please clear your cart first and then try reordering again.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footerMonthlyBeatPlan">
+                            <div class="orderButtonCancel" onclick={hideCancelOrderPopup}>BACK</div>
+                            <!-- <div class="orderButtonSelect" onclick={confirmCancel}>YES, PROCEED</div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-backdrop fade show"></div>
+        </template>
+        <template if:true={showNoAvailQuanty}>
+            <div class="modal fade show d-block" id="quoteExpiryModal27" tabindex="-1" aria-labelledby="quoteExpiryModalLabel">
+                <div class="modal-dialog modal-lg modal-dialog-centered" style="max-width: 400px;">
+                    <div class="modal-content rounded-4 shadow-sm px-4">
+                        <div class="modal-body">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="slds-grid slds-grid_vertical slds-align_absolute-center cancelDiv">
+                                    <i class="error pb-4 fa-solid fa-circle-exclamation slds-align_absolute-center slds-m-top_medium"></i>
+                                    <!-- <p class="h4">Cannot Proceed with Reorder!</p> -->
+                                    <p class="h5 cancel-header">There are no products with available quantity for this quote.
+                                Please contact the sales team to proceed further.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footerMonthlyBeatPlan">
+                            <div class="orderButtonCancel" onclick={hideCancelOrderPopup}>BACK</div>
+                            <!-- <div class="orderButtonSelect" onclick={confirmCancel}>YES, PROCEED</div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-backdrop fade show"></div>
+        </template>
+       <template if:true={showQuoteLineItems}>
+            <div class="modal fade show d-block" id="quoteExpiryModa" tabindex="-1" aria-labelledby="quoteExpiryModalLabel">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content rounded-4 shadow-sm px-4">
+
+                        <!-- ===== FIXED HEADER ===== -->
+                        <div class="quote-info-header">
+                            <div class="quote-info-title">Products</div>
+                            <div class="quote-info-sub">
+                                <b>*Note:-</b>Below are the products associated with <b>{quoteNumber}</b> quote. When you proceed, these items will be added to your cart with the same quantity and unit price.
+                            </div>
+                        </div>
+
+                        <!-- ===== SCROLLABLE CONTENT (LIST ONLY) ===== -->
+                        <div class="modal-body hide-scrollbar" style="max-height: 60vh; overflow-y: auto; overflow-x: hidden;">
+                            <div class="container-fluid p-0">
+                                <div class="card-body p-0">
+
+                                    <!-- ===== DESKTOP TABLE ===== -->
+                                    <div class="d-none d-lg-block">
+                                        <table class="table table-hover align-middle mb-0">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>S.No</th>
+                                                    <th>Product</th>
+                                                    <th>Available Quantity</th>
+                                                    <th>Price</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <template for:each={QutlineItemsToDisplay} for:item="qli">
+                                                    <tr key={qli.Id}>
+                                                        <td class="fw-semibold">{qli.sNo}</td>
+                                                        <td>
+                                                            <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                                                                <div class="slds-col slds-size_1-of-6">
+                                                                    <img
+                                                                        src={qli.imageUrl}
+                                                                        alt="Product"
+                                                                        class="product-thumb"
+                                                                    />
+                                                                </div>
+                                                                <div class="slds-col slds-size_5-of-6">
+                                                                    <span class="slds-text-body_regular">{qli.Product2.Name}</span>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td>{qli.Remaining_Quantity__c}</td>
+                                                        <td>{qli.UnitPrice}</td>
+                                                    </tr>
+                                                </template>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <!-- ===== MOBILE CARDS ===== -->
+                                    <div class="d-block d-lg-none">
+                                        <template for:each={QutlineItemsToDisplay} for:item="qli">
+                                            <div key={qli.Id} class="mobile-card my-2 p-3 rounded-4 shadow-sm border">
+
+                                                <div class="d-flex flex-row gap-2 align-items-center mb-3">
+                                                    <img
+                                                        src={qli.imageUrl}
+                                                        alt="Product"
+                                                        class="product-thumb-lg"
+                                                    />
+                                                    <div class="d-flex flex-column">
+                                                        <div class="fw-semibold">{qli.Product2.Name}</div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="d-flex flex-row justify-content-between">
+                                                    <div class="d-flex flex-column gap-2 text-muted">
+                                                        <div>Available Quantity</div>
+                                                        <div>Price</div>
+                                                    </div>
+                                                    <div class="d-flex flex-column gap-2 fw-semibold text-end">
+                                                        <div>{qli.Remaining_Quantity__c}</div>
+                                                        <div>{qli.UnitPrice}</div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ===== FIXED FOOTER ===== -->
+                        <div class="footerMonthlyBeatPlan">
+                            <div class="orderButtonCancel" onclick={hideCancelOrderPopup}>BACK</div>
+                            <template if:true={showProceedButton}><div class="orderButtonSelect" onclick={createOrder}>PROCEED</div></template>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="modal-backdrop fade show"></div>
+        </template>
+
+
+        <template if:true={cancellationReasonScreen}>
+            <div class="modal fade show d-block" id="cancelModal" tabindex="-1" aria-labelledby="cancelModalLabel">
+                <div class="modal-dialog modal-lg modal-dialog-centered" style="max-width: 400px;">
+                    <div class="modal-content rounded-4 shadow-sm p-4">
+                        <div class="modal-body">
+                            <!-- <div class="text-center"> -->
+                            <p class="mb-2 fw-bold">Help us improve!</p>
+                            <p class="mb-4 text-muted">Tell us about the reason for your cancelling the order.</p>
+                            <!-- </div> -->
+                            <!-- <div class="form-check" for:each={cancellationReason} for:item="reason"> -->
+                            <template for:each={cancellationReason} for:item="reason">
+                                <div key={reason.value} class="form-check m-2">
+                                    <input class="form-check-input" type="checkbox" value={reason.value} id={reason.value} onchange={handleCancellingReasonChange}>
+                                    <label class="form-check-label" for={reason.value}>
+                                        {reason.key}
+                                    </label>
+                                </div>
+                            </template>
+                            <!-- </div> -->
+                        </div>
+                        <div class="modal-footer d-flex justify-content-between">
+                            <div class="orderButtonCancel rounded-3" onclick={closeCancellationReason}>Cancel</div>
+                            <div class="orderButtonSelect rounded-3" onclick={cancelSelectedOrder}>Submit</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-backdrop fade show"></div>
+        </template>
+        <template if:true={showCancelSuccess}>
+            <div class="modal fade show d-block" id="successCancelModal" tabindex="-1" aria-labelledby="successCancelModalLabel">
+                <div class="modal-dialog modal-lg modal-dialog-centered" style="max-width: 400px;">
+                    <div class="modal-content rounded-4 shadow-sm">
+                        <div class="modal-body text-center">
+                            <i class="success fa-solid fa-circle-check m-4"></i>
+                            <div class="mb-2 fw-bold h5">Order Cancelled</div>
+                            <div class="text-muted">Your Order has been cancelled successfully. Explore our other products.</div>
+                        </div>
+                        <div class="modal-footer d-flex justify-content-center">
+                            <div class="orderButtonSelect rounded-3" onclick={closeSuccessMeaasge}>CONTINUE</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-backdrop fade show"></div>
+        </template>
+        <!--==============================================================================================================================-->
+      <template if:true={showReturnModal}>
+    <div class="modal fade show d-block" id="returnModal" tabindex="-1" aria-labelledby="returnModalLabel">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content rounded-4 shadow-sm p-4">
+                <div class="modal-body">
+                    <p class="h4">Return Order</p>
+                    <div class="my-2 form-group">
+                        <label for="issue">Return Reason:</label>
+                        <select class="form-control" id="issue" name="issue" value={orderDetails.issue} onchange={handleChange}>
+                            <option value="">-- Select an Issue --</option>
+                            <template for:each={issueList} for:item="issue">
+                                <option key={issue} value={issue}>{issue}</option>
+                            </template>
+                        </select>
+                        <template if:true={showOtherInput}>
+                            <div class="form-group mt-2">
+                                <label for="otherIssue">Please specify:</label>
+                                <input type="text" class="form-control" id="otherIssue" name="otherIssue"
+                                    value={orderDetails.issue} oninput={handleOtherInput} />
+                            </div>
+                        </template>
+                    </div>
+                    <!--  error message if all value is zero -->
+                     <template if:true={allZeroError}>
+                        <div class="text-danger mt-2 small text-center">{allZeroError}</div>
+                    </template>
+
+                    <!-- Desktop View -->
+                    <div class="d-none d-lg-block table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Product</th>
+                                    <th>Quantity Ordered</th>
+                                    <th>Quantity Return</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={orderDetails.OrderItems} for:item="item">
+                                    <tr key={item.Id}>
+                                        <td>{item.sn}</td>
+                                        <td>
+                                            <div class="d-flex flex-row">
+                                                <img class="rounded-4 product-image" src={item.imageUrl} title={item.Product2.Name} alt={item.Product2.Name}>
+                                                <div class="d-flex flex-column w-50">
+                                                    <div class="bold">{item.Product2.Name}</div>
+                                                    <div class="text-truncate">{item.Product2.Family}</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <input type="number" class="form-control" name="Quantity" value={item.Quantity} disabled>
+                                        </td>
+                                        <td>
+                                            <input type="number" class="form-control" name="returnQty" value={item.returnQty} data-id={item.Id} oninput={handleChange}>
+                                            <template if:true={item.errorMsg}>
+                                                <div class="error-text mt-1 ">{item.errorMsg}</div>
+                                            </template>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Mobile View -->
+                    <div class="d-block d-lg-none table-container">
+                        <template for:each={orderDetails.OrderItems} for:item="item">
+                            <div class="my-2 rounded-4 overflow-auto" key={item.Id}>
+                                <div class="mobile-header d-flex flex-row justify-content-start gap-2 py-3">
+                                    <img class="rounded-4 product-image" src={item.imageUrl} title={item.Product2.Name} alt={item.Product2.Name}>
+                                    <div class="d-flex flex-column">
+                                        <div class="bold">{item.Product2.Name}</div>
+                                        <div class="text-truncate">{item.Product2.Family}</div>
+                                    </div>
+                                </div>
+                                <div class="mobile-body d-flex flex-row gap-2 justify-content-around">
+                                    <div class="d-flex flex-column">
+                                        <div class="my-2">Quantity Ordered</div>
+                                        <div class="my-2">Quantity Return</div>
+                                    </div>
+                                    <div class="d-flex flex-column">
+                                        <div>
+                                            <input type="number" class="form-control my-2" name="Quantity" value={item.Quantity} disabled>
+                                        </div>
+                                        <div>
+                                            <input type="number" class="form-control my-2" name="returnQty" value={item.returnQty} data-id={item.Id} oninput={handleChange}>
+                                            <template if:true={item.errorMsg}>
+                                                <div class="text-danger mt-1">{item.errorMsg}</div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="modal-footer d-flex justify-content-between w-50 m-auto">
+                    <div class="orderButtonCancel rounded-3" onclick={closeReturn}>CLOSE</div>
+                    <div class="orderButtonSelect rounded-3" onclick={raiseReturn}>RAISE REQUEST</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-backdrop fade show"></div>
+</template>
+
+        <template if:true={showEditOrderModal}>
+            <div class="modal fade show d-block" id="editOrder" tabindex="-1" aria-labelledby="editOrderModalLabel">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content rounded-4 shadow-sm p-4">
+                        <div class="modal-body">
+                            <p class="h4">Edit Order</p>
+                            <!-- <div class="my-2 form-group">
+                                <label for="issue">Issue: </label>
+                                <input type="text" class="form-control" id="issue" name="issue" value={orderDetails.issue} onchange={handleChange}></td>
+                            </div> -->
+                            <div class="d-none d-lg-block table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Product</th>
+                                            <th>Quantity Ordered</th>
+                                            <th></th>
+                                            <!-- <th>Quantity Return</th> -->
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={orderDetails.OrderItems} for:item="item">
+                                            <tr key={item.Id}>
+                                                <td>{item.sn}</td>
+                                                <td>
+                                                    <div class="d-flex flex-row">
+                                                        <img class="rounded-4 product-image" src={item.imageUrl} title={item.Product2.Name} alt={item.Product2.Name}>
+                                                        <div class="d-flex flex-column w-50">
+                                                            <div class="bold">{item.Product2.Name}</div>
+                                                            <div class="text-truncate">{item.Product2.Family}</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><input type="number" class="form-control" name="updateQty" value={item.Quantity} data-id={item.Id} oninput={handleChange}></td>
+                                                <td>
+                                                    <template if:true={hasMiniumOrderItem}>
+                                                        <div class="delete" data-id={item.Id} onclick={handleOrderItemDelete}>
+                                                            <i class="fa-solid fa-trash-can" data-id={item.Id}></i>
+                                                        </div>
+                                                    </template>
+                                                </td>
+                                                <!-- <td><input type="number" class="form-control" name="returnQty" value={item.returnQty} data-id={item.Id} onchange={handleChange}></td> -->
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="d-block d-lg-none table-container">
+                                <template for:each={orderDetails.OrderItems} for:item="item">
+                                    <div class="my-2 rounded-4 overflow-auto" key={item.Id}>
+                                        <div class="mobile-header d-flex flex-row justify-content-start gap-2 py-3">
+                                            <img class="rounded-4 product-image" src={item.imageUrl} title={item.Product2.Name} alt={item.Product2.Name}>
+                                            <div class="d-flex flex-column">
+                                                <div class="bold">{item.Product2.Name}</div>
+                                                <div >{item.Product2.Family}</div>
+                                            </div>
+                                        </div>
+                                        <div class="mobile-body d-flex flex-row gap-2 justify-content-around">
+                                            <div class="d-flex flex-column">
+                                                <div class="my-2">Quantity Ordered</div>
+                                                <!-- <div class="my-2">Quantity Return</div> -->
+                                            </div>
+                                            <div class="d-flex flex-column">
+                                                <div><input type="number" class="form-control my-2" name="updateQty" value={item.Quantity} data-id={item.Id} oninput={handleChange}></div>
+                                                <!-- <div><input type="number" class="form-control my-2" name="returnQty" value={item.returnQty} data-id={item.Id} onchange={handleChange}></div> -->
+                                            </div>
+                                            <template if:true={hasMiniumOrderItem}>
+                                                <div  class="d-flex flex-column">
+                                                    <div class="delete" data-id={item.Id} onclick={handleOrderItemDelete}>
+                                                        <i class="fa-solid fa-trash-can" data-id={item.Id}></i>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                        <div class="modal-footer d-flex justify-content-between w-50 m-auto">
+                            <div class="orderButtonCancel rounded-3" onclick={closeReturn}>CLOSE</div>
+                            <div class="orderButtonSelect rounded-3" onclick={saveOrder}>SAVE</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-backdrop fade show"></div>
+        </template>
+
+        <template if:true={showSuccessModal}>
+            <div class="modal fade show d-block add-to-cart" tabindex="-1" role="dialog">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                    <div class="modal-content rounded-4 shadow-sm">
+                        <div class="modal-body">
+                            <h1>Product added to cart</h1>  
+                            <p>Go to cart to proceed to checkout to complete your purchase.</p>
+                            <div class="d-flex fex-row justify-content-center gap-3">
+                                <button class="btn cstm-btn-outline rounded-3" onclick={handleCloseModal}>BACK</button>
+                                <button class="btn cstm-btn rounded-3" onclick={openComponent} data-id="shoppingCart">GO TO CART</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Backdrop -->
+            <div class="modal-backdrop fade show"></div>
+        </template>
+
+        <template if:true={showReturnSuccess}>
+            <div class="modal fade show d-block" id="successReturnModal" tabindex="-1" aria-labelledby="successReturnModalLabel">
+                <div class="modal-dialog modal-lg modal-dialog-centered" style="max-width: 400px;">
+                    <div class="modal-content rounded-4 shadow-sm">
+                        <div class="modal-body text-center">
+                            <i class="success fa-solid fa-circle-check m-4"></i>
+                            <div class="mb-2 fw-bold h5">Return Request Raised</div>
+                            <div class="text-muted">Your request is successfully raised</div>
+                        </div>
+                        <div class="modal-footer d-flex justify-content-center">
+                            <div class="orderButtonSelect rounded-3" onclick={closeSuccessMeaasge}>CONTINUE</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-backdrop fade show"></div>
+        </template>
+    </template>
+    <template if:true={isLoading}>
+        <div class="modal fade show d-block add-to-cart" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-dialog-centered justify-content-center" role="document">
+                <span class="loader"></span>
+            </div>
+        </div>
+            <div class="modal-backdrop fade show"></div>
+    </template>
+</template>

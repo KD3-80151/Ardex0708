@@ -1,0 +1,30 @@
+<apex:page standardController="Opportunity" standardStylesheets="true" showHeader="false">
+<apex:includeLightning />    
+<div id="oppAddProduct" />
+<style>
+    body {
+        background-color: transparent;
+        overflow-y: auto;
+        scrollbar-width: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+        display: none;
+    }
+</style>
+<script>
+    document.addEventListener('lightning__showtoast', event => {
+        sforce.one.showToast(event.toastAttributes);
+    });
+        $Lightning.use("c:addOppProductApp", function() {
+        $Lightning.createComponent("c:oppAddProduct",
+        {
+            recordId : '{!Opportunity.Id}'
+        },
+        "oppAddProduct", 
+        function(cmp) {
+            console.log('Calling the LWC Component');
+        });
+    });
+</script>
+</apex:page>

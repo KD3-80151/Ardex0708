@@ -1,0 +1,192 @@
+<template>
+    <template if:true={hasAccessToCreateVisit}>
+        <template if:true={selectObject}>
+            <div class="slds-box slds-theme_default slds-m-bottom_medium">
+                <h2 class="slds-text-heading_medium slds-m-bottom_small"><lightning-icon icon-name="standard:service_resource" size="small" class="custom-icon-service_resource"></lightning-icon><span class="slds-p-left_x-small">Service Visit</span></h2>
+                <lightning-combobox name="objectSelect" label="Select Object" value={selectedObject} options={objectOptions} onchange={handleObjectChange} required></lightning-combobox>
+                <div class="slds-m-top_small">
+                    <lightning-button label="Next" onclick={goToVisitScreen} class="slds-m-top_medium" variant="brand"></lightning-button>
+                </div>
+            </div>
+        </template>
+        <template if:true={showVisitScreen}>
+            <div class="slds-box slds-theme_default slds-m-bottom_medium">
+                <h2 class="slds-text-heading_medium slds-m-bottom_small">
+                    <lightning-icon icon-name="custom:custom31" size="small" class="custom-icon-new_custom31"></lightning-icon>
+                    <span class="slds-p-left_x-small">Create Visit</span>
+                </h2>
+                <template if:true={isAccount}>
+                    <lightning-record-picker name="Account__c" label="Select Account" value={visitRecord.Account__c} object-api-name="Account" onchange={recordPickerChange} required></lightning-record-picker>
+                </template>
+                <template if:true={isOpportunity}>
+                    <lightning-record-picker name="Opportunity__c" label="Select Opportunity" value={visitRecord.Opportunity__c} object-api-name="Opportunity" onchange={recordPickerChange} required></lightning-record-picker>
+                </template>
+                <template if:true={isSample}>
+                    <lightning-record-picker name="Sample_Demo__c" label="Select Sample" value={visitRecord.Sample_Demo__c} object-api-name="Sample_Demo__c" onchange={recordPickerChange} required></lightning-record-picker>
+                </template>
+                <template if:true={isLead}>
+                    <lightning-record-picker name="Lead__c" label="Select Lead" value={visitRecord.Lead__c} object-api-name="Lead" onchange={recordPickerChange} required></lightning-record-picker>
+                </template>
+                <template if:true={isProject}>
+                    <lightning-record-picker name="Project__c" label="Select Project" value={visitRecord.Project__c} object-api-name="Project__c" onchange={recordPickerChange} required></lightning-record-picker>
+                </template>
+                <template if:true={isCase}>
+                    <lightning-record-picker name="Case__c" label="Select Case" value={visitRecord.Case__c} object-api-name="Case" onchange={recordPickerChange} required></lightning-record-picker>
+                </template>
+                
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_12-of-12 slds-medium-size_4-of-12">
+                        <lightning-input name="Visit_Address__Street__s" label="Street" value={visitRecord.Visit_Address__Street__s} disabled></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_12-of-12 slds-medium-size_4-of-12">
+                        <lightning-input name="Visit_Address__City__s" label="City" value={visitRecord.Visit_Address__City__s} disabled></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_12-of-12 slds-medium-size_4-of-12">
+                        <lightning-input name="Visit_Address__State__s" label="State" value={visitRecord.Visit_Address__State__s} disabled></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_12-of-12 slds-medium-size_4-of-12">
+                        <lightning-input name="Visit_Address__Country__s" label="Country" value={visitRecord.Visit_Address__Country__s} disabled></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_12-of-12 slds-medium-size_4-of-12">
+                        <lightning-input name="Visit_Address__PostalCode__s" label="Postal Code" value={visitRecord.Visit_Address__PostalCode__s} disabled></lightning-input>
+                    </div>
+                </div>
+                <lightning-combobox name="typeOfUser" label="Select Type of User" value={visitRecord.typeOfUser} options={accUserOptions} onchange={selfOrOtherUser} required disabled={disableTypeOfUser}></lightning-combobox>
+                <template if:true={isAccount}>
+                    <template if:false={isSelfUser}>
+                        <lightning-combobox name="Sales_User__c" label="Select User" value={visitRecord.Sales_User__c} options={accUsersList} onchange={handleFieldChange} required></lightning-combobox>
+                    </template>
+                </template>
+                <lightning-combobox name="Visit_Type__c" label="Visit Type" value={visitRecord.Visit_Type__c} options={visitTypeOptions} onchange={handleFieldChange} required></lightning-combobox>
+                <template if:true={showOpportunities}>
+                    <lightning-record-picker label="Search Opportunity" object-api-name="Opportunity" value={visitRecord.Opportunity__c}
+                        onchange={handleOpportunityChange} placeholder="Search Opportunities" filter={opportunityFilter}>
+                    </lightning-record-picker>
+                </template>
+                <lightning-input type="datetime" name="Visit_Date_Time__c" label="Visit Date Time" value={visitRecord.Visit_Date_Time__c} onchange={handleFieldChange} required min={minDateTime}></lightning-input>
+                <lightning-textarea name="Visit_Description__c" label="Visit Description" value={visitRecord.Visit_Description__c} onchange={handleFieldChange}></lightning-textarea>
+                <lightning-input type="text" name="Area_of_Application__c" label="Area of Application" value={visitRecord.Area_of_Application__c} onchange={handleFieldChange}></lightning-input>
+                <div class="slds-grid slds-wrap slds-p-top_small">
+                    <!-- <div class="slds-col slds-size_5-of-12">
+                        <lightning-input type="checkbox" name="Night_Stay__c" label="Night Stay?" checked={visitRecord.Night_Stay__c} onchange={handleFieldChange}></lightning-input>
+                    </div> -->
+                    <div class="slds-col slds-size_7-of-12">
+                        <lightning-input type="checkbox" name="SubmitForApproval" label="Submit for Approval?" checked={visitRecord.SubmitForApproval} onchange={handleFieldChange}></lightning-input>
+                    </div>
+                </div>
+                
+                <div class="slds-m-top_medium slds-align_absolute-center">
+                    <lightning-button label="Back" variant="neutral" onclick={goBackToObjectSelection}></lightning-button>
+                    <lightning-button label="Submit" variant="brand" onclick={createVisitRec} class="slds-m-left_small"></lightning-button>
+                </div>
+
+                 <!-- Spinner shown when loading -->
+    <template if:true={isLoading}>
+        <div class="spinner-overlay">
+            <lightning-spinner alternative-text="Processing..." size="medium"></lightning-spinner>
+            <p class="loading-text">Please wait while we create your visit record...</p>
+        </div>
+    </template>
+    
+            </div>
+        </template>
+    </template>
+    <template if:false={hasAccessToCreateVisit}>
+        <div class="slds-p-around_medium" style="color: red;">Oops ! You don't have access to create a service / sales visit.</div>
+    </template>
+    <template if:true={addressScreen}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={hideModalBox}>
+                        <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">SELECT ADDRESS</h2>
+                </header>
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <div>
+                        <p class="sub-heading">Sold To</p>
+                        <template if:false={noBillAddr}>
+                            <div class="table-container slds-p-around_small">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Select</th>
+                                            <th>Address</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={formattedBillAddresses} for:item="billAddress">
+                                            <tr key={billAddress.Id}>
+                                                <td class="select">
+                                                    <lightning-input 
+                                                        type="radio" 
+                                                        name="addressBill" 
+                                                        data-id={billAddress.Id}
+                                                        onchange={handleSelectBillAddress} 
+                                                        checked={billAddress.selected}>
+                                                    </lightning-input>
+                                                </td>
+                                                <td>{billAddress.addressBill}</td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </template>
+                        <template if:true={noBillAddr}>
+                            <p class="not-found">No Address Found</p>
+                        </template>
+                    </div>
+                    <div>
+                        <p class="sub-heading">Ship To</p>
+                        <template if:false={noAddr}>
+                            <div class="table-container slds-p-around_small">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Select</th>
+                                            <th>Address</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        <template for:each={formattedAddresses} for:item="shipAddress">
+                                            <tr key={shipAddress.Id}>
+                                                <td class="select">
+                                                    <lightning-input 
+                                                        type="radio" 
+                                                        name="address" 
+                                                        data-id={shipAddress.Id}
+                                                        onchange={handleSelect} 
+                                                        checked={shipAddress.selected}>
+                                                    </lightning-input>
+                                                </td>
+                                                <td>{shipAddress.address}</td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </template>
+                        <template if:true={noAddr}>
+                            <p class="not-found">No Address Found</p>
+                        </template>
+                    </div>
+                </div>
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_outline-brand slds-m-horizontal_x-small slds-m-bottom_x-small" onclick={hideModalBox}>Cancel</button>
+                    <button class="slds-button slds-button_brand slds-m-horizontal_x-small slds-m-bottom_x-small" onclick={handleSubmit}>Submit</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

@@ -1,0 +1,198 @@
+<apex:page standardController="Quote" extensions="ArdexQuotePDFController" applyHtmlTag="false" docType="html-5.0" showheader="false" sidebar="false" renderAs="pdf" standardStylesheets="true">
+    
+    <html>
+        <head>
+            <style>
+                @page { size: A4; margin: 4cm 1.2cm 3.2cm 1.2cm; 
+                margin-bottom: 4cm;
+                @bottom-center {
+                content: element(footer);
+                }
+                @top-center    { content: element(docHeader); }
+                }
+                
+                body { font-family: Arial, sans-serif; font-size: 9pt; }
+                
+                .content {
+                padding-bottom: 2cm;
+               
+                }
+                
+                h2,h3,h4 { margin: 8px 0; }
+                .muted { color:#555; }
+                table { width:100%; border-collapse: collapse; margin-top:10px; }
+                th, td { border:1px solid #000; padding:5px; vertical-align: top; }
+                th { background:#f2f2f2; text-align:left; }
+                thead, tfoot { page-break-inside: avoid; }
+                
+                .hdr { text-align:center; margin-bottom:16px; }
+                .right { text-align:right; }
+                .small { font-size:8pt; }
+                .section { margin-top:12px; }
+                .mb8 { margin-bottom:8px; }
+                .mb9 { margin-bottom:8px; padding-left:120px }
+                
+                .footer {
+                position: fixed;
+                left: 0; right: 0; bottom: 0;
+                height: 2.2cm; 
+                z-index: 1000;
+                text-align: center;
+                padding: 6px 10px 0 60px;
+                }
+                
+                .doc-header {
+                height: 2.2cm;                 
+                text-align: center;
+                padding: 2px 10px 0 10px;
+                }
+                .doc-header img {
+                height: 1.6cm;  
+                 padding: 30px;
+                width: auto; display: block; margin: 0 auto;
+                }
+                div.doc-header { position: running(docHeader); }
+                
+                .footer .line-1 { font-weight: 700; font-size: 10pt; text-transform: uppercase; letter-spacing: 0.4px; }
+                .footer .line-2 { font-weight: 700; font-size: 6pt; }
+                .footer .line-3 { font-size: 6pt; }
+                .footer .line-4 { font-size: 6pt; }
+                
+                .footer p { margin: 2px 0; line-height: 1.2; }
+                .nowrap { white-space: nowrap; }
+                .muted  { color: #111; }
+                
+                div.footer {
+                display: block;
+                padding: 10px;
+                position: running(footer);
+                }
+            </style>
+        </head>
+        <body>
+            
+            <div class="doc-header">
+                <apex:image value="{!URLFOR($Resource.ArdexEnduraLogo)}" height="90px" width="270px"/>
+            </div>
+            
+            <div class="footer">
+                <p class="line-1">ARDEX ENDURA (INDIA) PRIVATE LIMITED</p>
+                <p class="line-2">an ISO 9001:2008 certified company</p>
+                
+                <p class="line-3">Corporate Office &amp; Regd. Office: # 406 &amp; 407, “Brigade Rubix” No. 20, HMT Campus, Yeshwantpur Hobli, Bengaluru - 560013. Karnataka, INDIA</p>
+                
+                <p class="line-4">
+                    <span class="nowrap">CIN No:  U24233KA1997PTC022383,</span>,
+                    <span class="nowrap">PAN: AAACB6072E</span>,
+                    <span class="nowrap">Tel: +91 80 66746500</span>
+                    <span class="nowrap">Email:
+                        <apex:outputLink value="mailto:">reddy.bhupal@ardexendura.com</apex:outputLink>
+                    </span>
+                    <span class="nowrap">Website:
+                        <apex:outputLink value="https://" target="_blank">www.ardexendura.com</apex:outputLink> 
+                    </span>
+                </p>
+                
+            </div>
+            <div class="content">
+                
+                <table class="small" style="border:none;">
+                    <tr style="border:none;">
+                        <td style="border:none;">Ref:</td>
+                    </tr>
+                    <tr>
+                        <td style="border:none;">
+                            <apex:outputText value="{0,date,dd MMM yyyy}">
+                                <apex:param value="{!TODAY()}"/>
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                </table>
+                
+                <div class="section">
+                    <p class="mb8">To,<br/>
+                        &nbsp;&nbsp;M/s {!IF(NOT(ISBLANK(Quote.Opportunity.Account.Name)), Quote.Opportunity.Account.Name, 'NA')}<br/>
+                        &nbsp;&nbsp;{!IF(NOT(ISBLANK(Quote.Opportunity.Account.BillingCity)), Quote.Opportunity.Account.BillingCity, 'NA')}
+                    </p>
+                    
+                    <p class="mb8">Project: &nbsp;
+                        {!IF(NOT(ISBLANK(Quote.Opportunity.Project__r.Name)), Quote.Opportunity.Project__r.Name, 'NA')}<br/>
+                    </p>
+                    
+                    <p class="mb8">Kind Attn: &nbsp; Mr Sachin &amp; Mr Sangamesh sir
+                    </p>
+                    
+                    <p class="mb9">
+                        <b>Subject:</b>
+                        <b>Supply &amp; Apply of Ardex Endura Epoxy Flooring Solutions</b>
+                    </p>
+                    
+                    <p class="mb8">
+                        We refer to the discussion had with you for price of Ardex Endura Epoxy Flooring solutions, please find quote for <br/> your perusal.
+                    </p>
+                </div>
+                
+                <table>
+                    <tr>
+                        <th style="white-space:nowrap;">SL No.</th>
+                        <th>Description of the Items</th>
+                        <th style="white-space:nowrap;">UOM IN SQMT</th>
+                        <th class="right" style="white-space:nowrap;">Apply &amp; Supply</th>
+                        <th class="right" style="white-space:nowrap;">Total</th>
+                    </tr>
+                    
+                    <apex:repeat value="{!wrappedDocLineItems}" var="wrap">
+                        <tr>
+                            <td>{!wrap.rowNumber}</td>
+                            <td>
+                                <b><apex:outputText value="{!wrap.lineItem.Product__c}"/>:</b> &nbsp;
+                                <apex:outputText value="{!IF(NOT(ISBLANK(wrap.lineItem.Product__c)), wrap.lineItem.Product__c, '')}"/> 
+                            </td>
+                            <td class="right">
+                                <apex:outputText value="{0, number, ###,##0}">
+                                    <apex:param value="{!wrap.lineItem.Amount__c}"/>
+                                </apex:outputText>
+                            </td>
+                            <td class="right">
+                                <apex:outputPanel rendered="{!wrap.applyRateNum != null}">
+                                    <apex:outputText value="{0, number, ₹ ###,##0.00}">
+                                        <apex:param value="{!wrap.applyRateNum}"/>
+                                    </apex:outputText>
+                                </apex:outputPanel>
+                                <apex:outputPanel rendered="{!wrap.applyRateNum = null}">
+                                    <apex:outputText value="{!wrap.applyRateStr}"/>
+                                </apex:outputPanel>
+                            </td>
+                            <td class="right">
+                                <apex:outputText value="{0, number,  ###,##0.00}">
+                                    <apex:param value="{!wrap.total}"/>
+                                </apex:outputText>
+                            </td>
+                        </tr>
+                    </apex:repeat>
+                </table>
+            </div>
+            
+            <div class="section">
+                <h4>Terms &amp; Conditions</h4>
+                <ul class="small">
+                    <li>Purchase order to be released in the name of M/s Ardex Endura India Pvt Ltd.</li>
+                    <li>Payment: 50% advance along with PO,30% after delivery of materials within 7 days &amp; balance against RA Bills.</li>
+                    <li>GST  18% Extra</li>
+                    <li>Transportation free above 16MT</li>
+                    <li>Lead time to deliver the materials is 10-12 working days. </li>
+                    <li>Quote valid for 15-05-2025.</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h4>Thanks &amp; Regards</h4>
+                <p>Bhupal Reddy P  <br/>
+                    Dy General Manager &amp; National Key Account Head-Sales <br/>
+                    Mob: 9972811411</p>
+            </div>
+            
+            
+        </body>
+    </html>
+</apex:page>

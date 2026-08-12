@@ -1,0 +1,1532 @@
+<template>
+    <template if:true={isLoggedUserisOppOwner}>
+        <template if:false={isShowModal}>
+            <div class="main-container">
+                <template if:true={firstScreen}>
+                    <div class="header" slot="header"><lightning-icon icon-name="standard:survey" size="medium"></lightning-icon>&nbsp;&nbsp;&nbsp;&nbsp;Questionnaire Form</div>
+                    <template if:true={questionnaires.length}>
+                        <div class="slds-p-around_medium">
+                            <template for:each={questionnaires} for:item="q" for:index="index">
+                                <div key={q.Id} class="slds-m-bottom_small">
+                                    <template if:true={q.isInput}>
+                                        <!-- <lightning-input
+                                            type={q.fieldType}
+                                            label={q.Question__c}
+                                            value={q.answer}
+                                            data-id={q.Id}
+                                            data-index={index}
+                                            onchange={handleInputChange}
+                                            class="inp"
+                                            required>
+                                        </lightning-input> -->
+                                        <div class="slds-form-element">
+                                            <label class="custom-label" for={index}>{q.Question__c}
+                                                <template if:true={q.required}>
+                                                    <abbr class="slds-required" title="required">*</abbr>
+                                                </template>
+                                            </label>
+                                            <div class="slds-form-element__control">
+                                                <lightning-input
+                                                    id={index}
+                                                    type={q.fieldType}
+                                                    value={q.answer}
+                                                    data-id={q.Id}
+                                                    data-key="Question"
+                                                    data-index={index}
+                                                    onchange={handleInputChange}
+                                                    variant="label-hidden"
+                                                    onclick={hiddenDropDowns}
+                                                    required={q.required}
+                                                    class="inp">
+                                                </lightning-input>
+                                            </div>
+                                        </div>
+                                    </template>
+
+                                    <template if:true={q.isPicklist}>
+                                        <!-- <lightning-combobox
+                                            label={q.Question__c}
+                                            value={q.answer}
+                                            options={q.options}
+                                            data-id={q.Id}
+                                            data-index={index}
+                                            onchange={handleInputChange}
+                                            required>
+                                        </lightning-combobox> -->
+                                        <div class="slds-form-element">
+                                            <label class="custom-label" for={index}>{q.Question__c}
+                                                <template if:true={q.required}>
+                                                    <abbr class="slds-required" title="required">*</abbr>
+                                                </template>
+                                            </label>
+                                            <div class="slds-form-element__control">
+                                                <lightning-combobox
+                                                    id={index}
+                                                    variant="label-hidden"
+                                                    value={q.answer}
+                                                    options={q.options}
+                                                    data-id={q.Id}
+                                                    data-key="Question"
+                                                    data-index={index}
+                                                    onchange={handleInputChange}
+                                                    onclick={hiddenDropDowns}
+                                                    onfocus={hiddenDropDowns}
+                                                    required={q.required}
+                                                    >
+                                                </lightning-combobox>
+                                            </div>
+                                        </div>
+                                    </template>
+
+                                    <!-- <template if:true={q.isMultiPicklist}>
+                                        <lightning-dual-listbox
+                                            label={q.Question__c}
+                                            options={q.options}
+                                            value={q.answer}
+                                            data-id={q.Id}
+                                            data-index={index}
+                                            onchange={handleInputChange}
+                                            required>
+                                        </lightning-dual-listbox>
+                                    </template> -->
+
+                                    <template if:true={q.isMultiPicklist}>
+                                        <div class="slds-form-element">
+                                            <label class="custom-label">{q.Question__c}
+                                                <template if:true={q.required}>
+                                                    <abbr class="slds-required" title="required">*</abbr>
+                                                </template>
+                                            </label>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-combobox_container">
+                                                    <div class={q.dropdownClass} data-id={q.Id}>
+                                                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                                                            <div
+                                                                role="combobox"
+                                                                tabindex="0"
+                                                                class="slds-input_faux slds-combobox__input"
+                                                                aria-expanded={q.isOpen}
+                                                                aria-haspopup="listbox"
+                                                                onclick={handleDropdownClick}
+                                                                data-id={q.Id}>
+                                                                <span class="slds-truncate">{q.selectedLabel}</span>
+                                                            </div>
+                                                            <span class="slds-icon_container slds-icon-utility-down slds-input__icon slds-input__icon_right">
+                                                                <lightning-icon icon-name="utility:down" size="x-small"></lightning-icon>
+                                                            </span>
+                                                        </div>
+
+                                                        <template if:true={q.isOpen}>
+                                                            <template if:true={showMultiDropDown}>
+
+                                                                <lightning-input 
+                                                                    type="search" 
+                                                                    placeholder="Search options..." 
+                                                                    value={q.searchText}
+                                                                    data-id={q.Id}
+                                                                    class="slds-m-around_none slds-p-around_none"
+                                                                    onchange={handleSearchInput}
+                                                                    >
+                                                                </lightning-input>
+                                                                    <!-- required={q.required} -->
+
+                                                                <!-- Options -->
+                                                                <div class="slds-dropdown slds-dropdown_fluid my-multipicklist-dropdown" role="listbox">
+                                                                    <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                                                        <template if:true={q.filteredOptions.length}>
+                                                                            <template for:each={q.filteredOptions} for:item="opt">
+                                                                                <li key={opt.value} role="presentation" class="slds-listbox__item">
+                                                                                    <div
+                                                                                        role="option"
+                                                                                        class={opt.class}
+                                                                                        data-id={q.Id}
+                                                                                        data-value={opt.value}
+                                                                                        onclick={handleOptionClick}>
+                                                                                        
+                                                                                        <span class="slds-media__body">
+                                                                                            <span class="slds-truncate">{opt.label}</span>
+                                                                                        </span>
+                                                                                        <template if:true={opt.selected}>
+                                                                                            <span class="slds-media__figure slds-listbox__option-icon">
+                                                                                                <lightning-icon icon-name="utility:check" variant="success" size="x-small"></lightning-icon>
+                                                                                            </span>
+                                                                                        </template>
+                                                                                    </div>
+                                                                                </li>
+                                                                            </template>
+                                                                        </template>
+                                                                        <template if:false={q.filteredOptions.length}>
+                                                                            <li class="slds-listbox__item">
+                                                                                <div class="slds-p-around_small slds-text-color_weak">No options found</div>
+                                                                            </li>
+                                                                        </template>
+                                                                    </ul>
+                                                                </div>
+                                                            </template>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
+
+                                    <template if:true={q.isLookup}>
+                                        <!-- <lightning-record-picker
+                                            label={q.Question__c}
+                                            placeholder="Search..."
+                                            object-api-name={q.lookupObject}
+                                            value={q.answer}
+                                            data-id={q.Id}
+                                            data-index={index}
+                                            onchange={handleInputChange}
+                                            required>
+                                        </lightning-record-picker> -->
+                                        <!-- <template if:true={q.lookupObject}> -->
+                                            <div class="slds-form-element">
+                                                <label class="custom-label" for={index}>{q.Question__c}
+                                                <template if:true={q.required}>
+                                                    <abbr class="slds-required" title="required">*</abbr>
+                                                </template>
+                                                </label>
+                                                <div class="slds-form-element__control">
+                                                    <div class="dropdown-container">
+                                                    <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                                                        <div>
+                                                        <lightning-input                                                        
+                                                            type="text" 
+                                                            placeholder="Type to search..." 
+                                                            variant="label-hidden"
+                                                            value={searchText}
+                                                            data-index={index}
+                                                            onfocus={handleInputFocus}
+                                                            onchange={handleSearch}
+                                                            onclick={showlooupConsDropdown}
+                                                            required={q.required}
+                                                            >
+                                                        </lightning-input>
+                                                        <span class="slds-icon_container slds-icon-utility-down slds-input__icon slds-input__icon_right ">
+                                                        <lightning-icon icon-name="utility:down" size="x-small"></lightning-icon>
+                                                        </span>
+                                                        </div>
+                                                        </div>
+
+                                                        <template if:true={isDropdownOpen}>
+                                                            <div class="dropdown">
+                                                                <template if:true={showSInglDropDown}>
+                                                                <template if:true={filteredContacts.length}>
+                                                                    <template for:each={filteredContacts} for:item="project">
+                                                                        <div 
+                                                                            key={project.Id} 
+                                                                            data-id={project.Id} 
+                                                                            class="dropdown-item"
+                                                                            data-index={index} 
+                                                                            onclick={handleSelectProjects}>
+                                                                            {project.Name}
+                                                                        </div>
+                                                                    </template>
+                                                                </template>
+                                                                <template if:false={filteredContacts.length}>
+                                                                    <div class="dropdown-item no-results">No Contacts found</div>
+                                                                </template>
+                                                            </template>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        <!-- </template> -->
+                                    </template>
+                                </div>
+                            </template>
+
+                            <div class="slds-m-top_medium slds-align_absolute-center">
+                                <template if:true = {isNA}>
+                                    <lightning-button variant="brand" label="Submit" onclick={handleSubmit}></lightning-button>
+                                </template>
+                                <template if:false = {isNA}>
+                                    <lightning-button variant="brand" label="Next" onclick={handleNext}></lightning-button>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+
+                    <template if:true={isLoading}>
+                        <div class="slds-is-relative slds-align_absolute-center" style="min-height: 100px;">
+                            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                        </div>
+                    </template>
+                </template>
+                <template if:true={secondScreen}>
+                    <!-- <template if:true={fieldList}> -->
+                        <!-- <lightning-record-form
+                            object-api-name="Sample__c"
+                            fields={fieldList}
+                            mode="edit"
+                            columns="2"
+                            density="comfortable"
+                            show-error-messages
+                            onsuccess={handleSuccess}
+                            oncancel={handleCancel}>
+                        </lightning-record-form> -->
+                        <div style="margin-left:2%;margin-right:2%">
+                            <div class="header" slot="header"><lightning-icon icon-name="custom:custom33" size="medium"></lightning-icon>&nbsp;&nbsp;&nbsp;&nbsp;New Sample</div>
+                            <!-- <div class="heading">New Sample</div> -->
+                            <hr>
+                            <c-generic-dynamic-record-form object-api-name="Sample_Demo__c" parent-id={recordId} onformchange={handleFormChange} form-data={formData} excluded-keywords={excludedKeywords} case-person-options={casePersonOptions} require-fields={requireFields}></c-generic-dynamic-record-form>
+                            
+                    
+                            <p class="heading">Ship To</p>
+                            <hr class="line">
+                            <template if:false={noShipAddr}>
+                                <div class="table-container slds-p-around_small">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Select</th>
+                                                <th>Address</th>
+                                                <th>Source</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- <tr>
+                                                <td class="select"><lightning-input type="radio" name="address" disabled checked></lightning-input></td>
+                                                <td>{accAdress}</td>
+                                            </tr> -->
+                                            <template for:each={shipAddresses} for:item="shipAddress">
+                                                <tr key={shipAddress.Id}>
+                                                    <td class="select">
+                                                        <lightning-input 
+                                                            type="radio" 
+                                                            name="address" 
+                                                            data-id={shipAddress.Id}
+                                                            onchange={handleSelect} 
+                                                            checked={shipAddress.selected}>
+                                                        </lightning-input>
+                                                    </td>
+                                                    <td>{shipAddress.address}</td>
+                                                    <td>{shipAddress.sorceOfAddress}</td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </template>
+                            <template if:true={noShipAddr}>
+                                <p class="not-found">No Shipping Address Found</p>
+                            </template>
+                            <div class="slds-m-top_medium slds-align_absolute-center">
+                                <lightning-button class="slds-m-around_small" variant="neutral" label="Back" onclick={handleBack}></lightning-button>
+                                <lightning-button class="slds-m-around_small" variant="brand" label="Next" onclick={handleNext}></lightning-button>
+                            </div>
+                        </div>
+                    <!-- </template>
+                    <template if:false={fieldList}>
+                        Loading form...
+                    </template> -->
+                </template>
+                <template if:true={middleSecThirScreen}>
+                    <div class="header" slot="header"><lightning-icon icon-name="standard:case" size="medium"></lightning-icon>&nbsp;&nbsp;&nbsp;&nbsp;New Case
+                    <span style="margin-left: 8px; font-size: 18px; font-weight: bold; color: rgba(252, 251, 251, 0.993); padding: 4px 10px; border-radius: 6px;">
+                                            {caseType}
+                                        </span>
+                    </div>
+                    <div class="record-type">
+                        <template if:false={isDemo}>
+                            <template if:true={showRecordTypes}>  
+                                <template if:false={isOpp}>
+                                <template if:true={recordTypes.length}>
+                                    <div style="display: flex; align-items: center; margin-top: 1%; margin-left: 2%;">
+                                        <h2 style="font-size: 19px; font-weight: bold; margin: 0;">Select Case Type</h2>
+                                        
+                                    </div>
+
+                                    <div class="slds-align_absolute-left recordbuttons" style="gap: 10px; padding-left: 0; margin: 2%;">
+                                        <template for:each={recordTypes} for:item="recordtype">
+                                            <div key={recordtype.Id} class="radio-item">
+                                                <input 
+                                                    type="radio" 
+                                                    class="form-check-input" 
+                                                    name="division" 
+                                                    id={recordtype.Id} 
+                                                    value={recordtype.Id}
+                                                    checked={recordtype.selected}
+                                                    onchange={handleRecordTypeChange}
+                                                />
+                                                <label class="form-check-label" for={recordtype.Id} style="font-size: 16px;font-family:bold;">
+                                                    {recordtype.Name}
+                                                </label>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                                </template>
+                            </template>
+                        </template>
+                        <template if:true={isDemo}>
+                                <div>
+                                    <h3 style="font-size: 17px;font-family:bold;margin-top:1%;margin-left:3%">On-Site Training</h3>
+                                </div>
+                                <div class="allFields">
+                                <div class="slds-grid slds-wrap">
+                                <!-- Business Details -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="AccountId3">Business Partner</label>
+                                    <input 
+                                        type="text"
+                                        id="AccountId3"
+                                        name="AccountId"
+                                        value={opportunity.Account.Name}
+                                        disabled
+                                        class="slds-input"
+                                    />
+                                </div>
+
+                                <!-- Request Raised By -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Request_raised_by__c3">Request Raised By</label>
+                                    <input 
+                                        type="text"
+                                        id="Request_raised_by__c3"
+                                        name="Request_raised_by__c"
+                                        value={loggedInUserDetails.Name}
+                                        disabled
+                                        class="slds-input"
+                                    />
+                                </div>
+
+                                <!-- Sales Channel -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="sales_Channel__c">Sales Channel</label>
+                                    <input 
+                                        type="text"
+                                        
+                                        name="sales_Channel__c"
+                                        value={proposedDivisioncode}
+                                        disabled
+                                        class="slds-input"
+                                    />
+                                </div>
+
+                                <!-- Department -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Department__c">Department</label>
+                                    <input 
+                                        type="text"
+                                        
+                                        name="Department__c"
+                                        value={department}
+                                        disabled
+                                        class="slds-input"
+                                    />
+                                </div>
+                                <!--Region from selected address-->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Region__c3">Region</label>
+                                    <input 
+                                        type="text"
+                                        id="Region__c3"
+                                        name="Region__c"
+                                        value={caseObj.Region__c}
+                                        disabled
+                                        class="slds-input"
+                                    />
+                                </div>
+                                <!-- Site Details-->
+                                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Site_details__c3">Site Details</label>
+                                    <input 
+                                        type="text"
+                                        id="Site_details__c3"
+                                        name="Site_details__c"
+                                        value={caseObj.Site_details__c}
+                                        onchange={handleInputsChange}
+                                        class="slds-input"
+                                    />
+                                </div> -->
+
+                                <!--Location Of The Site-->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Location_of_the_site__c3">Location Of The Site</label>
+                                    <input 
+                                        type="text"
+                                        id="Location_of_the_site__c3"
+                                        name="Location_of_the_site__c"
+                                        value={caseObj.Location_of_the_site__c}
+                                        onchange={handleInputsChange}
+                                        class="slds-input"
+                                    />
+                                </div>
+                                <!--Date of visit-->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Visit_Date_Time__c3"><span style="color: red;">*</span>DateTime Of Visit</label>
+                                    <lightning-input type="datetime-local" variant="label-hidden" value={caseObj.Visit_Date_Time__c} onchange={handleInputsChange} name="Visit_Date_Time__c" required></lightning-input> 
+                                        
+                                </div>
+                                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="ContactId3">Contact Person</label>
+                                    <input 
+                                        type="text"
+                                        id="ContactId3"
+                                        name="Contact__c"
+                                        value={caseObj.Contact__c}
+                                        onchange={handleInputsChange}
+                                        class="slds-input"
+                                    />                           
+                                </div> -->
+                                
+                                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="ContactPhone3">Contact Number</label>
+                                    <input 
+                                        type="text"
+                                        id="ContactPhone3"
+                                        name="Contact_Phone__c"
+                                        value={caseObj.Contact_Phone__c}
+                                        onchange={handleInputsChange}
+                                        class="slds-input"
+                                    />
+                                </div> -->
+                                <!--Training Requested by-->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Training_Requested_By__c">Training Requested By</label>
+                                    <lightning-combobox
+                                                        id="Training_Requested_By__c"
+                                                        variant="label-hidden"
+                                                        options={trainingRequestedByValues}
+                                                        name="Training_Requested_By__c"
+                                                        onchange={handleTrainingRequestByChange}                                                                                                                                              
+                                                        >
+                                    </lightning-combobox>
+                                </div>
+                                <!--Dependent pickilist-->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Product_Segement__c3">Product Segement</label>
+                                    <lightning-combobox
+                                                    id="Product_Segement__c3"
+                                                    variant="label-hidden"
+                                                    options={productSegmentValues}
+                                                    value={selectedProductSegement}
+                                                    onchange={handleProductSegmentChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Product_Sub_Segement__c3">Product Sub Segement</label>
+                                    <lightning-combobox
+                                                    id="Product_Sub_Segement__c3"
+                                                    variant="label-hidden"
+                                                    options={filteredSubSegementValues} 
+                                                    value={selectedProductSubSegement}
+                                                    onchange={handleProductSubSegmentChange}                                                                                              
+                                                    >
+                                    </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Area_of_Application__c3">Area Of Application</label>
+                                    <lightning-combobox
+                                                    id="Area_of_Application__c3"
+                                                    variant="label-hidden"
+                                                    options={filteredAreaOfApplications}
+                                                    name="Area_of_Application__c"
+                                                    value={caseObj.Area_of_Application__c}
+                                                    onchange={handleDropDownChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div>         
+                                
+                                <template if:true={showOtherAreaOfApplication}>
+                             <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                <label class="slds-form-element__label" for="Other_Area_of_Application__c">Other Area Of Application</label>
+                                <input 
+                                    type="textArea"
+                                   
+                                    name="Other_Area_of_Application__c"
+                                    value={caseObj.Other_Area_of_Application__c}
+                                    onchange={handleInputsChange}
+                                    class="slds-input"
+                                />
+                            </div>
+                            </template>
+
+
+                                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Applicator_Training_Status__c3">Applicator Training Status</label>
+                                    <lightning-combobox
+                                                    id="Applicator_Training_Status__c3"
+                                                    variant="label-hidden"
+                                                    options={applicatorTrainingValues}
+                                                    value={caseObj.Applicator_Training_Status__c}
+                                                    name="Applicator_Training_Status__c"
+                                                    onchange={handleDropDownChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div> -->
+                                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Is_Material_Available_On_Site__c3">Is Material Available On Site?</label>
+                                    <lightning-combobox
+                                                    id="Is_Material_Available_On_Site__c3"
+                                                    variant="label-hidden"
+                                                    options={isMaterialAvailableValues}
+                                                    value={caseObj.Is_Material_Available_On_Site__c}
+                                                    name="Is_Material_Available_On_Site__c"
+                                                    onchange={handleDropDownChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div> -->
+
+                            </div>
+                    </div>
+                        </template>
+                    </div>
+                    <template if:true={issamplingRecordType}>
+                        <div class="allFields">
+                        <div class="slds-grid slds-wrap">
+                    <!-- Business Details -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="AccountId">Business Partner</label>
+                                    <input 
+                                        type="text"
+                                        id="AccountId"
+                                        name="AccountId"
+                                        value={opportunity.Account.Name}
+                                        disabled
+                                        class="slds-input"
+                                    />
+                                </div>
+
+                                <!-- Request Raised By -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Request_raised_by__c">Request Raised By</label>
+                                    <input 
+                                        type="text"
+                                        id="Request_raised_by__c"
+                                        name="Request_raised_by__c"
+                                        value={loggedInUserDetails.Name}
+                                        disabled
+                                        class="slds-input"
+                                    />
+                                </div>
+
+                                <!-- Sales Channel -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="sales_Channel__c">Sales Channel</label>
+                                    <input 
+                                        type="text"
+                                        id="sales_Channel__c"
+                                        name="sales_Channel__c"
+                                        value={proposedDivisioncode}
+                                        disabled
+                                        class="slds-input"
+                                    />
+                                </div>
+
+                                <!-- Department -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Department__c">Department</label>
+                                    <input 
+                                        type="text"
+                                        id="Department__c"
+                                        name="Department__c"
+                                        value={department}
+                                        disabled
+                                        class="slds-input"
+                                    />
+                                </div>
+                                <!--Region from selected address-->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Region__c">Region</label>
+                                    <input 
+                                        type="text"
+                                        id="Region__c"
+                                        name="Region__c"
+                                        value={caseObj.Region__c}
+                                        disabled
+                                        class="slds-input"
+                                    />
+                                </div>
+                                <!-- Site Details-->
+                                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Site_details__c">Site Details</label>
+                                    <input 
+                                        type="text"
+                                        id="Site_details__c"
+                                        name="Site_details__c"
+                                        value={caseObj.Site_details__c}
+                                        onchange={handleInputsChange}
+                                        class="slds-input"
+                                    />
+                                </div> -->
+
+                                <!--Location Of The Site-->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Location_of_the_site__c">Location Of The Site</label>
+                                    <input 
+                                        type="text"
+                                        id="Location_of_the_site__c"
+                                        name="Location_of_the_site__c"
+                                        value={caseObj.Location_of_the_site__c}
+                                        onchange={handleInputsChange}
+                                        class="slds-input"
+                                    />
+                                </div>
+                                <!--Date of visit-->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Visit_Date_Time__c"><span style="color: red;">*</span>DateTime Of Visit</label>
+                                    <lightning-input type="datetime-local" variant="label-hidden" value={caseObj.Visit_Date_Time__c} onchange={handleInputsChange} name="Visit_Date_Time__c" required></lightning-input> 
+                                        
+                                </div>
+
+
+                                <template if:false={isLead}>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="ContactId">Contact</label>
+                                    <lightning-combobox
+                                                    id="ContactId"
+                                                    name="ContactId"
+                                                    variant="label-hidden"
+                                                    options={contactValues}
+                                                    value={caseObj.ContactId}
+                                                    onchange={handleInputsChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div>
+
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="ContactPhone">Contact Phone</label>
+                                    <input 
+                                        type="text"
+                                        id="ContactPhone"
+                                        name="ContactPhone"
+                                        value={caseObj.ContactPhone}
+                                        disabled
+                                        class="slds-input"
+                                    />
+                                </div> 
+                                </template>
+
+                                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="ContactId">Contact Person</label>
+                                    <input 
+                                        type="text"
+                                        id="ContactId"
+                                        name="Contact__c"
+                                        value={caseObj.Contact__c}
+                                        onchange={handleInputsChange}
+                                        class="slds-input"
+                                    />  
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="ContactPhone">Contact Number</label>
+                                    <input 
+                                        type="text"
+                                        id="ContactPhone"
+                                        name="Contact_Phone__c"
+                                        value={caseObj.Contact_Phone__c}
+                                        onchange={handleInputsChange}
+                                        class="slds-input"
+                                    />
+                                </div> -->
+                                <!--Dependent pickilist-->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Product_Segement__c">Product Segement</label>
+                                    <lightning-combobox
+                                                    id="Product_Segement__c"
+                                                    variant="label-hidden"
+                                                    options={productSegmentValues}
+                                                    value={selectedProductSegement}
+                                                    onchange={handleProductSegmentChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Product_Sub_Segement__c">Product Sub Segement</label>
+                                    <lightning-combobox
+                                                    id="Product_Sub_Segement__c"
+                                                    variant="label-hidden"
+                                                    options={filteredSubSegementValues} 
+                                                    value={selectedProductSubSegement}
+                                                    onchange={handleProductSubSegmentChange}                                                                                              
+                                                    >
+                                    </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Area_of_Application__c">Area Of Application</label>
+                                    <lightning-combobox
+                                                    id="Area_of_Application__c"
+                                                    variant="label-hidden"
+                                                    options={filteredAreaOfApplications}
+                                                    name="Area_of_Application__c"
+                                                    value={caseObj.Area_of_Application__c}
+                                                    onchange={handleDropDownChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div>
+
+                                <template if:true={showOtherAreaOfApplication}>
+                             <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                <label class="slds-form-element__label" for="Other_Area_of_Application__c">Other Area Of Application</label>
+                                <input 
+                                    type="textArea"
+                                   
+                                    name="Other_Area_of_Application__c"
+                                    value={caseObj.Other_Area_of_Application__c}
+                                    onchange={handleInputsChange}
+                                    class="slds-input"
+                                />
+                            </div>
+                            </template>
+
+
+                                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Size_of_Sample_in_Sqm__c">Size of Sample in Sqm</label>
+                                    <input 
+                                        type="text"
+                                        id="Size_of_Sample_in_Sqm__c"
+                                        name="Size_of_Sample_in_Sqm__c"
+                                        value={caseObj.Size_of_Sample_in_Sqm__c}
+                                        onchange={handleInputsChange}
+                                        class="slds-input"
+                                    />
+                                </div> -->
+                                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Sample_Executed_By__c">Sample Executed By</label>
+                                    <lightning-combobox
+                                                    id="Sample_Executed_By__c"
+                                                    variant="label-hidden"
+                                                    options={sampleExecutedByValues}
+                                                    value={caseObj.Sample_Executed_By__c}
+                                                    name="Sample_Executed_By__c"
+                                                    onchange={handleDropDownChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div> -->
+                                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Applicator_Training_Status__c">Applicator Training Status</label>
+                                    <lightning-combobox
+                                                    id="Applicator_Training_Status__c"
+                                                    variant="label-hidden"
+                                                    options={applicatorTrainingValues}
+                                                    value={caseObj.Applicator_Training_Status__c}
+                                                    name="Applicator_Training_Status__c"
+                                                    onchange={handleDropDownChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div> -->
+                                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Sample_Approval_status__c">Sample Approval status</label>
+                                    <lightning-combobox
+                                                    id="Sample_Approval_status__c"
+                                                    variant="label-hidden"
+                                                    options={sampleApprovalStatusValues}
+                                                    value={caseObj.Sample_Approval_status__c}
+                                                    name="Sample_Approval_status__c"
+                                                    onchange={handleDropDownChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div>  -->
+                                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Is_Material_Available_On_Site__c">Is Material Available On Site?</label>
+                                    <lightning-combobox
+                                                    id="Is_Material_Available_On_Site__c"
+                                                    variant="label-hidden"
+                                                    options={isMaterialAvailableValues}
+                                                    value={caseObj.Is_Material_Available_On_Site__c}
+                                                    name="Is_Material_Available_On_Site__c"
+                                                    onchange={handleDropDownChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div> -->
+
+                            </div>
+                    </div>
+                    </template>
+                    <template if:true={isTestingRecordType}>
+                        <div class="allFields">
+                        <div class="slds-grid slds-wrap">
+                    <!-- Business Details -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="AccountId2">Business Partner</label>
+                                    <input 
+                                        type="text"
+                                        id="AccountId2"
+                                        name="AccountId"
+                                        value={opportunity.Account.Name}
+                                        disabled
+                                        class="slds-input"
+                                    />
+                                </div>
+
+                                <!-- Request Raised By -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Request_raised_by__c2">Request Raised By</label>
+                                    <input 
+                                        type="text"
+                                        id="Request_raised_by__c2"
+                                        name="Request_raised_by__c"
+                                        value={loggedInUserDetails.Name}
+                                        disabled
+                                        class="slds-input"
+                                    />
+                                </div>
+
+                                <!-- Sales Channel -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="sales_Channel__c">Sales Channel</label>
+                                    <input 
+                                        type="text"
+                                    
+                                        name="sales_Channel__c"
+                                        value={proposedDivisioncode}
+                                        disabled
+                                        class="slds-input"
+                                    />
+                                </div>
+
+                                <!-- Department -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Department__c">Department</label>
+                                    <input 
+                                        type="text"
+                                        
+                                        name="Department__c"
+                                        value={department}
+                                        disabled
+                                        class="slds-input"
+                                    />
+                                </div>
+                                <!--Region from selected address-->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Region__c2">Region</label>
+                                    <input 
+                                        type="text"
+                                        id="Region__c2"
+                                        name="Region__c"
+                                        value={caseObj.Region__c}
+                                        disabled
+                                        class="slds-input"
+                                    />
+                                </div>
+                                <!-- Site Details-->
+                                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Site_details__c2">Site Details</label>
+                                    <input 
+                                        type="text"
+                                        id="Site_details__c2"
+                                        name="Site_details__c"
+                                        value={caseObj.Site_details__c}
+                                        onchange={handleInputsChange}
+                                        class="slds-input"
+                                    />
+                                </div> -->
+
+                                <!--Location Of The Site-->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Location_of_the_site__c2">Location Of The Site</label>
+                                    <input 
+                                        type="text"
+                                        id="Location_of_the_site__c2"
+                                        name="Location_of_the_site__c"
+                                        value={caseObj.Location_of_the_site__c}
+                                        onchange={handleInputsChange}
+                                        class="slds-input"
+                                    />
+                                </div>
+                                <!--Date of visit-->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Visit_Date_Time__c"><span style="color: red;">*</span>DateTime Of Visit</label>
+                                    <lightning-input type="datetime-local" variant="label-hidden" value={caseObj.Visit_Date_Time__c} onchange={handleInputsChange} name="Visit_Date_Time__c" required></lightning-input> 
+                                        
+                                </div>
+                                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="ContactId2">Contact Person</label>
+                                    <input 
+                                        type="text"
+                                        id="ContactId2"
+                                        name="Contact__c"
+                                        value={caseObj.Contact__c}
+                                        onchange={handleInputsChange}
+                                        class="slds-input"
+                                    />  
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="ContactPhone2">Contact Number</label>
+                                    <input 
+                                        type="text"
+                                        id="ContactPhone2"
+                                        name="Contact_Phone__c"
+                                        value={caseObj.Contact_Phone__c}
+                                        onchange={handleInputsChange}
+                                        class="slds-input"
+                                    />
+                                </div> -->
+
+                                <template if:false={isLead}>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="ContactId">Contact</label>
+                                    <lightning-combobox
+                                                    
+                                                    name="ContactId"
+                                                    variant="label-hidden"
+                                                    options={contactValues}
+                                                    value={caseObj.ContactId}
+                                                    onchange={handleInputsChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div>
+
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="ContactPhone">Contact Phone</label>
+                                    <input 
+                                        type="text"
+                                        
+                                        name="ContactPhone"
+                                        value={caseObj.ContactPhone}
+                                        disabled
+                                        class="slds-input"
+                                    />
+                                </div> 
+                                </template>
+
+                                <!--Testing Category-->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Testing_Category__c">Testing category</label>
+                                    <lightning-combobox
+                                                    id="Testing_Category__c"
+                                                    variant="label-hidden"
+                                                    options={testingCategoryValues}
+                                                    value={caseObj.Testing_Category__c}
+                                                    onchange={handleTestingCategory}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div>
+                                <template if:false={combinedCondition}>
+                                <template if:false={isOtherTestingCategory}>
+                                    <!--Dependent pickilist-->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Product_Segement__c2">Product Segement</label>
+                                    <lightning-combobox
+                                                    id="Product_Segement__c2"
+                                                    variant="label-hidden"
+                                                    options={productSegmentValues}
+                                                    value={selectedProductSegement}
+                                                    onchange={handleProductSegmentChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Product_Sub_Segement__c2">Product Sub Segement</label>
+                                    <lightning-combobox
+                                                    id="Product_Sub_Segement__c2"
+                                                    variant="label-hidden"
+                                                    options={filteredSubSegementValues} 
+                                                    value={selectedProductSubSegement}
+                                                    onchange={handleProductSubSegmentChange}                                                                                              
+                                                    >
+                                    </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Area_of_Application__c2">Area Of Application</label>
+                                    <lightning-combobox
+                                                    id="Area_of_Application__c2"
+                                                    variant="label-hidden"
+                                                    options={filteredAreaOfApplications}
+                                                    name="Area_of_Application__c"
+                                                    value={caseObj.Area_of_Application__c}
+                                                    onchange={handleDropDownChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div>
+
+                                <template if:true={showOtherAreaOfApplication}>
+                             <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                <label class="slds-form-element__label" for="Other_Area_of_Application__c">Other Area Of Application</label>
+                                <input 
+                                    type="textArea"
+                                   
+                                    name="Other_Area_of_Application__c"
+                                    value={caseObj.Other_Area_of_Application__c}
+                                    onchange={handleInputsChange}
+                                    class="slds-input"
+                                />
+                            </div>
+                            </template>
+
+                                <template if:true={isPOTTestingCategory}>
+                                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Is_Material_Available_On_Site__c2">Is Material Available On Site?</label>
+                                    <lightning-combobox
+                                                    id="Is_Material_Available_On_Site__c2"
+                                                    variant="label-hidden"
+                                                    options={isMaterialAvailableValues}
+                                                    value={caseObj.Is_Material_Available_On_Site__c}
+                                                    name="Is_Material_Available_On_Site__c"
+                                                    onchange={handleDropDownChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div> -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Availability_of_cut_tile_and_stone_at_si__c">Availability of Cut Tile and Stone at SI	</label>
+                                    <lightning-combobox
+                                                    id="Availability_of_cut_tile_and_stone_at_si__c"
+                                                    variant="label-hidden"
+                                                    options={availabilityOfCutTilesValues}
+                                                    value={caseObj.Availability_of_cut_tile_and_stone_at_si__c}
+                                                    name="Availability_of_cut_tile_and_stone_at_si__c"
+                                                    onchange={handleDropDownChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div>
+                            </template>
+                                </template>
+                            </template>
+                                
+
+                                <template if:true={isOtherTestingCategory}>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                        <label class="slds-form-element__label" for="description">Enter Desription</label>
+                                        <lightning-textarea
+                                            variant="label-hidden"
+                                            id="description"
+                                            value={descriptionValue}
+                                            
+                                            placeholder="Enter a detailed description..."
+                                            maxlength="32768"
+                                        ></lightning-textarea>
+                                    </div>
+                                </template>
+
+                                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Size_of_Sample_in_Sqm__c2">Size of Sample in Sqm</label>
+                                    <input 
+                                        type="text"
+                                        id="Size_of_Sample_in_Sqm__c2"
+                                        name="Size_of_Sample_in_Sqm__c"
+                                        value={caseObj.Size_of_Sample_in_Sqm__c}
+                                        onchange={handleInputsChange}
+                                        class="slds-input"
+                                    />
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Sample_Executed_By__c2">Sample Executed By</label>
+                                    <lightning-combobox
+                                                    id="Sample_Executed_By__c2"
+                                                    variant="label-hidden"
+                                                    options={sampleExecutedByValues}
+                                                    value={caseObj.Sample_Executed_By__c}
+                                                    name="Sample_Executed_By__c"
+                                                    onchange={handleDropDownChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Applicator_Training_Status__c2">Applicator Training Status</label>
+                                    <lightning-combobox
+                                                    id="Applicator_Training_Status__c2"
+                                                    variant="label-hidden"
+                                                    options={applicatorTrainingValues}
+                                                    value={caseObj.Applicator_Training_Status__c}
+                                                    name="Applicator_Training_Status__c"
+                                                    onchange={handleDropDownChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Sample_Approval_status__c2">Sample Approval status</label>
+                                    <lightning-combobox
+                                                    id="Sample_Approval_status__c2"
+                                                    variant="label-hidden"
+                                                    options={sampleApprovalStatusValues}
+                                                    value={caseObj.Sample_Approval_status__c}
+                                                    name="Sample_Approval_status__c"
+                                                    onchange={handleDropDownChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_small custom-padding">
+                                    <label class="slds-form-element__label" for="Is_Material_Available_On_Site__c2">Is Material Available On Site?</label>
+                                    <lightning-combobox
+                                                    id="Is_Material_Available_On_Site__c2"
+                                                    variant="label-hidden"
+                                                    options={isMaterialAvailableValues}
+                                                    value={caseObj.Is_Material_Available_On_Site__c}
+                                                    name="Is_Material_Available_On_Site__c"
+                                                    onchange={handleDropDownChange}                                                                                               
+                                                    >
+                                    </lightning-combobox>
+                                </div> -->
+
+                            </div>
+                    </div>
+                    </template>
+                    <div class="slds-m-top_medium slds-align_absolute-center">
+                        <lightning-button variant="neutral" class="slds-m-around_small" label="Back" onclick={handleBack}></lightning-button>
+                        <lightning-button variant="brand" class="slds-m-around_small" label="Next" onclick={handleNext}></lightning-button>
+                    </div>
+                </template>
+                <template if:true={thirdScreen}>
+                    <div class="header" slot="header"><lightning-icon icon-name="custom:custom47" size="medium"></lightning-icon>&nbsp;&nbsp;&nbsp;&nbsp;Add Sample Line Item</div>
+                    <!-- <div class="heading">
+                        <lightning-icon icon-name="custom:custom47" alternative-text="Sample Line Items" size="medium"></lightning-icon>
+                        Add Sample Line Item
+                    </div> -->
+                    <template for:each={SLI_List} for:item="item" for:index="index">
+                        <div key={item.id} class="slds-box">
+                            <lightning-record-edit-form object-api-name="Sample_Line_Item__c">
+                                <lightning-messages> </lightning-messages>
+                                <lightning-layout multiple-rows vertical-align="center" class="slds-grid slds-wrap " >
+                                    <!-- Product Field -->
+                                    <lightning-layout-item size="12" small-device-size="6" medium-device-size="4" class="form-item" style="margin-bottom: 7px;">
+                                        <template if:true={isTestingRecordType}>
+                                        <lightning-record-picker label="Product" object-api-name="Product2" matching-info={matchingInfo} display-info={displayInfo} filter={productFilterTestingRecordType} 
+                                        value={item.Product__c} name="Product__c" data-index={index} data-key="SLI" onchange={handleInputChange} required></lightning-record-picker></template>
+                                        <template if:false={isTestingRecordType}>
+                                        <lightning-record-picker label="Product" object-api-name="Product2" matching-info={matchingInfo} display-info={displayInfo} filter={productFilter} 
+                                        value={item.Product__c} name="Product__c" data-index={index} data-key="SLI" onchange={handleInputChange} required></lightning-record-picker></template>
+                                        <!-- <lightning-input-field field-name="Product__c" variant="label-stacked" value={item.Product__c} data-index={index} data-key="SLI" onchange={handleInputChange} required>
+                                        </lightning-input-field> -->
+                                    </lightning-layout-item>
+                                    <lightning-layout-item size="12" small-device-size="6" medium-device-size="4"
+                                        class="form-item">
+                                        <lightning-input label="Product Code" variant="label-stacked" value={item.ProductCode} data-index={index} data-key="SLI" onchange={handleInputChange} required disabled>
+                                        </lightning-input>
+                                    </lightning-layout-item>
+                                    <!-- Quantity Field -->
+                                    <lightning-layout-item size="12" small-device-size="6" medium-device-size="4"
+                                        class="form-item">
+                                        <lightning-input-field field-name="Quantity__c" variant="label-stacked" value={item.Quantity__c} data-index={index} data-key="SLI" onchange={handleInputChange} required>
+                                        </lightning-input-field>
+                                    </lightning-layout-item>
+
+                                    <!-- UOM Field -->
+                                    <lightning-layout-item size="12" small-device-size="6" medium-device-size="4"
+                                        class="form-item">
+                                        <lightning-input-field field-name="UOM__c" variant="label-stacked" value={item.UOM__c} data-index={index} data-key="SLI" onchange={handleInputChange} disabled>
+                                        </lightning-input-field>
+                                    </lightning-layout-item>
+
+                                    <!-- <lightning-layout-item size="12" small-device-size="6" medium-device-size="4"
+                                        class="form-item">
+                                        <lightning-input-field field-name="UOM__c" variant="label-stacked" value={item.UOM__c} data-index={index} data-key="SLI" onchange={handleInputChange} required>
+                                        </lightning-input-field>
+                                    </lightning-layout-item> -->
+
+                                    <!-- Price Field -->
+                                    <!-- <lightning-layout-item size="12" small-device-size="6" medium-device-size="4"
+                                        class="form-item">
+                                        <lightning-input-field field-name="List_Price__c" variant="label-stacked" value={item.List_Price__c} data-index={index} data-key="SLI" onchange={handleInputChange} required disabled>
+                                        </lightning-input-field>
+                                    </lightning-layout-item> -->
+                                    <!-- <lightning-layout-item size="12" small-device-size="6" medium-device-size="4"
+                                        class="form-item">
+                                        <lightning-input-field field-name="Total_Price__c" variant="label-stacked" value={item.Total_Price__c} data-index={index} data-key="SLI" onchange={handleInputChange} required disabled>
+                                        </lightning-input-field>
+                                    </lightning-layout-item> -->
+                                    <lightning-layout-item size="12" small-device-size="6" medium-device-size="4"
+                                        class="form-item">
+                                        <lightning-input-field field-name="Remarks__c" variant="label-stacked" value={item.Remarks__c} data-index={index} data-key="SLI" onchange={handleInputChange}>
+                                        </lightning-input-field>
+                                    </lightning-layout-item>
+                                    <!-- <lightning-layout-item size="12" small-device-size="6" medium-device-size="4"
+                                        class="form-item">
+                                    </lightning-layout-item> -->
+                                    <!-- Add/Delete Icons -->
+                                    <lightning-layout-item size="12" small-device-size="6" medium-device-size="4"
+                                        class="form-item">
+                                        <div class="slds-p-top_small slds-grid slds-grid_align-center slds-gutters_small slds-align_absolute-right" style="gap: 1rem;">
+                                            <lightning-icon icon-name="action:new" access-key={item.id} id={index}
+                                                alternative-text="Add Row" size="x-small" title="Add Row" onclick={addRow}>
+                                            </lightning-icon>
+                                            <lightning-icon icon-name="action:delete" access-key={item.id} id={index}
+                                                alternative-text="Delete Row" size="x-small" title="Delete Row" onclick={removeRow}>
+                                            </lightning-icon>
+                                        </div>
+                                    </lightning-layout-item>
+                                </lightning-layout>
+                            </lightning-record-edit-form>
+                        </div>
+                    </template>
+                    </br>
+                    <div class="slds-m-top_medium slds-align_absolute-center">
+                        <lightning-button variant="neutral" class="slds-m-around_small" label="Back" onclick={handleBack}></lightning-button>
+                        <lightning-button variant="brand" class="slds-m-around_small" label="Submit" onclick={handleSubmit}></lightning-button>
+                    </div>
+                </template>
+            </div>
+        </template>
+        <template if:true={isShowModal}>
+                    <div>
+                        <div class="header">
+                            <lightning-icon icon-name="utility:apps" size="medium"></lightning-icon>
+                            &nbsp;&nbsp;&nbsp;&nbsp;Fill Division Code
+                        </div>
+                        <hr>
+                        <div class="slds-p-around_medium">
+                            <lightning-combobox
+                                label="Division Code"
+                                value={divisionCode}
+                                options={divisionCodeOptions}
+                                required
+                                onchange={handleChangeDivision}>
+                            </lightning-combobox>
+                        </div>
+                        <div class="slds-m-around_medium slds-align_absolute-center">
+                            <!-- <lightning-button class="slds-m-around_medium" variant="neutral" label="Back" onclick={handleBack}></lightning-button> -->
+                            <lightning-button class="slds-m-around_medium" variant="brand" label="Save" onclick={hideModalBox}></lightning-button>
+                        </div>
+                    </div>
+        </template>
+    </template>
+    <template if:false={isLoggedUserisOppOwner}>
+        <div class="main-container">
+            <template if:true={firstScreen}>
+                <div class="header" slot="header"><lightning-icon icon-name="standard:survey" size="medium"></lightning-icon>&nbsp;&nbsp;&nbsp;&nbsp;Questionnaire Form</div>
+                <template if:true={questionnaires.length}>
+                    <div class="slds-p-around_medium">
+                        <template for:each={questionnaires} for:item="q" for:index="index">
+                            <div key={q.Id} class="slds-m-bottom_small">
+                                <template if:true={q.isInput}>
+                                    <!-- <lightning-input
+                                        type={q.fieldType}
+                                        label={q.Question__c}
+                                        value={q.answer}
+                                        data-id={q.Id}
+                                        data-index={index}
+                                        onchange={handleInputChange}
+                                        class="inp"
+                                        required>
+                                    </lightning-input> -->
+                                    <div class="slds-form-element">
+                                        <label class="custom-label" for={index}>{q.Question__c}
+                                            <template if:true={q.required}>
+                                                <abbr class="slds-required" title="required">*</abbr>
+                                            </template>
+                                        </label>
+                                        <div class="slds-form-element__control">
+                                            <lightning-input
+                                                id={index}
+                                                type={q.fieldType}
+                                                value={q.answer}
+                                                data-id={q.Id}
+                                                data-key="Question"
+                                                data-index={index}
+                                                onchange={handleInputChange}
+                                                variant="label-hidden"
+                                                onclick={hiddenDropDowns}
+                                                required={q.required}
+                                                disabled
+                                                class="inp">
+                                            </lightning-input>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <template if:true={q.isPicklist}>
+                                    <!-- <lightning-combobox
+                                        label={q.Question__c}
+                                        value={q.answer}
+                                        options={q.options}
+                                        data-id={q.Id}
+                                        data-index={index}
+                                        onchange={handleInputChange}
+                                        required>
+                                    </lightning-combobox> -->
+                                    <div class="slds-form-element">
+                                        <label class="custom-label" for={index}>{q.Question__c}
+                                            <template if:true={q.required}>
+                                                <abbr class="slds-required" title="required">*</abbr>
+                                            </template>
+                                        </label>
+                                        <div class="slds-form-element__control">
+                                            <lightning-combobox
+                                                id={index}
+                                                variant="label-hidden"
+                                                value={q.answer}
+                                                options={q.options}
+                                                data-id={q.Id}
+                                                data-key="Question"
+                                                data-index={index}
+                                                onchange={handleInputChange}
+                                                onclick={hiddenDropDowns}
+                                                onfocus={hiddenDropDowns}
+                                                required={q.required}
+                                                disabled="true"
+                                                >
+                                            </lightning-combobox>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- <template if:true={q.isMultiPicklist}>
+                                    <lightning-dual-listbox
+                                        label={q.Question__c}
+                                        options={q.options}
+                                        value={q.answer}
+                                        data-id={q.Id}
+                                        data-index={index}
+                                        onchange={handleInputChange}
+                                        required>
+                                    </lightning-dual-listbox>
+                                </template> -->
+
+                                <template if:true={q.isMultiPicklist}>
+                                    <div class="slds-form-element">
+                                        <label class="custom-label">{q.Question__c}
+                                            <template if:true={q.required}>
+                                                <abbr class="slds-required" title="required">*</abbr>
+                                            </template>
+                                        </label>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-combobox_container">
+                                                <div class={q.dropdownClass} data-id={q.Id}>
+                                                    <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                                                        <div
+                                                            role="combobox"
+                                                            tabindex="0"
+                                                            class="slds-input_faux slds-combobox__input slds-is-disabled"
+                                                            aria-expanded={q.isOpen}
+                                                            aria-haspopup="listbox"
+                                                            data-id={q.Id}>
+                                                            <span class="slds-truncate">{q.selectedLabel}</span>
+                                                        </div>
+                                                        <span class="slds-icon_container slds-icon-utility-down slds-input__icon slds-input__icon_right">
+                                                            <lightning-icon icon-name="utility:down" size="x-small"></lightning-icon>
+                                                        </span>
+                                                    </div>
+
+                                                    <template if:true={q.isOpen}>
+                                                        <template if:true={showMultiDropDown}>
+
+                                                            <lightning-input 
+                                                                type="search" 
+                                                                placeholder="Search options..." 
+                                                                value={q.searchText}
+                                                                data-id={q.Id}
+                                                                class="slds-m-around_none slds-p-around_none"
+                                                                onchange={handleSearchInput}
+                                                                required={q.required}
+                                                                disabled="true"
+                                                                >
+                                                            </lightning-input>
+
+                                                            <!-- Options -->
+                                                            <div class="slds-dropdown slds-dropdown_fluid my-multipicklist-dropdown" role="listbox">
+                                                                <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                                                    <template if:true={q.filteredOptions.length}>
+                                                                        <template for:each={q.filteredOptions} for:item="opt">
+                                                                            <li key={opt.value} role="presentation" class="slds-listbox__item">
+                                                                                <div
+                                                                                    role="option"
+                                                                                    class={opt.class}
+                                                                                    data-id={q.Id}
+                                                                                    data-value={opt.value}
+                                                                                    onclick={handleOptionClick}>
+                                                                                    
+                                                                                    <span class="slds-media__body">
+                                                                                        <span class="slds-truncate">{opt.label}</span>
+                                                                                    </span>
+                                                                                    <template if:true={opt.selected}>
+                                                                                        <span class="slds-media__figure slds-listbox__option-icon">
+                                                                                            <lightning-icon icon-name="utility:check" variant="success" size="x-small"></lightning-icon>
+                                                                                        </span>
+                                                                                    </template>
+                                                                                </div>
+                                                                            </li>
+                                                                        </template>
+                                                                    </template>
+                                                                    <template if:false={q.filteredOptions.length}>
+                                                                        <li class="slds-listbox__item">
+                                                                            <div class="slds-p-around_small slds-text-color_weak">No options found</div>
+                                                                        </li>
+                                                                    </template>
+                                                                </ul>
+                                                            </div>
+                                                        </template>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <template if:true={q.isLookup}>
+                                    <!-- <lightning-record-picker
+                                        label={q.Question__c}
+                                        placeholder="Search..."
+                                        object-api-name={q.lookupObject}
+                                        value={q.answer}
+                                        data-id={q.Id}
+                                        data-index={index}
+                                        onchange={handleInputChange}
+                                        required>
+                                    </lightning-record-picker> -->
+                                    <!-- <template if:true={q.lookupObject}> -->
+                                        <div class="slds-form-element">
+                                            <label class="custom-label" for={index}>{q.Question__c}
+                                            <template if:true={q.required}>
+                                                <abbr class="slds-required" title="required">*</abbr>
+                                            </template>
+                                            </label>
+                                            <div class="slds-form-element__control">
+                                                <div class="dropdown-container">
+                                                <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                                                    <div>
+                                                    <lightning-input                                                        
+                                                        type="text" 
+                                                        placeholder="Type to search..." 
+                                                        variant="label-hidden"
+                                                        value={searchText}
+                                                        data-index={index}
+                                                        onfocus={handleInputFocus}
+                                                        onchange={handleSearch}
+                                                        onclick={showlooupConsDropdown}
+                                                        required={q.required}
+                                                        disabled="true"
+                                                        >
+                                                    </lightning-input>
+                                                    <span class="slds-icon_container slds-icon-utility-down slds-input__icon slds-input__icon_right ">
+                                                    <lightning-icon icon-name="utility:down" size="x-small"></lightning-icon>
+                                                    </span>
+                                                    </div>
+                                                    </div>
+
+                                                    <template if:true={isDropdownOpen}>
+                                                        <div class="dropdown">
+                                                            <template if:true={showSInglDropDown}>
+                                                            <template if:true={filteredContacts.length}>
+                                                                <template for:each={filteredContacts} for:item="project">
+                                                                    <div 
+                                                                        key={project.Id} 
+                                                                        data-id={project.Id} 
+                                                                        class="dropdown-item"
+                                                                        data-index={index} 
+                                                                        onclick={handleSelectProjects}>
+                                                                        {project.Name}
+                                                                    </div>
+                                                                </template>
+                                                            </template>
+                                                            <template if:false={filteredContacts.length}>
+                                                                <div class="dropdown-item no-results">No Contacts found</div>
+                                                            </template>
+                                                        </template>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <!-- </template> -->
+                                </template>
+                            </div>
+                        </template>
+
+                        
+                    </div>
+                </template>
+
+                <template if:true={isLoading}>
+                    <div class="slds-is-relative slds-align_absolute-center" style="min-height: 100px;">
+                        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                    </div>
+                </template>
+            </template>
+        </div>        
+    </template>
+</template>

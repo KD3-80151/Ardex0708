@@ -1,0 +1,41 @@
+<template>
+    <lightning-card title="New Product Interested" icon-name="standard:product_item">
+        <div class="slds-p-around_medium">
+
+            <lightning-input label="Lead" value={leadName} disabled></lightning-input>
+
+            <lightning-input type="search" label="Search Product" placeholder="Type to search..." value={searchKey}
+                onchange={handleSearchChange}>
+            </lightning-input>
+
+            <template if:true={searchResults.length}>
+                <div class="slds-box slds-m-around_small result-container">
+                    <ul>
+                        <template for:each={searchResults} for:item="prod">
+                            <li key={prod.value} class="slds-m-vertical_x-small">
+                                <lightning-button label={prod.label} variant="base" onclick={handleSelectProduct}
+                                    data-id={prod.value}>
+                                </lightning-button>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+
+            <template if:true={selectedProducts.length}>
+                <div class="slds-m-top_medium">
+                    <template for:each={selectedProducts} for:item="prod">
+                        <lightning-pill key={prod.value} label={prod.label} name={prod.value}
+                            onremove={handleRemoveProduct}>
+                        </lightning-pill>
+                    </template>
+                </div>
+            </template>
+            <lightning-textarea label="Product Remarks" value={productRemarks} onchange={handleRemarksChange}></lightning-textarea>
+
+            <div class="slds-m-top_large slds-text-align_right">
+                <lightning-button label="Save" variant="brand" onclick={handleSave}></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

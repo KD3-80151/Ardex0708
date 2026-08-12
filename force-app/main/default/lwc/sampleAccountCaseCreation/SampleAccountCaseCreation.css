@@ -1,0 +1,14 @@
+thead {
+    background-color: #565656;
+}
+th {
+    text-align: left;
+    padding: 12px;
+    font-weight: bold;
+    color:white;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+.heading{
+    font-weight: bold;
+}

@@ -1,0 +1,183 @@
+.main-container {
+    /* min-width: 800px; */
+    max-width: 950px;
+}
+
+.header {
+    padding: 1rem;
+    color: white;
+    background-color: #5c5c5c;
+    font-size: 1.3rem;
+    font-weight: 400;
+}
+
+.slds-form-element__label, .custom-label {
+    font-weight: 600;
+    color: #333;
+}
+
+/* Button Styling */
+lightning-button {
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+/* Spinner container */
+.slds-align_absolute-center {
+    text-align: center;
+}
+
+.heading {
+    font-size: 1.25rem;
+    font-weight: 400;
+    text-align: center;
+    padding: 1rem;
+}
+
+hr{
+    color: #c9c9c9;
+    margin: 0;
+    font-size: large;
+}
+
+.not-found {
+    padding: 0.5rem;
+    font-size: 15px;
+    font-weight: 500;
+    color: red;
+}
+
+.table-container table tr th,
+.table-container table tr td {
+    padding: 0.5rem;
+    border: 1px solid #747474;
+}
+
+.table-container table tr .select {
+    text-align: center;
+}
+
+.table-container table tr {
+    font-size: 15px;
+}
+/* .dropdown-container {
+    position: relative;
+
+} */
+
+.dropdown {
+    position: relative;
+    width: 100%;
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid #d8dde6;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 10;
+    border-radius: 0 0 0.25rem 0.25rem;
+}
+
+.dropdown-item {
+    padding: 4px 12px;
+    cursor: pointer;
+    font-family: "Segoe UI", Arial, sans-serif; 
+    font-size: 12px;
+    font-weight: 500;
+    color: #333;
+}
+
+.dropdown-item:hover {
+    background-color: #d1dae2;
+}
+
+
+.no-results {
+    color: #999;
+    font-style: italic;
+    padding: 8px 12px;
+}
+
+lightning-input {
+    width: 100%;
+}
+.my-multipicklist-dropdown {
+    max-height: 120px;  
+    overflow-y: auto;
+    position: relative; 
+    border: none;
+    background-color: white;
+}
+.my-multipicklist-dropdown .slds-truncate {
+    font-family: "Segoe UI", Arial, sans-serif; 
+    font-size: 12px;
+    font-weight: 500;
+    color: #333;
+}
+.my-multipicklist-dropdown lightning-icon[icon-name="utility:check"] {
+    fill: #1B75D0; 
+}
+.my-multipicklist-dropdown lightning-input .slds-input {
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+}
+.slds-listbox__item div[role="option"]:hover {
+    background-color: #d1dae2; 
+    cursor: pointer;
+    
+}
+.slds-listbox__item div[role="option"]{
+    padding:5px 7px;
+}
+/* Remove extra padding from dropdown */
+.my-multipicklist-dropdown.slds-dropdown {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important; /* optional, if you want tighter spacing overall */
+}
+
+/* Remove margin from search input */
+.my-multipicklist-dropdown lightning-input {
+    margin: 0 !important;
+}
+
+/* Example CSS for toast */
+.toast {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    color: white;
+    z-index: 1000;
+}
+
+.toast.success { background-color: green !important; }
+.toast.error { background-color: red !important; }
+.toast.info { background-color: blue !important; }
+
+.recordbuttons{
+    display: flex;
+    margin: 10px;
+    gap: 1%;
+    align-items: center;
+    margin-left: 5%;
+  
+}
+.radio-item {
+    display: flex;
+    align-items: center;
+}
+
+.radio-item label {
+    margin-left: 6px; 
+    white-space: nowrap;
+    font-size: 14px; 
+}
+@media (max-width: 480px) {
+    .custom-padding {
+        padding-top: 0.15rem !important;
+        padding-bottom: 0.15rem !important;
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+    }
+}

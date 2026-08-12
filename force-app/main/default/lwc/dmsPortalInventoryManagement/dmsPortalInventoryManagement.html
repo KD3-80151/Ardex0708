@@ -1,0 +1,34 @@
+<template>
+  <div class="inventory-management">
+    <!-- Card 1: Metrics -->
+    <div class="card-container">
+      <template for:each={metrics} for:item="metric">
+        <div key={metric.id} class="grey-card">
+          <div class="card-value">{metric.value}</div>
+          <div class="card-label">{metric.label}</div>
+        </div>
+      </template>
+    </div>  
+    
+    <div class="row">
+      <div class="col-12 col-md-6 mt-3">
+        <div class="grey-section">
+          <div class="title">Order Fulfillment Rate</div>
+          <div class="chart-container">
+            <canvas class="gauge-canvas" lwc:dom="manual"></canvas>
+          </div>
+          <div class="percentage">95%</div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 mt-3">
+        <div class="grey-section">
+          <div class="title">Safety Stock Level Days</div>
+          <div class="chart-container">
+            <canvas class="gauge-canvas" lwc:dom="manual"></canvas>
+          </div>
+          <div class="percentage">5%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

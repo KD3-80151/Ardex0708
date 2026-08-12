@@ -1,0 +1,70 @@
+:host {
+    display: block;
+    padding: 1rem;
+    background: #f7f9fc;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+	font-size:13px;
+}
+
+.container {
+ 
+    margin-top:10px;
+   
+}
+
+.input-section {
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.dropdown {
+    position: absolute;
+    width: 100%;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-top: 2px;
+    max-height: 150px;
+    overflow-y: auto;
+    z-index: 10;
+}
+
+.dropdown li {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.dropdown li:hover {
+    background-color: #f2f2f2;
+}
+
+.chip-container {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    background-color: #565656;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+}
+
+.close-btn {
+    margin-left: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #fff;
+}

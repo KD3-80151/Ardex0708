@@ -1,0 +1,11 @@
+.rich-text-fix .slds-rich-text-area__content {
+    padding-top: 8px !important;
+}
+
+.rich-text-fix .slds-rich-text-area__content p:first-child {
+    margin-top: 0 !important;
+}
+
+.rich-text-fix .slds-rich-text-area__content p:empty {
+    margin: 0 !important;
+}

@@ -1,0 +1,228 @@
+<template>
+    <template if:false={isLoading}>
+        <p class="heading">All Quotes</p>
+
+        <template if:true={quotes.length}>
+
+            <!-- desktop-->
+            <div class="d-none d-lg-block">
+                <div class="container-fluid">
+                    <div class="card-body p-0">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Quote</th>
+                                    <th style="max-width:210px;">Shipping Address</th>
+                                    <th>Project</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={quotes} for:item="quote">
+                                    <tr key={quote.Id}>
+                                        <td class={quote.styleClass}>{quote.QuoteNumber}</td>
+                                        <td style="max-width:210px;">{quote.shippingAddr}</td>
+                                        <td>{quote.Opportunity.Project__r.Name}</td>
+                                        <td>
+                                            <template if:true={quote.isExpired}>
+                                                <button class="btn cstm-btn-outline rounded-3"
+                                                    onclick={handleIntimateSales}
+                                                    data-id={quote.Id}>
+                                                    Intimate Sales
+                                                </button>
+                                            </template>
+                                            <template if:false={quote.isExpired}>
+                                                <button class="btn cstm-btn rounded-3"
+                                                    onclick={handleAddToCart}
+                                                    data-id={quote.Id}>
+                                                    Add To Cart
+                                                </button>
+                                            </template>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- mob -->
+            <div class="d-block d-lg-none">
+                <template for:each={quotes} for:item="quote">
+                    <div class="quote-card" key={quote.Id}>
+                        <p>
+                            <span class="label">Quote</span>
+                            <span class={quote.styleClass}>{quote.QuoteNumber}</span>
+                        </p>
+
+                        <p>
+                            <span class="label">Shipping Address</span>
+                            {quote.shippingAddr}
+                        </p>
+
+                        <p>
+                            <span class="label">Project</span>
+                            {quote.Opportunity.Project__r.Name}
+                        </p>
+
+                        <div class="action-btn">
+                            <template if:true={quote.isExpired}>
+                                <button class="btn cstm-btn-outline w-100 rounded-3"
+                                    onclick={handleIntimateSales}
+                                    data-id={quote.Id}>
+                                    Intimate Sales
+                                </button>
+                            </template>
+
+                            <template if:false={quote.isExpired}>
+                                <button class="btn cstm-btn w-100 rounded-3"
+                                    onclick={handleAddToCart}
+                                    data-id={quote.Id}>
+                                    Add To Cart
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+        </template>
+
+        <template if:true={showIntimatedSales}>
+            <div class="modal fade show d-block add-to-cart" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content rounded-4 shadow-sm">
+                        <div class="modal-body text-center">
+                            <p class="fw-bold">
+                                Sales have been intimated Please wait for response..
+                            </p>
+                            <button class="btn cstm-btn rounded-3"
+                                onclick={handleIntimateSalesOk}>
+                                Ok
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-backdrop fade show"></div>
+        </template>
+        <template if:true={showNoQuantProducts}>
+            <div class="modal fade show d-block add-to-cart" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content rounded-4 shadow-sm">
+                        <div class="modal-body text-center">
+                            <i class="error pb-4 fa-solid fa-circle-exclamation"></i>
+                            <p class="fw-bold">
+                                There are no products with available quantity for this quote.
+                                Please contact the sales team to proceed further.
+                            </p>
+                            <button class="btn cstm-btn rounded-3"
+                                onclick={handleNoQuantProductsOk}>
+                                Ok
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-backdrop fade show"></div>
+        </template>
+        <!-- add cart -->
+        <template if:true={showProjectsScreen}>
+            <div class="modal fade show d-block add-to-cart" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content rounded-4 shadow-sm">
+                        <div class="modal-body">
+
+                            <lightning-input
+                                type="search"
+                                label="Select Project"
+                                value={searchText}
+                                onchange={handleSearch}>
+                            </lightning-input>
+
+                            <template if:true={filteredProjects.length}>
+                                <div class="dropdown">
+                                    <template for:each={filteredProjects} for:item="proj">
+                                        <div key={proj.Id}
+                                            class="dropdown-item"
+                                            data-value={proj.Id}
+                                            onclick={handleSelectProject}>
+                                            {proj.Name}
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+
+                            <template if:true={showProjectError}>
+                                <p style="color:red;font-size:12px;">
+                                    Select Project to Proceed
+                                </p>
+                            </template>
+
+                            <div class="addressbox">
+                                <strong>Bill To :</strong>
+                                <p>{currentQuote.billingAddr}</p>
+                            </div>
+
+                            <div class="addressbox">
+                                <strong>Ship To :</strong>
+                                <p>{currentQuote.shippingAddr}</p>
+                            </div>
+
+                            <div class="d-flex justify-content-center gap-3">
+                                <button class="btn cstm-btn-outline"
+                                    onclick={handleIntimateSalesOk}>
+                                    Cancel
+                                </button>
+                                <button class="btn cstm-btn"
+                                    onclick={handleSave}>
+                                    Save
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-backdrop fade show"></div>
+        </template>
+
+        <!-- clear -->
+        <template if:true={showClearCart}>
+            <div class="modal fade show d-block add-to-cart" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content rounded-4 shadow-sm">
+                        <div class="modal-body text-center">
+                            <i class="error pb-4 fa-solid fa-circle-exclamation"></i>
+                            <p class="fw-bold">
+                                To Proceed ahead either clear your cart or place your order!
+                            </p>
+                            <div class="d-flex justify-content-center gap-3">
+                                <button class="btn cstm-btn-outline"
+                                    onclick={clearCart}>
+                                    Clear Cart
+                                </button>
+                                <button class="btn cstm-btn"
+                                    onclick={openComponent}>
+                                    Place Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-backdrop fade show"></div>
+        </template>
+
+    </template>
+
+    <template if:true={isLoading}>
+        <div class="modal fade show d-block add-to-cart" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered justify-content-center">
+                <span class="loader"></span>
+            </div>
+        </div>
+        <div class="modal-backdrop fade show"></div>
+    </template>
+</template>

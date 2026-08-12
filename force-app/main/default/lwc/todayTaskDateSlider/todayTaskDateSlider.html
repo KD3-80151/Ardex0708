@@ -1,0 +1,17 @@
+<template>
+    <div class="date-slider-container">
+        <lightning-icon icon-name="utility:left" size="small" class="monthBarIcons" onclick={handlePrevious}></lightning-icon>
+        <template for:each={visibleDates} for:item="date">
+            <div key={date.key} class="date-item">
+                <div
+                    class={date.className}
+                    onclick={handleDateSelect}
+                    data-key={date.key}>
+                    <div>{date.day}</div>
+                </div>
+                <div class="month-label">{date.month}</div> 
+            </div>
+        </template>
+        <lightning-icon icon-name="utility:right" size="small" class="monthBarIcons" onclick={handleNext}></lightning-icon>
+    </div>
+</template>

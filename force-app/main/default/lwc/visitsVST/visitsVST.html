@@ -1,0 +1,32 @@
+<template>
+     <lightning-card title="Visits">
+        <button onclick={handleCreateVisit} class=" creatrevisit slds-button slds-button_brand slds-float_right"   style="background: rgb(28, 129, 28);">Create Visit</button>
+         <table class="table ">
+                        <thead class="thead">
+                            <th >SI.NO</th>
+                            <th >Visit</th>
+                            <th >Date Time</th>
+                            <th>Status</th>
+                            <th >Description</th>
+                            <th >Night Stay?</th>
+                            <th>Address</th>
+                            <th>Create Tasks</th>
+                            <th>Log Activities</th>
+
+                        </thead>
+                        <tr for:each={visits} for:item="visit" key={visit.Id}>
+                            <td>{visit.sNo}</td>
+                            <td>{visit.Name}</td>
+                            <td>{visit.dateTime}</td>
+                            <td>{visit.Visit_Status__c}</td>
+                            <td>{visit.Visit_Description__c}</td>
+                            <td>{visit.nightStayText}</td>
+                            <td>{visit.combinedAddress}</td>
+                            <td><button data-id={visit.Id} onclick={handleCreateTask} class=" createTask slds-button" >Create Task</button></td>
+                            <td><button data-id={visit.Id} onclick={handleLogActivity} class=" logActivity slds-button" >Log Activity</button></td>
+
+                        
+                        </tr>
+                    </table>
+     </lightning-card>
+</template>

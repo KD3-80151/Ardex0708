@@ -1,0 +1,24 @@
+<template>
+    <div class="du-app">
+        <div class="du-app-head">
+            <lightning-icon icon-name="standard:data_streams" size="medium" class="du-app-icon"></lightning-icon>
+            <div>
+                <h1 class="du-app-title">Data Uploads</h1>
+                <p class="du-app-sub">Bulk-update master &amp; transactional data from CSV</p>
+            </div>
+        </div>
+        <div class="du-app-body">
+            <div class="du-app-side">
+                <c-data-upload-sidebar active-mode={selectedMode} onselect={handleSelect}></c-data-upload-sidebar>
+            </div>
+            <div class="du-app-main">
+                <template if:true={isScheme}>
+                    <c-scheme-upload></c-scheme-upload>
+                </template>
+                <template if:false={isScheme}>
+                    <c-data-upload-panel mode={selectedMode}></c-data-upload-panel>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

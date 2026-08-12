@@ -1,0 +1,35 @@
+<template>
+    <div class="slds-grid slds-grid_vertical-align-center slds-p-around_large" style="height:35rem;">
+        <div class="slds-col slds-m-around_auto">
+            <div class="slds-align_absolute-center slds-m-bottom_medium" style="font-size: large; font-weight: 500;">Please update the Call Status</div>
+            <!-- <lightning-radio-group name="Status__c"
+                                    class="slds-m-bottom_medium"
+                                    label="Status"
+                                    options={stages}
+                                    value={record.Status__c}
+                                    onchange={handleChange}
+                                    type="radio"></lightning-radio-group> -->
+            <template if:false={isConnected}>
+                <div style="display:flex;flex-direction:column;gap:10px;align-items:center;">
+                    <button name="Status__c" class="slds-p-around_medium cstm-btn" style="background-color: #28a745;" value="Connected" onclick={handleChange}>Interested</button>
+                    <template if:true={showRnr}>
+                        <button name="Status__c" class="slds-p-around_medium cstm-btn" style="background-color: #0070d2;" value="RNR" onclick={handleChange}>RNR</button>
+                    </template>
+                    <template if:true={showNotInterested}>
+                        <button name="Status__c" class="slds-p-around_medium cstm-btn" style="background-color: red;" value="Not interested" onclick={handleChange}>Not Interested</button>
+                    </template>
+                </div>
+            </template>
+            <template if:true={isConnected}>
+                <lightning-textarea class="slds-m-bottom_medium custom-textarea-label" label="Interested Description" name="Connected_description__c" value={record.Connected_description__c} onchange={handleChange}></lightning-textarea>
+            <!-- <template if:true={isNotConnected}>
+                <lightning-textarea class="slds-m-bottom_medium" label="Not connected description" name="Not_connected_description__c" value={record.Not_connected_description__c} onchange={handleChange}></lightning-textarea>
+            </template> -->
+                <div class="slds-align_absolute-center">
+                    <lightning-button class="slds-m-around_medium" variant="brand" label="Save" title="Save" onclick={handleSave}></lightning-button>
+                    <lightning-button class="slds-m-around_medium" variant="outline-brand" label="Cancel" title="Cancel" onclick={handleCancel}></lightning-button>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

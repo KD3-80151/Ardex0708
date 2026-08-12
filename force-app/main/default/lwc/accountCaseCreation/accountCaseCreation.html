@@ -1,0 +1,40 @@
+<template>
+    <template if:true={addresses} >
+        <div class="slds-modal__content slds-p-around_medium">
+        <h2 class="slds-text-heading_medium slds-text-align_center">Select Address</h2>
+        <table class="slds-table slds-table_bordered slds-table_col-bordered slds-table_cell-buffer">
+            <thead>
+                <tr>
+                    <th>Select</th>
+                    <th>Address</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={addresses} for:item="address">
+                    <tr key={address.Id}>
+                        <td>
+                            <input
+                            type="radio"
+                            name="addressRadio"
+                            value={address.Address}
+                            onchange={handleChange} />
+                        </td>
+                        <td>{address.Address}</td>
+                    </tr>
+
+                </template>
+            </tbody>
+         </table>
+         <div class="slds-grid slds-grid_align-end slds-m-around_medium">
+         <lightning-button variant="brand" label="Next" onclick={handleNext}></lightning-button>
+         </div>
+         </div>
+         
+    </template>
+  
+
+
+    <template if:true={error}>
+        <h1>Failed to fetch</h1>
+    </template>
+</template>

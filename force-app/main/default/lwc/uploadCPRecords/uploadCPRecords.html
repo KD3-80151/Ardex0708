@@ -1,0 +1,31 @@
+<template>
+    <div>
+        <p>Please fill the below fields :-</p>
+        <lightning-record-edit-form 
+            record-id={recordId} 
+            object-api-name="Account"
+            onsuccess={handleSuccess}>
+            <lightning-messages></lightning-messages>
+            <lightning-input-field field-name="Business_Potential__c" required></lightning-input-field>
+            <lightning-input-field field-name="Credit_Profile__c" required></lightning-input-field>
+            <lightning-input-field field-name="Company_age__c" required></lightning-input-field>
+            <lightning-input-field field-name="Vehicles_logistics_capability__c" required></lightning-input-field>
+            <!-- <lightning-input-field field-name="Business_Potential__c" required></lightning-input-field> -->
+            <lightning-input-field field-name="Competitive_brand_association__c" required></lightning-input-field>
+            <div class="slds-align_absolute-center slds-m-top_medium">
+                <lightning-button
+                    class="slds-m-vertical_small"
+                    variant="brand"
+                    type="submit"
+                    name="update"
+                    label="Save"
+                >
+                </lightning-button>
+            </div>
+        </lightning-record-edit-form>
+    </div>
+    <!-- <div>
+        <p>Please upload the below documents</p>
+        <c-folder-file-manager-comp record-id={recordId}></c-folder-file-manager-comp>
+    </div> -->
+</template>

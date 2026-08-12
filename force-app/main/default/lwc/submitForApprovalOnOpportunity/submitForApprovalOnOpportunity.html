@@ -1,0 +1,26 @@
+<template>
+    <lightning-modal-header label="Submit for Approval"></lightning-modal-header>
+    
+    <lightning-modal-body>
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </template>
+
+        <p class="slds-text-align_center slds-text-heading_small">Are you sure you want to submit this Opportunity and its products for approval?</p>
+        <p class="slds-text-align_center slds-text-body_large slds-m-top_small">This will check all products for discounts and start the approval process if required.</p>
+    </lightning-modal-body>
+    
+    <lightning-modal-footer>
+        <lightning-button 
+            label="Cancel" 
+            onclick={handleCancel}>
+        </lightning-button>
+        <lightning-button 
+            variant="brand" 
+            label="Submit" 
+            class="slds-m-left_small"
+            onclick={handleSubmit} 
+            disabled={isLoading}>
+        </lightning-button>
+    </lightning-modal-footer>
+</template>

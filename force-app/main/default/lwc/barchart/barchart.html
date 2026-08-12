@@ -1,0 +1,8 @@
+<template>
+    <div class="chart-container">
+        <canvas class="barChart" lwc:dom="manual"></canvas>
+        <template if:false={isChartJsInitialized}>
+            <lightning-spinner alternative-text="Loading" size="medium" variant={loaderVariant}></lightning-spinner>
+        </template>
+    </div>
+</template>

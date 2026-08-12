@@ -1,0 +1,215 @@
+<template>
+    <!-- <template if:true={isModalOpen}> -->
+    <!-- <section class="custom-modal"> -->
+    <!-- <div class="modal-content-box"> -->
+
+    <div class="slds-modal__content slds-p-around_large section-layout">
+        <template if:false={isSecondScreen}>
+            <header class="slds-modal__header header-bg">
+                <h2 class="slds-text-heading_medium slds-align_absolute-center">New Case- Project Supervision</h2>
+            </header>
+            <div class="slds-grid slds-wrap slds-gutters grid-compact">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 field-spacing">
+                    <lightning-input label="Request Raised By" value={loggedInUserName} disabled></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 field-spacing">
+                    <lightning-combobox label="Contact" options={contactOptions} value={caseRecord.ContactId}
+                        onchange={handleInputChange} data-field="ContactId"></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 field-spacing">
+                    <lightning-input label="Contact Phone" value={contactPhone} disabled></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 field-spacing">
+                    <lightning-input label="Sales Channel" value={salesChannel} disabled></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 field-spacing">
+                    <lightning-input label="Department" value={department} disabled></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 field-spacing">
+                    <lightning-input label="Region" value={region} disabled></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 field-spacing">
+                    <lightning-input label="Location Of The Site" value={caseRecord.Location_of_the_site__c}
+                        onchange={handleInputChange} data-field="Location_of_the_site__c"></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 field-spacing">
+                    <lightning-input type="datetime-local" label="DateTime Of Visit"
+                        value={caseRecord.Visit_Date_Time__c} onchange={handleInputChange}
+                        data-field="Visit_Date_Time__c" required></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 field-spacing">
+                    <lightning-combobox label="Product Segment" options={productSegmentOptions}
+                        value={caseRecord.Product_Segement__c}
+                        onchange={handleProductSegmentChange}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 field-spacing">
+                    <lightning-combobox label="Product Sub Segment" options={filteredSubSegmentOptions}
+                        value={caseRecord.Product_Sub_Segement__c}
+                        onchange={handleSubSegmentChange}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 field-spacing">
+                    <lightning-combobox label="Area Of Application" options={filteredAreaOptions}
+                        value={caseRecord.Area_of_Application__c} onchange={handleInputChange}
+                        data-field="Area_of_Application__c"></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 field-spacing">
+                    <lightning-input label="Size of Sample in Sqm" value={caseRecord.Size_of_Sample_in_Sqm__c}
+                        onchange={handleInputChange} data-field="Size_of_Sample_in_Sqm__c"></lightning-input>
+                </div>
+            </div>
+            <h3 class="slds-text-title_caps section-title">Ship To</h3>
+            <div class="table-container desktop-view">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th style="width:60px;">SELECT</th>
+                            <th>ADDRESS</th>
+                            <th style="width:90px;">SOURCE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={shippingAddresses} for:item="row">
+                            <tr key={row.id}>
+                                <td style="text-align:center;">
+                                    <lightning-input type="radio" name="shipToSelect" value={row.id} checked={row.isChecked}
+                                        onchange={handleAddressSelect} ></lightning-input>
+                                </td>
+                                <td>{row.address}</td>
+                                <td style="text-align:center;">{row.source}</td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mobile-view">
+                <template for:each={shippingAddresses} for:item="row">
+                    <div
+                        key={row.id}
+                        class={row.cardClass}
+                        data-id={row.id}
+                        onclick={handleAddressSelectMobile}>
+
+                        <div class="cards">
+                            <p><strong>Address: </strong>{row.address}</p>
+                            <p><strong>Source: </strong>{row.source}</p>
+                        </div>
+
+                    </div>
+                </template>
+            </div>
+
+
+
+
+        </template>
+        <template if:true={isSecondScreen}>
+            <header class="slds-modal__header header-bg">
+                <h2 class="slds-text-heading_medium slds-align_absolute-center">Product Details</h2>
+            </header>
+            <div class="table-container desktop-view">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>PRODUCT</th>
+                            <th>Product Code</th>
+                            <th>FAMILY</th>
+                            <th>
+                                <button type="button" class="add-row-btn" title="Add" onclick={handleAddRow}
+                                    aria-label="Add row">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                        viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 5v14m-7-7h14" stroke="white" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={productRows} for:item="row">
+                            <tr key={row.id}>
+                                <td>
+                                    <lightning-record-picker object-api-name="Product2" label="Search Product"
+                                        data-rowid={row.id} value={row.productId}
+                                        onchange={handleProductLookUpChange}></lightning-record-picker>
+                                </td>
+                                <td>{row.productCode}</td>
+                                <td>{row.family}</td>
+                                <td>
+                                    <button type="button" data-rowid={row.id} title="Delete" class="delete-row-btn"
+                                        onclick={handleDeleteRow} aria-label="Delete row">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                            aria-hidden="true">
+                                            <path
+                                                d="M3 6h18v2H3V6zm2 3h14v12a2 2 0 01-2 2H7a2 2 0 01-2-2V9zm5 3v6h2v-6H10zm4 0v6h2v-6h-2zM9 4h6v2H9V4z" />
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+            <!-- MOBILE CARD VIEW -->
+            <div class="mobile-view">
+                <template for:each={productRows} for:item="row">
+                    <div key={row.id} class="slds-card ">
+                        <div class="slds-card__body ">
+
+                            <lightning-record-picker
+                                object-api-name="Product2"
+                                label="Product"
+                                data-rowid={row.id}
+                                value={row.productId}
+                                onchange={handleProductLookUpChange}>
+                            </lightning-record-picker>
+
+                            <p class="slds-m-top_x-small">
+                                <b>Product Code:</b> {row.productCode}
+                            </p>
+
+                            <p class="slds-m-top_x-small">
+                                <b>Family:</b> {row.family}
+                            </p>
+
+                            <div class="slds-m-top_small slds-grid slds-grid_align-spread">
+                                <button type="button" class="add-row-btn" title="Add" onclick={handleAddRow}
+                                    aria-label="Add row">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                        viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 5v14m-7-7h14" stroke="white" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+
+                               <button type="button" data-rowid={row.id} title="Delete" class="delete-row-btn"
+                                        onclick={handleDeleteRow} aria-label="Delete row">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                            aria-hidden="true">
+                                            <path
+                                                d="M3 6h18v2H3V6zm2 3h14v12a2 2 0 01-2 2H7a2 2 0 01-2-2V9zm5 3v6h2v-6H10zm4 0v6h2v-6h-2zM9 4h6v2H9V4z" />
+                                        </svg>
+                                    </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+        </template>
+        <!-- </div>-->
+    </div>
+    <template if:false={isSecondScreen}>
+        <footer class="slds-modal__footer">
+            <lightning-button variant="brand" label="Next" onclick={handleNext}></lightning-button>
+        </footer>
+    </template>
+    <template if:true={isSecondScreen}>
+        <footer class="slds-modal__footer">
+            <lightning-button variant="brand" label="Save" onclick={handleSave}></lightning-button>
+        </footer>
+    </template>
+    <!-- </section> -->
+    <!-- </template> -->
+</template>

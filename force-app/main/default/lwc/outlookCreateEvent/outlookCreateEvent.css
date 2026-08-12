@@ -1,0 +1,167 @@
+.mainContainer {
+    background: #f8f8f8;
+    /* border-radius: 12px; */
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+/* Header - Gray gradient */
+.headerCss {
+    padding: 18px;
+    font-size: 22px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #666, #444);
+    color: #fff;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+/* Body */
+.bodyCss {
+    padding: 22px;
+}
+
+/* Host Info */
+.host-info {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #222;
+    background: linear-gradient(135deg, #e6e6e6, #f2f2f2);
+    padding: 12px 14px;
+    border-radius: 8px;
+    border-left: 5px solid #555;
+}
+
+/* Form Groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.form-label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+/* Inputs & Dropdowns */
+.form-control {
+    padding: 11px 12px;
+    border: 1.5px solid #bbb;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fafafa;
+    transition: all 0.3s ease-in-out;
+}
+
+.form-control:focus {
+    border-color: #666;
+    background: #fff;
+    outline: none;
+    box-shadow: 0 0 8px rgba(100, 100, 100, 0.35);
+}
+
+/* Dropdown (Select) */
+select.form-control {
+    appearance: none;
+    background: linear-gradient(135deg, #f9f9f9, #efefef);
+    border: 1.5px solid #aaa;
+    padding-right: 35px;
+    position: relative;
+    cursor: pointer;
+}
+
+select.form-control:hover {
+    background: linear-gradient(135deg, #f1f1f1, #e3e3e3);
+}
+
+/* Custom dropdown arrow */
+select.form-control::-ms-expand {
+    display: none;
+}
+
+select.form-control {
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%23666' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px 16px;
+}
+
+/* Form Row Layout */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* Textarea */
+textarea.form-control {
+    min-height: 90px;
+    resize: vertical;
+    background: linear-gradient(135deg, #fdfdfd, #f4f4f4);
+}
+
+/* Footer */
+.footerCss {
+    padding: 18px;
+    text-align: center;
+    background: #f1f1f3;
+    border-top: 1px solid #ddd;
+}
+
+/* Button - Gray theme */
+.primary-btn {
+    background: linear-gradient(135deg, #666, #444);
+    color: white;
+    padding: 12px 26px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.25s ease-in-out;
+}
+
+.primary-btn:hover {
+    background: linear-gradient(135deg, #555, #333);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(80, 80, 80, 0.4);
+}
+
+/* Spinner Overlay */
+.spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(245, 245, 245, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+.form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+@media screen and (max-width: 768px) {
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .form-row .form-group {
+        width: auto !important;
+        min-width: 0;
+    }
+}

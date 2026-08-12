@@ -1,0 +1,97 @@
+<template>
+    <!-- First Screen: radiobutton -->
+    <template if:true={showFirstScreen}>
+           <div class="slds-p-around_medium">
+              <div class="slds-box slds-theme_default slds-p-around_medium">
+            <lightning-radio-group 
+                name="radioGroup" 
+                label="Choose a Department" 
+                options={options} 
+                value={value} 
+                type="radio" 
+                onchange={handlerChange}>
+            </lightning-radio-group>
+        </div>
+    </div>
+    </template>
+
+    <!-- Second Screen: Address Table -->
+    <template if:true={showSecondScreen}>
+       <lightning-card >
+    <div class="slds-grid slds-grid_align-end slds-p-horizontal_small slds-m-top_x-small">
+        <lightning-button variant="brand" label="Add" onclick={handleAdd}></lightning-button>
+    </div>
+    <template if:true={addresses}>
+        <div class="slds-modal__content slds-p-around_small">
+            <h2 class="slds-text-heading_medium slds-text-align_center slds-m-bottom_small heading">
+                Select an Address
+            </h2>
+            <div class="slds-box slds-theme_default slds-p-around_small">
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_fixed-layout slds-table_striped">
+                    <thead class="slds-theme_shade">
+                        <tr>
+                            <th scope="col">Select</th>
+                            <th scope="col">Address</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={addresses} for:item="address">
+                            <tr key={address.Id}>
+                                <td>
+                                    <input
+                                        type="radio"
+                                        name="addressRadio"
+                                        value={address.Address}
+                                        onchange={handleAddressChange} />
+                                </td>
+                               <td style="max-width: 300px; overflow-x: auto; white-space: normal;">
+                                 <div style="max-width: 300px; overflow-wrap: break-word; word-break: break-word; white-space: normal;">
+                                     {address.Address}
+                                  </div>
+                               </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+            <div class="slds-grid slds-grid_align-end slds-m-top_small">
+                <lightning-button variant="brand" label="Next" onclick={handleNext}></lightning-button>
+            </div>
+        </div>
+    </template>
+</lightning-card>
+
+
+    </template>
+
+        <!-- address form- -->
+            <template if:true={showAddAddressForm}>
+                <lightning-card title="Add New Address" icon-name="standard:address">
+        <div class="slds-p-around_x-large">
+          <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input label="Street" data-id="street" onchange={handleInputChange}></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input label="City" data-id="city" onchange={handleInputChange}></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input label="State" data-id="state" onchange={handleInputChange}></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input label="Postal Code" data-id="postalCode" onchange={handleInputChange}></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-1">
+                <lightning-input label="Country" data-id="country" onchange={handleInputChange}></lightning-input>
+            </div>
+        </div>
+
+        <div class="slds-m-top_large slds-grid slds-grid_align-end">
+            <lightning-button variant="neutral" label="Cancel" onclick={handleCancelAdd}></lightning-button>
+            <lightning-button class="slds-m-left_small" variant="brand" label="Save" onclick={handleSaveAddress}></lightning-button>
+        </div>
+    </div>
+</lightning-card>
+
+    </template>
+</template>

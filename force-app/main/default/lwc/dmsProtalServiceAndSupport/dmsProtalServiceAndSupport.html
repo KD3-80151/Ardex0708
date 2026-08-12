@@ -1,0 +1,49 @@
+<template>
+    <div class="service-support">
+        <div class="card-container">
+            <div class="grey-card">
+                <div class="title">Cases Closed</div>
+                <div class="count-wrapper">
+                    <div class="count">{productCount}</div>
+                </div>
+            </div>
+            <div class="grey-card">
+                <div class="title">Total Open Cases</div>
+                <div class="count-wrapper">
+                    <div class="count">{TotalOpenCases}</div>
+                </div>
+            </div>
+            <!-- <div class="grey-card CSAT">
+                <div class="title">Customer Satisfaction Score(CSAT)</div>
+                <div class="gauge-wrapper text-center">
+                    <canvas class="gauge-canvas" lwc:ref="chart" lwc:dom="manual"></canvas>
+                </div>
+                <div class="percentage text-center">
+                    95
+                </div>
+            </div> -->
+        </div>
+        <div class="row mt-3 mb-3">
+            <div class="col-12">
+                <div class="grey-section">
+                    <div class="lifecycle-card">
+                        <div class="title">Trend of Cases Created</div>
+                        <canvas lwc:dom="manual" class="line-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="row">
+            <div class="col-12">
+                <div class="grey-section">
+                    <div class="lifecycle-card">
+                        <div class="title">Open Cases by Channel</div>
+                        <template if:true={chartConfiguration}>
+                            <c-barchart chart-config={chartConfiguration}></c-barchart>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+    </div>    
+</template>

@@ -1,0 +1,78 @@
+:host {
+    display: block;
+    
+    background: #f7f9fc;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+    font-size:18px;
+}
+
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Table headers */
+thead {
+    background-color: #565656;
+}
+
+th {
+    text-align: left;
+   
+    font-weight: bold;
+    color:white;
+    border-bottom: 1px solid #e0e0e0;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+/* Table rows */
+td {
+    text-align: left;
+    padding: 12px;
+    padding: 12px;
+    border-bottom: 1px solid #eaeaea;
+    font-size: 14px;
+    color: #333;
+    /* padding-left: 1.5rem !important; */
+}
+
+
+.full-width {
+    width: 100%;
+}
+
+
+
+.tab-content {
+    margin-top: 15px;
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+      overflow-x: auto;        /* Enable horizontal scrolling */
+    white-space: nowrap;     /* Prevent wrapping of child elements */
+}
+
+.slds-table th {
+    background-color: #565656;
+    font-weight: 600;
+    color: white;
+}
+
+
+
+lightning-tab::part(tab) {
+    font-weight: bold;
+}
+
+.clickable-cell {
+    cursor: pointer;
+    color: #0070d2;
+    text-decoration: underline;
+}

@@ -1,0 +1,256 @@
+<template>
+    <!-- <lightning-card>
+
+      
+        <div class="slds-p-around_medium custom-container">
+
+            <div class="slds-grid slds-wrap slds-grid_vertical-align-center slds-m-bottom_medium">
+                <div class="slds-col slds-size_8-of-12">
+                    <lightning-input 
+                        type="text" 
+                        label="Search Lead/Contact" 
+                        value={searchKey} 
+                        onchange={handleInputChange}
+                        placeholder="Enter Email or Mobile Number"
+                        class="slds-m-right_small customInput">
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-12 slds-p-left_x-small" style="margin-top: auto;">
+                    <lightning-button 
+                        label="Search" 
+                        variant="brand" 
+                        onclick={handleSearch}
+                        class="slds-m-top_large"
+                         disabled={isButtonDisabled}>
+                    </lightning-button>
+                </div>
+
+                <template if:true={isSearch}>
+                <div class="slds-col slds-size_2-of-12 slds-p-left_x-small" style="margin-top: auto;">
+                    <lightning-button 
+                        label="New Lead" 
+                        variant="brand-outline" 
+                        icon-name="utility:add"
+                        onclick={handleNewLead}
+                        class="slds-m-top_large">
+                    </lightning-button>
+                </div>
+                </template>
+            </div>
+
+    <template if:true={showHeader}>
+         <div class="table-container">
+        <table class=" slds-table_col-bordered">
+            <thead>
+                <tr style="align-text:center;">    
+                    
+                    <th>FirstName</th>
+                    <th>LastName</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Company</th>
+                    <th>Lead Source</th>
+                    <th>Lead Sub Source</th>
+                    <th>Open Journey</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+              
+                <template if:true={leads.length} for:each={leads} for:item="lead">
+                    <tr key={lead.Id}>
+                       
+                        <td><lightning-icon 
+                            icon-name="standard:lead" 
+                            alternative-text="Lead Icon" 
+                            title="Lead"
+                            size="medium"
+                            class="slds-m-right_small">
+                        </lightning-icon>[L]-&nbsp;<span class="clickable-cell" 
+ data-id={lead.Id} onclick={handleLeadClick}>{lead.FirstName}</span></td>
+                        <td><span class="clickable-cell" 
+ data-id={lead.Id} onclick={handleLeadClick}>{lead.LastName}</span></td>
+                        <td>{lead.Email}</td>
+                        <td>{lead.Phone}</td>
+                        <td>{lead.Company}</td>
+                        <td>{lead.LeadSource}</td>
+                        <td>{lead.Lead_Sub_Source__c}</td>
+                        <td>
+                           <span style="font-size:18px;color:rgb(31, 162, 167)"> {lead.JourneyCount}</span>
+                            &nbsp;&nbsp;
+                            <template if:true={lead.JourneyCount}>
+                                <template if:false={lead.hasOpenJourney}>
+                                    <span 
+                                        style="border: 1px solid #000000; padding: 0.5rem; cursor: pointer;" 
+                                        data-id={lead.Id} 
+                                        data-type="Lead"
+                                        onclick={handleJourneys}>
+                                        <lightning-icon 
+                                            icon-name="standard:record_create" 
+                                            alternative-text="Create Journey" 
+                                            title="Create Journey" 
+                                            size="small" 
+                                            class="slds-m-right_xx-small custom-journey-icon">
+                                        </lightning-icon>
+                                        &nbsp;Create Journey
+                                    </span>
+                                </template>
+                                <template if:true={lead.hasOpenJourney}>
+                                    <span 
+                                        style="border: 1px solid #000000; padding: 0.5rem; cursor: pointer;" 
+                                        data-id={lead.Id} 
+                                        data-type="Lead"
+                                        onclick={showJourneyDetails}>
+                                        <lightning-icon 
+                                            icon-name="standard:record" 
+                                            alternative-text="View Journey" 
+                                            title="View Journey" 
+                                            size="small" 
+                                            class="slds-m-right_xx-small custom-journey-icon">
+                                        </lightning-icon>
+                                        &nbsp;View Journey
+                                    </span>
+                                </template>
+                            </template>
+                        </td>
+                        <td>
+                            <lightning-button-menu
+                                icon-name="utility:settings"
+                                alternative-text="Settings"
+                                menu-alignment="auto"
+                                onselect={handleMenuSelect}
+                                data-id={lead.Id} >
+                                
+                                <lightning-menu-item value="edit" data-id={lead.Id}  label="Edit"></lightning-menu-item>
+                                <templete if:false={lead.hasOpenJourney}>
+                                    <lightning-menu-item value="addJourney" data-id={lead.Id}  label="Add Journey"></lightning-menu-item>
+                                </templete>
+                                <lightning-menu-item value="journeyDetails" data-id={lead.Id} label="Journey Details"></lightning-menu-item>
+                                
+                            </lightning-button-menu>
+                        </td>
+                        
+                    </tr>
+                </template>
+
+
+                 <template if:true={contacts.length} for:each={contacts} for:item="contact">
+                    <tr key={contact.Id}>
+                        <td><lightning-icon 
+                            icon-name="standard:contact" 
+                            class="custom-contact-icon">
+                        </lightning-icon> [C]-&nbsp;<span class="clickable-cell" 
+ data-id={contact.Id} onclick={handleLeadClick}>{contact.FirstName}</span></td>
+                        <td><span class="clickable-cell" 
+ data-id={contact.Id} onclick={handleLeadClick}>{contact.LastName}</span></td>
+                        <td>{contact.Email}</td>
+                        <td>{contact.Phone}</td>
+                        <td>{contact.Account.Name}</td>
+                          <td>{contact.LeadSource}</td>
+                            <td></td>
+
+                            <td>
+                           <span style="font-size:18px;color:rgb(31, 162, 167)"> {contact.JourneyCount}</span>
+                            &nbsp;&nbsp;
+                                <template if:true={contact.JourneyCount}>
+                                    <template if:false={contact.hasOpenJourney}>
+                                        <span 
+                                            style="border: 1px solid #000000; padding: 0.5rem; cursor: pointer;" 
+                                            data-id={contact.Id} 
+                                            data-type="contact"
+                                            onclick={handleJourneys}>
+                                            <lightning-icon 
+                                                icon-name="standard:record_create" 
+                                                alternative-text="Create Journey" 
+                                                title="Create Journey" 
+                                                size="small" 
+                                                class="slds-m-right_xx-small custom-journey-icon">
+                                            </lightning-icon>
+                                            &nbsp;Create Journey
+                                        </span>
+                                    </template>
+                                    <template if:true={contact.hasOpenJourney}>
+                                        <span 
+                                            style="border: 1px solid #000000; padding: 0.5rem; cursor: pointer;" 
+                                            data-id={contact.Id} 
+                                            data-type="Contact"
+                                            onclick={showJourneyDetails}>
+                                            <lightning-icon 
+                                                icon-name="standard:record" 
+                                                alternative-text="View Journey" 
+                                                title="View Journey" 
+                                                size="small" 
+                                                class="slds-m-right_xx-small custom-journey-icon">
+                                            </lightning-icon>
+                                            &nbsp;View Journey
+                                        </span>
+                                    </template>
+                                </template>
+                        </td>
+
+                
+                       <td>
+                            <lightning-button-menu
+                                icon-name="utility:settings"
+                                alternative-text="Settings"
+                                menu-alignment="auto"
+                                onselect={handleMenuSelect}
+                                data-id={contact.Id} >
+                                
+                                <lightning-menu-item value="edit" data-id={contact.Id}  label="Edit"></lightning-menu-item>
+                                <templete if:false={contact.hasOpenJourney}>
+                                    <lightning-menu-item value="addJourney" data-id={contact.Id}  label="Add Journey"></lightning-menu-item>
+                                </templete>
+                                <lightning-menu-item value="journeyDetails" data-id={contact.Id} label="Journey Details"></lightning-menu-item>
+                                
+                            </lightning-button-menu>
+                        </td>
+                    </tr>
+                </template>
+
+
+                
+            </tbody>
+        </table>
+        </div>
+    </template>
+
+    
+
+            <template if:true={noRecordsFound}>
+                <div class="slds-box slds-theme_alert-texture slds-m-top_medium slds-align_absolute-center">
+                    <lightning-icon 
+                        icon-name="utility:info" 
+                        alternative-text="Info" 
+                        size="medium" 
+                        class="slds-m-right_small">
+                    </lightning-icon>
+                   
+                    <div>
+                        <p><strong>No records found</strong></p>
+                        <p>Click on 'New Lead' button to create new Lead.</p>
+                    </div>
+                </div>
+            </template>
+             
+
+        </div>
+
+        
+     <template if:true={newLead}>
+        <c-lead-popup-component search-lead={searchLead} contacts={contacts}  leads={leads}
+ onfirstevent={handleFirstEvent} onclosepopup={handlePopupClose}></c-lead-popup-component>
+    </template>
+    <template if:true={editLead}>
+        <c-edit-lead selected-record={selectedRecord} selected-type={selectedType} onclosepopup={handlePopupClose}></c-edit-lead>
+    </template>
+
+    <template if:true={showJourney}>
+        <c-journey-details selected-record={selectedRecord} selected-type={selectedType} onclosepopup={handlePopupClose}></c-journey-details>
+    </template>
+
+         <template if:true={addJourney}>
+        <c-lead-journeys selected-record={selectedRecord} selected-type={selectedType} onclosepopup={handlePopupClose}></c-lead-journeys>
+    </template>
+    </lightning-card> -->
+</template>

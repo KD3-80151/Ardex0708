@@ -1,0 +1,62 @@
+<template>
+    <div>
+        <p class="heading">Profile</p>
+        <div class="row">
+            <!-- Sidebar with Image and Name -->
+            <div class="col-md-3 text-center mb-4">
+                <img src={user.userImageUrl} alt="Profile Image" class="rounded-circle img-fluid mb-3" style="width: 150px; height: 150px;" />
+                <p class="fw-semibold h4">{user.firstName} {user.lastName}</p>
+                <template if:true={editable}>
+                    <button class="btn btn-primary btn-sm mt-2" onclick={handleEdit}>EDIT PROFILE</button>
+                </template>
+                <template if:false={editable}>
+                    <button class="btn btn-primary btn-sm mt-2" onclick={handleSave}>SAVE PROFILE</button>
+                </template>
+            </div>
+
+            <!-- Main Profile Info -->
+            <div class="col-md-9">
+                <!-- Personal Info -->
+                <p class="text-primary h5">Personal Information</p>
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">First Name</label>
+                        <input type="text" class="form-control" value={user.firstName} disabled={editable}/>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" class="form-control" value={user.lastName} disabled={editable} />
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Email ID</label>
+                    <input type="email" class="form-control" value={user.email} disabled={editable} />
+                </div>
+
+                <!-- Account Info -->
+                <p class="text-primary h5">Account Details</p>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" class="form-control" value={user.username} disabled={editable} />
+                    </div>
+                    <!-- <div class="col-md-6 mb-3">
+                        <label class="form-label d-flex justify-content-between">
+                            <span>Password</span>
+                        </label>
+                        <input type="password" class="form-control" value={user.password} disabled={editable} />
+                    </div> -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Logout Section -->
+        <hr class="my-4" />
+        <div>
+            <p class="text-danger h5 logout" onclick={handleLogout}>Logout from this Device</p>
+            <p class="text-muted">
+                You're about to log out. Any unsaved changes will be lost, and you'll need to log in again to continue.
+            </p>
+        </div>
+    </div>
+</template>

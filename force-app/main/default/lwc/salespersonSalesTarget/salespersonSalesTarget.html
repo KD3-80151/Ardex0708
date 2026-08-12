@@ -1,0 +1,136 @@
+<template>
+    <div class="sst-container">
+        <!-- KPI cards -->
+        <div class="sst-kpi-row">
+            <template for:each={summaryCards} for:item="card">
+                <div key={card.key} class={card.cls}>
+                    <div class="sst-kpi-icon">
+                        <lightning-icon icon-name={card.icon} size="small" variant="inverse"></lightning-icon>
+                    </div>
+                    <div class="sst-kpi-text">
+                        <span class="sst-kpi-value">{card.value}</span>
+                        <span class="sst-kpi-label">{card.label}</span>
+                        <span class="sst-kpi-hint">{card.hint}</span>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="slds-grid slds-gutters slds-wrap pwm-filters">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 pwm-filter-field">
+                <label class="pwm-flabel pwm-flabel-a"><lightning-icon icon-name="utility:date_input" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Fiscal Year</span></label>
+                <lightning-combobox variant="label-hidden" value={selectedFiscalYearId} options={fyOptions} onchange={handleFyChange}></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 pwm-filter-field">
+                <label class="pwm-flabel pwm-flabel-b"><lightning-icon icon-name="utility:event" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Month</span></label>
+                <lightning-combobox variant="label-hidden" value={selectedMonth} options={monthOptions} onchange={handleMonthChange}></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 pwm-filter-field">
+                <label class="pwm-flabel pwm-flabel-c"><lightning-icon icon-name="utility:search" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Salesperson</span></label>
+                <lightning-input type="search" variant="label-hidden" placeholder="Search salesperson…" value={salespersonInput} onchange={handleSpInput} oncommit={handleSearch}></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 pwm-filter-actions">
+                <button class="pwm-search-btn" onclick={handleSearch}><lightning-icon icon-name="utility:search" size="xx-small" variant="inverse" class="pwm-btn-icon"></lightning-icon><span>Search</span></button>
+                <button class="pwm-clear-btn" onclick={handleClear}><lightning-icon icon-name="utility:close" size="xx-small" class="pwm-btn-icon"></lightning-icon><span>Clear</span></button>
+                <button class="sst-export-btn" onclick={handleExport} disabled={disableExport} title="Export all rows to Excel"><lightning-icon icon-name="utility:download" size="xx-small" variant="inverse" class="pwm-btn-icon"></lightning-icon><span>{exportLabel}</span></button>
+                <lightning-button-icon icon-name="utility:refresh" variant="border-filled" alternative-text="Refresh" title="Refresh" onclick={handleRefresh} disabled={isLoading} class="sst-refresh"></lightning-button-icon>
+            </div>
+        </div>
+
+        <template if:true={isLoading}>
+            <div class="sst-spinner"><lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner></div>
+        </template>
+
+        <template if:true={errorMessage}>
+            <div class="slds-p-around_medium"><div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                <lightning-icon icon-name="utility:error" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon><span>{errorMessage}</span>
+            </div></div>
+        </template>
+
+        <template if:true={hasRows}>
+            <div class="sst-table-scroll">
+                <table class="sst-table">
+                    <thead>
+                        <tr class="sst-title-row">
+                            <th class="sst-fixed-group" colspan="5" scope="colgroup">{headerTitle}</th>
+                            <th class="sst-total-group" colspan={totalGroupColspan} scope="colgroup">Total · All Divisions</th>
+                            <template for:each={divisionColumns} for:item="div">
+                                <th key={div.code} class={div.groupClass} colspan={divGroupColspan} scope="colgroup">{div.label}</th>
+                            </template>
+                        </tr>
+                        <tr class="sst-subhead-row">
+                            <th class="sst-sticky sst-col-sno" scope="col"><div class="sst-th"><span class="sst-th-label">S.No.</span></div></th>
+                            <th class="sst-sticky sst-col-name" scope="col"><div class="sst-th"><span class="sst-th-label">SalesPerson Name</span></div></th>
+                            <th scope="col"><div class="sst-th"><span class="sst-th-label">Region</span></div></th>
+                            <th class="sst-branch-head" scope="col"><div class="sst-th"><span class="sst-th-label">Assigned Branches</span></div></th>
+                            <th class="sst-amt-head" scope="col"><div class="sst-th"><span class="sst-th-label">Sales Target</span></div></th>
+                            <template for:each={totalSubHeaders} for:item="sub">
+                                <th key={sub.key} scope="col" class="sst-num-head"><div class="sst-th-sub sst-sub-total"><span class="sst-th-label">{sub.label}</span></div></th>
+                            </template>
+                            <template for:each={divisionColumns} for:item="div">
+                                <template for:each={div.subHeaders} for:item="sub">
+                                    <th key={sub.key} scope="col" class="sst-num-head"><div class={div.subClass}><span class="sst-th-label">{sub.label}</span></div></th>
+                                </template>
+                            </template>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rows} for:item="row">
+                            <tr key={row.key} class="sst-body-row">
+                                <td class="sst-sticky sst-col-sno">{row.serial}</td>
+                                <td class="sst-sticky sst-col-name">{row.salesName}</td>
+                                <td class="sst-region">{row.region}</td>
+                                <td class="sst-branch"><div class="sst-branch-box">{row.assignedBranches}</div></td>
+                                <td class="sst-amt">{row.targetLakhs}</td>
+                                <template for:each={row.flatCells} for:item="cell">
+                                    <td key={cell.key} class={cell.cellClass}>
+                                        <template if:true={cell.isPill}><span class={cell.pillClass}>{cell.value}</span></template>
+                                        <template if:false={cell.isPill}>{cell.value}</template>
+                                    </td>
+                                </template>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+
+            <template if:true={showPagination}>
+                <div class="pwm-pagination">
+                    <div class="pwm-page-info">{pageInfo}</div>
+                    <div class="pwm-page-controls">
+                        <div class="pwm-page-size">
+                            <span class="pwm-rows-label">Rows</span>
+                            <lightning-combobox variant="label-hidden" label="Rows per page" value={pageSize} options={pageSizeOptions} onchange={handlePageSizeChange} dropdown-alignment="auto" class="pwm-rows-combo"></lightning-combobox>
+                        </div>
+                        <div class="pwm-pager">
+                            <button class="pwm-nav-btn" onclick={goFirst} disabled={disablePrev} title="First">«</button>
+                            <button class="pwm-nav-btn" onclick={goPrev} disabled={disablePrev} title="Previous">‹</button>
+                            <template for:each={pageWindow} for:item="pg">
+                                <template if:true={pg.isGap}><span key={pg.key} class="pwm-page-gap">…</span></template>
+                                <template if:false={pg.isGap}><button key={pg.key} class={pg.btnClass} data-page={pg.number} onclick={handlePageClick}>{pg.number}</button></template>
+                            </template>
+                            <button class="pwm-nav-btn" onclick={goNext} disabled={disableNext} title="Next">›</button>
+                            <button class="pwm-nav-btn" onclick={goLast} disabled={disableNext} title="Last">»</button>
+                        </div>
+                        <div class="pwm-goto">
+                            <span class="pwm-goto-label">Go to</span>
+                            <lightning-input type="number" variant="label-hidden" min="1" max={totalPages} value={goToValue} placeholder="#" class="pwm-goto-input" onchange={handleGoToInput} oncommit={handleGoToCommit}></lightning-input>
+                            <button class="pwm-nav-btn pwm-goto-btn" onclick={handleGoToCommit}>Go</button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </template>
+
+        <template if:true={showEmpty}>
+            <div class="sst-empty slds-p-around_xx-large slds-align_absolute-center">
+                <div class="slds-text-align_center">
+                    <lightning-icon icon-name="utility:target" size="large" class="slds-m-bottom_small"></lightning-icon>
+                    <p class="slds-text-heading_small">No sales or targets for {selectedMonth} · {fyName}</p>
+                    <p class="slds-text-body_small">Try a different Fiscal Year or Month.</p>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

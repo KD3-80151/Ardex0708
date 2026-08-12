@@ -1,0 +1,133 @@
+<template>
+    <div>
+        <div class="row g-3">
+            <div class="col-12 col-sm-6 col-lg-3 d-flex">
+                <div class="cstm-card">
+                    <div class="d-flex">
+                        <div class="icon">
+                            <!-- <img src="https://i.imgur.com/DZJMWav.png" /> -->
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+                        <h1>
+                            Shopping cart
+                            <span>Items in your cart</span>
+                        </h1>
+                    </div>
+                    <div class="primary-btn" data-id="shoppingCart" onclick={openComponent}>VIEW SHOPPING CART</div>
+                </div>
+            </div>
+            <!-- <div class="col-12 col-sm-6 col-lg-3 d-flex">
+                <div class="cstm-card">
+                    <div class="d-flex">
+                        <div class="icon">
+                            <i class="fa-solid fa-boxes-packing"></i>
+                        </div>
+                        <h1>
+                            Return
+                            <span>There's no RMA created</span>
+                        </h1>
+                    </div>
+                    <div class="primary-btn" data-id="return" onclick={openComponent}>View All</div>
+                </div>
+            </div> -->
+            <div class="col-12 col-sm-6 col-lg-3 d-flex">
+                <div class="cstm-card">
+                    <div class="d-flex">
+                        <div class="icon">
+                            <!-- <img src="https://i.imgur.com/DZJMWav.png" /> -->
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <h1>
+                            Address
+                            <span>987 Chalkstone ave. Providence, RI, US. 02908</span>
+                        </h1>
+                    </div>
+                    <div class="primary-btn" data-id="address" onclick={handleNewAddress}>Add new address</div>
+                </div>
+            </div>
+            <!-- <div class="col-12 col-sm-6 col-lg-3 d-flex">
+                <div class="cstm-card">
+                    <div class="d-flex">
+                        <div class="icon">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <h1>
+                            Contact  us
+                            <span>Get assistance to help you with anything</span>
+                        </h1>
+                    </div>
+                    <div class="primary-btn" onclick={handleCallNow}>Call Now</div>
+                </div>
+            </div> -->
+        </div>
+    </div>
+    <div class="dashboard-tabs">
+        <!-- <lightning-tabset>
+            <lightning-tab label="Order Insight">
+                One Content !
+            </lightning-tab>
+            <lightning-tab label="Product Performance">
+                <c-dms-portal-product-perfomance></c-dms-portal-product-perfomance>
+            </lightning-tab>
+            <lightning-tab label="Payments and Financial">
+                <c-dms-portal-payments-and-financial></c-dms-portal-payments-and-financial>
+            </lightning-tab>
+            <lightning-tab label="Inventory Management">
+                <c-dms-portal-inventory-management></c-dms-portal-inventory-management>
+            </lightning-tab>
+            <lightning-tab label="Service and Support">
+                <c-dms-protal-service-and-support></c-dms-protal-service-and-support>
+            </lightning-tab>
+        </lightning-tabset> -->
+            <!-- Tab nav -->
+            <ul class="nav nav-tabs">
+                <template for:each={tabs} for:item="tab">
+                    <li class="nav-item" key={tab.id}>
+                        <button
+                            class={tab.class}
+                            data-id={tab.id}
+                            onclick={handleTabClick}
+                            type="button"
+                        >
+                            {tab.label}
+                        </button>
+                    </li>
+                </template>
+            </ul>
+        
+            <!-- Tab content -->
+            <div class="tab-content">
+                <template if:true={isOrder}>
+                        <c-dms-portal-order-insights logged-user={loggedUser} all-orders={orders}></c-dms-portal-order-insights>
+                </template>
+                <template if:true={isProduct}>
+                    <div class="tab-pane active">
+                        <c-dms-portal-product-perfomance></c-dms-portal-product-perfomance>
+                    </div>
+                </template>
+                <template if:true={isPayments}>
+                    <div class="tab-pane active">
+                        <c-dms-portal-payments-and-financial logged-user={loggedUser} logged-account={loggedAccount} invoices-list={invoicesList}></c-dms-portal-payments-and-financial>
+                    </div>
+                </template>
+                <template if:true={isInventory}>
+                    <div class="tab-pane active">
+                        <c-dms-portal-inventory-management></c-dms-portal-inventory-management>
+                    </div>
+                </template>
+                <template if:true={isService}>
+                    <div class="tab-pane active">
+                        <c-dms-protal-service-and-support logged-account={loggedAccount}></c-dms-protal-service-and-support>
+                    </div>
+                </template>
+            </div>
+          <template if:true={showAddressSidePanel}>
+        <div class="overlay" onclick={closeSidePanel}></div>
+        <c-dms-reusable-address-panel onclosesidepanel={closeSidePanel} is-address-details="true" logged-account={loggedAccount}></c-dms-reusable-address-panel>
+    </template>
+     <template if:true={showContactSidePanel}>
+        <div class="overlay" onclick={closeContactSidePanel}></div>
+        <c-dms-reusable-side-panel onclosesidepanel={closeContactSidePanel} is-show-contact-us="true"></c-dms-reusable-side-panel>
+    </template>
+    </div>
+</template>

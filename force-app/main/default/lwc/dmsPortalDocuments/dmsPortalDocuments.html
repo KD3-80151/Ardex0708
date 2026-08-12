@@ -1,0 +1,76 @@
+<template>
+    <template if:false={isLoading}>
+        <div class="container-fluid main-div">
+            <p class="heading">Documents</p>
+        <template if:true={hasCategories}>
+            <div class="doc-tabs">
+                <ul class="nav nav-tabs mb-3">
+                    <template for:each={categoryList} for:item="category" for:index="index">
+                        <li class="nav-item" key={category}>
+                            <button
+                                class={category.className}
+                                data-index={index}
+                                onclick={selectCategory}
+                                type="button"
+                            >
+                                {category.name}
+                            </button>
+                        </li>
+                    </template>
+                </ul>
+                <div class="row h-100">
+                    <div class="col-md-4">
+                        <div class="bg-light p-3 rounded scrollable-doc-list">
+                            <div class="h6 mb-3">Document List</div>
+                            <template if:true={hasDocs}>
+                                <template for:each={currentDocs} for:item="doc">
+                                    <div key={doc.Id} class="mb-2 cursor-pointer doc-link" onclick={handleDocClick} data-url={doc.File_Url__c}>
+                                        <i class="fas fa-file-alt me-2"></i>{doc.Name}
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:false={hasDocs}>
+                              <div class="card">
+                                    <div class="card-body">
+                                        <p class="card-title">No Documents uploaded yet.</p>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+             
+                    <!-- <div class="col-md-8">
+                        <div class="text-center dashed-box d-flex align-items-center justify-content-center h-100">
+                            <template if:true={previewUrl}>
+                                <iframe src={previewUrl} width="100%" height="100%" frameborder="0" scrolling="no" allowfullscreen></iframe> -->
+                                <!-- <iframe src="https://utillabs-my.sharepoint.com/:b:/g/personal/vikash_p_utilitarianlabs_com/Ef_VO3Ojac1AlR1dYETcGocBxhoR9dRgbrckY1c3I3Q4-Q?e=3Xt8av" width="640" height="360" frameborder="0" scrolling="no" allowfullscreen title="4625622562"></iframe> -->
+                            <!-- </template>
+                            <template if:false={previewUrl}>
+                                <p class="text-muted">Tap on the document to view</p>
+                            </template>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        
+    </template>
+        <template if:false={hasCategories}>
+             <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title" style=" font-weight: bolder;">Documents Not Found</h3>
+                    <p class="card-text">No Documents are available. Please contact support for futher assistance</p>
+                </div>
+             </div>
+        </template>
+      </div>
+    </template>   
+
+    <template if:true={isLoading}>
+        <div class="modal fade show d-block add-to-cart" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-dialog-centered justify-content-center" role="document">
+                <span class="loader"></span>
+            </div>
+        </div>
+            <div class="modal-backdrop fade show"></div>
+    </template>
+</template>

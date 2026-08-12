@@ -1,0 +1,370 @@
+<template>
+    
+    <template if:true={showNewProjectScreen}>
+        <div class="projectScreen">Create New Project</div>
+            <div class="slds-p-around_medium">
+                <lightning-record-edit-form object-api-name="Project__c" onsuccess={handleSuccessProject}>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Name" required></lightning-input-field>
+                            <lightning-input-field field-name="Project_Types__c"></lightning-input-field>
+                            <lightning-input-field field-name="Project_Category__c"></lightning-input-field>
+                            <lightning-input-field field-name="Project_Sub_Category__c"></lightning-input-field>
+                            <lightning-input-field field-name="Project_Construction_Start_Date__c"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Project_Purpose__c" required></lightning-input-field>
+                            <lightning-input-field field-name="Project_Stage__c" required></lightning-input-field>
+                            <lightning-input-field field-name="Project_Sub_Status__c" ></lightning-input-field>
+                            <lightning-input-field field-name="GST_Number__c"></lightning-input-field>
+                            <lightning-input-field field-name="Project_Construction_End_Date__c"></lightning-input-field>
+                        </div>
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-1">
+                                <lightning-input-field field-name="Project_Location__Street__s" required></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Project_Location__City__s" required></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Project_Location__StateCode__s" required></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Project_Location__PostalCode__s" required></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Project_Location__CountryCode__s" required></lightning-input-field>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-m-top_medium slds-align_absolute-center">
+                        <lightning-button type="submit" variant="brand-outline" label="Cancel" onclick={handleCancelProject}></lightning-button>
+                        <lightning-button type="submit" variant="brand" label="Create Project" style="padding-left:7px;"></lightning-button>
+                    </div>
+                </lightning-record-edit-form>
+            </div>
+    </template>
+    <template if:false={showNewProjectScreen}>
+        <template if:false={showOppForm}>
+            <template if:true={showProjects}>
+                <lightning-record-edit-form object-api-name="Account" class="project-form">
+                    <div class="project-box">
+                        <div class="project-label">Select Project</div>
+                <div class="dropdown-container">
+                    <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                    <div>
+                    <lightning-input 
+                        id="projectSearch"
+                        type="text" 
+                        placeholder="Search Projects..." 
+                        variant="label-hidden"
+                        value={searchText}
+                        onfocus={handleInputFocus}
+                        onchange={handleSearch}
+                        onblur={handleBlur}
+                        onclick={showlooupConsDropdown}>
+                    </lightning-input>
+                    <span class="slds-icon_container slds-icon-utility-down slds-input__icon slds-input__icon_right ">
+                        <lightning-icon icon-name="utility:down" size="x-small"></lightning-icon>
+                    </span>
+                    </div>
+                    </div>
+
+                    <template if:true={isDropdownOpen}>
+                        <div class="dropdown">
+                            <template if:true={filteredProjects.length}>
+                                <template for:each={filteredProjects} for:item="project">
+                                    <div 
+                                        key={project.Id} 
+                                        data-id={project.Id} 
+                                        class="dropdown-item" 
+                                        onclick={handleSelectProjects}>
+                                        {project.Name}
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:false={filteredProjects.length}>
+                                <div class="dropdown-item no-results">No projects found</div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+
+                    </div>
+
+                    <div class="footer">
+                        <button class="slds-button slds-button_outline-brand slds-m-horizontal_x-small" onclick={handleCancel}>Cancel</button>
+                        <template if:true={isSpecifier}>
+                            <button class="slds-button slds-button_brand slds-m-horizontal_x-small" onclick={createNewProject}>New Project</button>
+                        </template>
+                        <button class="slds-button slds-button_brand slds-m-horizontal_x-small" onclick={handleProjectsNext} disabled={isNextDisabled}>Next</button>
+                    </div>
+                </lightning-record-edit-form>
+            </template>
+
+            <template if:false={showProjects}>
+                <div class="slds-card">
+                    <p class="heading">Select Address</p>
+                    <hr class="line">
+
+                    <!-- Sold To -->
+                    <div>
+                        <p class="sub-heading">Sold To</p>
+                        <template if:false={noBillAddr}>
+                            <div class="table-container slds-p-around_small">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Select</th>
+                                            <th>Address</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="select">
+                                                <lightning-input type="radio" name="billing-address" readonly checked disabled>
+                                                </lightning-input>
+                                            </td>
+                                            <td>{billAddress}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </template>
+                        <template if:true={noBillAddr}>
+                            <p class="not-found">No Billing Address Found</p>
+                        </template>
+                    </div>
+
+                    <hr class="line">
+                    <template if:true={showAddNewAddress}>
+                        <div class="slds-backdrop slds-backdrop_open"></div>
+                        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container custom-modal-width">
+
+                    <!-- Header -->
+                    <header class="slds-modal__header">
+                        <h2 class="slds-text-heading_medium">Create New Address</h2>
+                    </header>
+
+                    <!-- Body -->
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-record-edit-form
+                            object-api-name="Address__c"
+                            onsuccess={handleSuccess}
+                            onerror={handleError}>
+
+                            <lightning-messages></lightning-messages>
+
+                            
+                        <div class="slds-grid slds-wrap slds-gutters">
+
+                            <!-- Account (full width example if you want lookup to span full line) -->
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-input-field field-name="Account__c" value={accountId}></lightning-input-field>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-input-field field-name="Aadhar_Number__c"></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-input-field field-name="Customer_First_Name__c"></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-input-field field-name="Customer_Last_Name__c"></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-input-field field-name="Customer_Phone__c"></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-input-field field-name="GST_Number__c"></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-input-field field-name="PAN_Number__c"></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-input-field field-name="Type__c"></lightning-input-field>
+                            </div>
+
+                            <!-- Address Fields -->
+                            <div class="slds-col slds-size_1-of-1">
+                                <lightning-input-field field-name="Shipping_Address__Street__s"></lightning-input-field>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-input-field field-name="Shipping_Address__City__s"></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-input-field field-name="Shipping_Address__StateCode__s"></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-input-field field-name="Shipping_Address__PostalCode__s"></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-input-field field-name="Shipping_Address__CountryCode__s"></lightning-input-field>
+                            </div>
+                        </div>
+
+                            <div class="slds-m-top_medium slds-text-align_right">
+                                <lightning-button variant="neutral" label="Cancel" onclick={closeModal}></lightning-button>
+                                <lightning-button variant="brand" type="submit" label="Save" class="slds-m-left_small"></lightning-button>
+                            </div>
+                        </lightning-record-edit-form>
+                    </div>
+                </div>
+            </section>
+                    </template>
+                    <!-- Ship To -->
+                    <div>
+                        <p class="sub-heading">Ship To</p>
+                        <template if:false={noShipAddr}>
+                            <!-- <template if:false={isSpecifier}> -->
+                                <div>
+                                    <div class="slds-clearfix">
+                                        <button
+                                            class="slds-button slds-button_brand slds-m-horizontal_x-small slds-m-bottom_x-small slds-float_right"
+                                            onclick={handleNewAddress}>
+                                            Add New Address
+                                        </button>
+                                    </div>
+                                </div>
+                            <!-- </template> -->
+                            
+                            <div class="table-container slds-p-around_small">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Select</th>
+                                            <th>Address</th>
+                                            <th>Address Source</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={shipAddresses} for:item="shipAddress">
+                                            <tr key={shipAddress.Id}>
+                                                <td class="select">
+                                                    <lightning-input type="radio" name="address" data-id={shipAddress.Id}
+                                                        onchange={handleSelect} checked={shipAddress.selected} disabled>
+                                                    </lightning-input>
+                                                </td>
+                                                <td class="address-cell">{shipAddress.address}</td>
+                                                <td>{shipAddress.source}</td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </template>
+                        <template if:true={noShipAddr}>
+                            <p class="not-found">No Shipping Address Found</p>
+                        </template>
+                    </div>
+
+                    <hr class="line">
+
+                    <!-- Footer -->
+                    <div class="footer">
+                        <button class="slds-button slds-button_outline-brand slds-m-horizontal_x-small slds-m-bottom_x-small" onclick={handleCancel}>Cancel</button>
+                        <button class="slds-button slds-button_brand slds-m-horizontal_x-small slds-m-bottom_x-small" onclick={handleNext} disabled={isNextDisabled}>Next</button>
+                    </div>
+                </div>
+            </template>
+        </template>
+        <template if:true={showOppForm}>
+            <div class="slds-page-header slds-p-around_medium slds-border_bottom">
+                <div class="slds-page-header__row">
+                    <div class="slds-page-header__col-title">
+                        <div class="slds-media">
+                            <!-- <div class="slds-media__figure">
+                                <lightning-icon icon-name="standard:opportunity" alternative-text="Opportunity"
+                                    size="small"></lightning-icon>
+                            </div> -->
+                            <div class="slds-media__body slds-align_absolute-center">
+                                <h1 class="slds-page-header__title slds-truncate" title="New Opportunity">New Opportunity
+                                </h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slds-p-around_medium">
+                <lightning-record-edit-form object-api-name="Opportunity" record-type-id={opportunityRecordTypeId}
+                    onsuccess={handleOppSuccess} onerror={handleOppError} class="slds-form">
+                    <lightning-messages></lightning-messages>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Name" value={oppName}></lightning-input-field>
+                            <template if:true={showDiscovery}>
+                                <lightning-input-field field-name="StageName" value="Discovery" disabled="true"></lightning-input-field>
+                            </template>
+                            <template if:false={showDiscovery}>
+                                <lightning-input-field field-name="StageName" value="Proposal Preparation" disabled="true"></lightning-input-field>
+                            </template>
+                            <lightning-input-field field-name="CloseDate" value={defaultCloseDate}></lightning-input-field>
+                            <template if:true={divisionOptions.length}>
+                                <lightning-combobox name="DivisionCode" label="Division Code" value={divisionCodeValue}
+                                    options={divisionOptions} onchange={handleDivisionChange} variant="label-inline" required>
+                                </lightning-combobox>
+                            </template>
+                            <template if:false={divisionOptions.length}>
+                                <lightning-input-field field-name="Division_Code__c" value={divisionCodeValue} required onchange={handleDivisionChange}>
+                                </lightning-input-field>
+                            </template>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="AccountId" value={accountId}></lightning-input-field>
+                            <lightning-input-field field-name="Project__c" value={selectedProjectId}></lightning-input-field>
+                            <lightning-input-field field-name="Type" required value={selectedType} onchange={handleOppChange}></lightning-input-field>
+                        </div>
+                    </div>
+                    <lightning-layout multiple-rows="true" >
+                        <lightning-layout-item  padding="around-small" class="slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input-address address-label="Billing Address" street-label="Street" city-label="City"
+                                country-label="Country" province-label="State/Province" postal-code-label="Postal Code"
+                                street={billingStreet} city={billingCity} country={billingCountryCode}
+                                province={billingStateCode} postal-code={billingPostalCode}
+                                country-options={billingCountryOptions} province-options={billingStateOptions}
+                                onchange={handleBillingChange}>
+                            </lightning-input-address>
+                        </lightning-layout-item>
+                        <!-- <lightning-layout-item  padding="around-small" class="slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input-address address-label="Shipping Address" street-label="Street"
+                                city-label="City" country-label="Country" province-label="State/Province"
+                                postal-code-label="Postal Code" street={shippingStreet} city={shippingCity}
+                                country={shippingCountryCode} province={shippingStateCode} postal-code={shippingPostalCode}
+                                country-options={shippingCountryOptions} province-options={shippingStateOptions}
+                                onchange={handleShippingChange}>
+                            </lightning-input-address>
+                        </lightning-layout-item> -->
+                        <lightning-layout-item padding="around-small" class="slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <template if:true={isPicklistLoading}>
+                             <lightning-input-address key={shippingAddressRenderKey} address-label="Shipping Address" street-label="Street"
+                                city-label="City" country-label="Country" province-label="State/Province"
+                                postal-code-label="Postal Code" street={shippingStreet} city={shippingCity}
+                                country={shippingCountryCode} province={shippingStateCode} postal-code={shippingPostalCode}
+                                country-options={shippingCountryOptions} province-options={shippingStateOptions}
+                                onchange={handleShippingChange}>
+                            </lightning-input-address>
+                        </template>
+                        <template if:false={isPicklistLoading}>
+                            <lightning-input-address key={shippingAddressRenderKey} address-label="Shipping Address" street-label="Street"
+                                city-label="City" country-label="Country" province-label="State/Province"
+                                postal-code-label="Postal Code" street={shippingStreet} city={shippingCity}
+                                country={shippingCountryCode} province={shippingStateCode} postal-code={shippingPostalCode}
+                                country-options={shippingCountryOptions} province-options={shippingStateOptions}
+                                onchange={handleShippingChange}>
+                            </lightning-input-address>
+                        </template>
+                    </lightning-layout-item>
+                    </lightning-layout>
+                    <div class="slds-m-top_medium slds-text-align_right">
+                        <lightning-button class="slds-m-right_small" label="Cancel" onclick={handleCancel}>
+                        </lightning-button>
+                        <lightning-button variant="brand" label="Save" onclick={handleSave}></lightning-button>
+                    </div>
+                </lightning-record-edit-form>
+            </div>
+        </template>
+    </template>
+</template>

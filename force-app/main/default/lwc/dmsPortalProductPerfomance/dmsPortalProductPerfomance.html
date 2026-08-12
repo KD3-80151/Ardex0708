@@ -1,0 +1,61 @@
+<template>
+  <div class="outer-wrapper">
+    <!-- Row 1: Two equal height cards -->
+    <div class="row">
+      <div class="col-12 col-md-9 mt-3">
+        <div class="grey-section">
+          <div class="lifecycle-card">
+            <div class="title">Top 5 Selling Products</div>
+            <template if:true={top5ChartConfiguration}>
+              <c-barchart chart-config={top5ChartConfiguration}></c-barchart>
+            </template>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-3 mt-3">
+        <div class="grey-section">
+          <div class="title">No of Products Added (Yearly)</div>
+          <div class="count">{productCount}</div>
+        </div>
+      </div>
+    </div>
+
+      <!-- Row 2: Two charts side-by-side -->
+      <!-- <div class="row">
+        <div class="col-12 col-md-6 mt-3">
+          <div class="grey-section">
+            <div class="lifecycle-card">
+              <div class="title">Product Lifecycle Tracking</div>
+              <template if:true={chartConfiguration1}>
+                <c-barchart chart-config={chartConfiguration1}></c-barchart>
+              </template>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 mt-3">
+          <div class="grey-section">
+            <div class="custom-card-container">
+              <div class="title">Product Performance by Region</div>
+              <div class="chart-container">
+                <canvas lwc:dom="manual" class="line-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- ✅ Re-added section: full-width bar chart card -->
+      <div class="row">
+        <div class="col-12 col-md-6 mt-3">
+          <div class="grey-section">
+            <div class="lifecycle-card">
+              <div class="title">Low Selling Products</div>
+              <template if:true={low5ChartConfiguration}>
+                <c-barchart chart-config={low5ChartConfiguration}></c-barchart>
+              </template>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</template>

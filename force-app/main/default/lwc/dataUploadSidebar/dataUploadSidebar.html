@@ -1,0 +1,14 @@
+<template>
+    <div class="du-side">
+        <div class="du-side-title">DATA UPLOADS</div>
+        <template for:each={items} for:item="it">
+            <button key={it.mode} class={it.cls} data-mode={it.mode} onclick={handleClick}>
+                <lightning-icon icon-name={it.icon} size="small" class="du-nav-icon"></lightning-icon>
+                <span class="du-nav-text">
+                    <span class="du-nav-label">{it.label}</span>
+                    <span class="du-nav-hint">{it.hint}</span>
+                </span>
+            </button>
+        </template>
+    </div>
+</template>

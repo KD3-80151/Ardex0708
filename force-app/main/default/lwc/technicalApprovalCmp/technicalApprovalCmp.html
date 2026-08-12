@@ -1,0 +1,52 @@
+<template>
+    <lightning-modal-header label="Technical Approval"></lightning-modal-header>
+    <lightning-modal-body>
+        <template if:true={hasContractorDetails}>
+            <template if:true={isLoading}>
+                <div class="slds-m-around_medium">
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </div>
+            </template>
+            <template if:false={isLoading}>
+                <div class="slds-p-around_medium">
+                    <template if:true={showSubStage}>
+                        <lightning-combobox 
+                            name="subStage"
+                            label="Sub Stage"
+                            value={subStageValue}
+                            placeholder="Select Sub Stage"
+                            options={samplingSubStageOptions}
+                            onchange={handleSubStageChange}
+                            required>
+                        </lightning-combobox>
+                    </template>
+                    <template if:true={showContactSelection}>
+                        <lightning-combobox 
+                            name="contactSelect"
+                            label="Select Contact"
+                            value={selectedContactId}
+                            placeholder="Choose Contact"
+                            options={contactOptions}
+                            onchange={handleContactChange}
+                            required>
+                        </lightning-combobox>
+                    </template>
+                    <template if:false={showSubStage}>
+                        <template if:false={showContactSelection}>
+                            Click on submit for technical approval!!
+                        </template>
+                    </template>
+                </div>
+            </template>
+        </template>
+        <template if:false={hasContractorDetails}>
+            <div style="color:red; font-size:15px;text-align:center;"><b>Contractor details Missing. Please Add Contractor Details from 'Add Contractor'!!!</b></div>
+        </template>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button variant="neutral" label="Cancel" onclick={handleCancel}></lightning-button>
+        <template if:true={hasContractorDetails}>
+            <lightning-button variant="brand" label="Submit" onclick={handleCreateLead} disabled={isProcessing} style="padding-left:8px;"></lightning-button>
+        </template>
+    </lightning-modal-footer>
+</template>

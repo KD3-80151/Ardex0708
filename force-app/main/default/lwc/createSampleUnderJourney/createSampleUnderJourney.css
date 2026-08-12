@@ -1,0 +1,186 @@
+.main-container {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+.header {
+    padding: 1rem;
+    color: white;
+    background-color: #5c5c5c;
+    font-size: 1.3rem;
+    font-weight: 400;
+}
+
+.slds-form-element__label, .custom-label {
+    font-weight: 600;
+    color: #333;
+}
+
+/* Button Styling */
+lightning-button {
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+/* Spinner container */
+.slds-align_absolute-center {
+    text-align: center;
+}
+
+.heading {
+    font-size: 1.25rem;
+    font-weight: 400;
+    text-align: center;
+    padding: 1rem;
+}
+
+hr{
+    color: #c9c9c9;
+    margin: 0;
+    font-size: large;
+}
+
+.not-found {
+    padding: 0.5rem;
+    font-size: 15px;
+    font-weight: 500;
+    color: red;
+}
+
+
+
+.table-container{
+    width: 100%;
+    overflow-x: auto !important;       /* Enables horizontal scrolling */
+    border-radius: 8px;     /* Optional: rounded edges */
+    background-color: #fff; /* Optional: clean background */
+    position: relative !important; 
+     -webkit-overflow-scrolling: touch; 
+    
+}
+
+.my-custom-table {
+    min-width: 100%; /* Adjust this value to be wider than the mobile viewport */
+}
+
+
+.my-custom-table th:nth-child(2),
+.my-custom-table td:nth-child(2) {
+    min-width: 300px; /* Or a value that accommodates the long text */
+}
+
+.table-container table th,
+.table-container table td {
+    white-space: nowrap;
+}
+
+.table-container table tr th,
+.table-container table tr td {
+    padding: 0.5rem;
+    border: 1px solid #747474;
+}
+
+.table-container table tr .select {
+    text-align: center;
+}
+
+.table-container table tr {
+    font-size: 15px;
+}
+
+.recordbuttons{
+    display: flex;
+    margin: 10px;
+    gap: 1%;
+    align-items: center;
+    margin-left: 5%;
+  
+}
+.radio-item {
+    display: flex;
+    align-items: center;
+}
+
+.radio-item label {
+    margin-left: 6px; 
+    white-space: nowrap;
+    font-size: 14px; 
+}
+.address-card {
+    border-radius: 8px;
+    background: #f4f6f9;
+}
+
+.address {
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.source {
+    font-size: 13px;
+    color: #555;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+.mobileView {
+    display: none;
+}
+
+@media only screen and (max-width: 768px) {
+    .desktopView {
+        display: none;
+    }
+    .mobileView {
+        display: block;
+    }
+}
+
+.address-card {
+    background: #f4f6f9;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.card-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px; 
+}
+.slds-modal__close.slds-button__icon {
+    fill: #767373;
+}
+@media only screen and (max-width: 768px) {
+    .radio-item {
+        display: flex;  
+        flex-direction: row;;         
+        align-items: center;
+        margin-bottom: 12px;
+    }
+    .recordbuttons{
+        display: block;
+        margin: 10px;
+    }
+    .form-check-label {
+        font-size: 18px;
+        margin-left: 4px;         
+    }
+    .header {
+    padding: 2px;
+    color: white;
+    background-color: #5c5c5c;
+    /* font-size: 1.3rem; */
+    font-weight: 400;
+}
+}
+@media (max-width: 480px) {
+    .custom-padding {
+        padding-top: 0.15rem !important;
+        padding-bottom: 0.15rem !important;
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+    }
+}

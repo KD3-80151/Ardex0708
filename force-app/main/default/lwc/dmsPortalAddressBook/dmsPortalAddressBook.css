@@ -1,0 +1,99 @@
+.addr-card {
+    height: 100%;
+    background-color: #E5F5FF;
+    border: solid 1px #0073C2;
+    border-radius: 16px;
+    padding: 1.5rem;
+    min-height: 250px;
+    transition: all 0.2s ease-in-out;
+}
+
+.shadow-hover:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+    cursor: pointer;
+}
+
+.new:hover {
+    background-color: #d9efff;
+}
+
+.edit-box {
+    border-radius: 50%;
+    background-color: #0073C2;
+    color: white;
+    padding: 0.4rem 0.55rem;
+    font-size: small;
+    height: fit-content;
+    transition: background-color 0.2s ease-in-out, box-shadow 0.2s;
+}
+
+.edit-box:hover {
+    background-color: #0E84C9;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.icon-container {
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    background-color: #B3E0FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.3); 
+    z-index: 998; 
+}
+
+.name {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.phone {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.addr {
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: #555;
+}
+
+/*-- Loader CSS --*/
+.loader {
+    width: 48px;
+    height: 48px;
+    background: #fff;
+    border-radius: 50%;
+    position: relative;
+    animation: roll 1s ease-in-out infinite alternate;
+    z-index: 1051;
+}
+.loader:after{
+    content:"";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    border: 5px solid ;
+    border-color: #0073C2 transparent;
+}
+@keyframes roll {
+    0% {
+        transform: translateX(-150%) rotate(0deg) ;
+    }
+    100% {
+        transform:  translateX(150%) rotate(360deg);
+    }
+}

@@ -1,0 +1,318 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </template>
+    <template if:false={isLoading}>
+        <template if:true={documentsList.length}>
+            <template if:false={showUploadDocScreen}>
+                <template if:false={noELIs}>
+                <template if:false={pendingPos.length}>
+                       <div class="slds-m-top_medium" style="width: 100%; height:100%">
+                        <div class="header slds-align_absolute-center">
+                            <lightning-icon icon-name="standard:orders" size="medium"></lightning-icon>
+                            &nbsp;&nbsp;&nbsp;Create Purchase Order
+                        </div>
+
+                        <div class="slds-grid slds-wrap slds-m-around_medium  slds-show_large slds-show_medium">
+
+                            <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                                <lightning-input 
+                                    type="text" 
+                                    label="PO Number" 
+                                    onchange={handlePONumberChange} 
+                                    required>
+                                </lightning-input>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input 
+                                    type="date" 
+                                    label="Date" 
+                                    onchange={handleDateChange} 
+                                    required>
+                                </lightning-input>
+                            </div>
+
+                        </div>
+
+                        <div class="slds-m-around_medium  slds-hide_large">
+
+                            <div class="slds-m-bottom_small">
+                                <lightning-input 
+                                    type="text" 
+                                    label="PO Number" 
+                                    onchange={handlePONumberChange} 
+                                    required>
+                                </lightning-input>
+                            </div>
+
+                            <div>
+                                <lightning-input 
+                                    type="date" 
+                                    label="Date" 
+                                    onchange={handleDateChange} 
+                                    required>
+                                </lightning-input>
+                            </div>
+
+                        </div>
+
+
+                        <div class="slds-show_large slds-show_medium">
+                            <div class="scrollable-table-container">
+                                <table class="slds-table slds-table_cell-buffer slds-table_bordered ">
+                                <thead>
+                                    <tr class="slds-line-height_reset" style="padding: 10px;">
+                                        <th scope="col">
+                                            <div class="slds-truncate"><lightning-input type="checkbox" onchange={handleCheckAll}></lightning-input></div>
+                                        </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate">S.NO</div>
+                                    </th>
+                                    <th scope="col" style="width: 300px;">
+                                        <div class="slds-truncate">Product</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate">Price</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate">Quantity</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate">PO Quantity</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate">PO Product Price</div>
+                                    </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={itemsTodisplay} for:item="item">
+                                    <tr key={item.Id}>
+                                        <td><lightning-input type="checkbox" data-id={item.Id} onchange={handleCheckboxChange} checked={item.checked}></lightning-input></td>
+                                        <td>{item.index}</td>
+                                        <td>
+                                        <div class="slds-grid slds-grid_vertical-align-center">
+                                            <div class="slds-m-right_small">
+                                            <img class="slds-avatar slds-avatar_small" src={item.imageUrl} alt={item.Product2.Name}
+                                            style="width: 40px; height: 40px;" />
+                                            </div>
+                                            <div style="white-space: normal;">
+                                            <div class="slds-text-title_bold">{item.Product2.Name}</div>
+                                            <div class="slds-text-color_weak">{item.Product2.ProductCode}</div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        <td>{item.price}</td>
+                                        <td>
+                                        {item.Quantity}
+                                        </td>
+                                        <td>
+                                        <lightning-input type="number" value={item.itemPOQty} data-id={item.Id} min="0"
+                                            message-when-range-overflow="Entered quantity exceeds available quantity"
+                                            message-when-range-underflow="Quantity cannot be less than zero"
+                                            onchange={handleQuantityChange}>
+                                        </lightning-input>
+                                        </td>
+                                        <td>{item.POPrice}</td>
+                                    </tr>
+                                    </template>
+                                </tbody>
+                                </table>
+                            </div>
+                        </div>
+                         <div class="slds-hide_large">
+                            <div class="mobile-card-list">
+                                <template for:each={itemsTodisplay} for:item="item">
+                                    <div key={item.Id} class="slds-card mobile-card">
+                                        <div class="slds-p-around_small">
+
+                                            <!-- HEADER ROW: Checkbox + Image + Name/Code + S.No -->
+                                            <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_x-small mobile-header-row">
+
+                                                <lightning-input
+                                                    type="checkbox"
+                                                    data-id={item.Id}
+                                                    onchange={handleCheckboxChange}
+                                                    checked={item.checked}
+                                                    class="slds-m-right_x-small">
+                                                </lightning-input>
+
+                                                <img
+                                                    class="slds-avatar slds-avatar_small slds-m-right_x-small"
+                                                    src={item.imageUrl}
+                                                    alt={item.Product2.Name}
+                                                />
+
+                                                <div class="mobile-product-info">
+                                                    <div class="slds-text-title_bold slds-truncate">
+                                                        {item.Product2.Name}
+                                                    </div>
+                                                    <div class="slds-text-color_weak slds-text-body_small slds-truncate">
+                                                        {item.Product2.ProductCode}
+                                                    </div>
+                                                </div>
+
+                                                <span class="slds-text-title_bold slds-m-left_x-small">
+                                                    #{item.index}
+                                                </span>
+                                            </div>
+
+                                            <!-- PRICE -->
+                                            <div class="slds-grid slds-grid_align-spread slds-m-bottom_x-small">
+                                                <span class="slds-text-title_bold">Price</span>
+                                                <span>{item.price}</span>
+                                            </div>
+
+                                            <!-- QUANTITY -->
+                                            <div class="slds-grid slds-grid_align-spread slds-m-bottom_x-small">
+                                                <span class="slds-text-title_bold">Quantity</span>
+                                                <span>{item.Quantity}</span>
+                                            </div>
+
+                                            <!-- PO QUANTITY ROW -->
+                                            <div class="po-qty-row slds-m-bottom_x-small">
+                                                <span class="po-qty-label">PO Quantity</span>
+
+                                                <lightning-input
+                                                    class="po-qty-input"
+                                                    type="number"
+                                                    value={item.itemPOQty}
+                                                    data-id={item.Id}
+                                                    min="0"
+                                                    variant="label-hidden"
+                                                    message-when-range-overflow="Entered quantity exceeds available quantity"
+                                                    message-when-range-underflow="Quantity cannot be less than zero"
+                                                    onchange={handleQuantityChange}>
+                                                </lightning-input>
+                                            </div>
+
+                                            <!-- PO PRODUCT PRICE -->
+                                            <div class="slds-grid slds-grid_align-spread">
+                                                <span class="slds-text-title_bold">PO Product Price</span>
+                                                <span>{item.POPrice}</span>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                    </div>
+                <template if:true={estimateLineItems.length}>
+                    <div class="slds-align_absolute-center slds-m-top_large">
+                        <c-custom-pagination-comp class="jobPagination" list={estimateLineItems} onpagechanged={jobPaginationCallback}></c-custom-pagination-comp>
+                    </div>
+                </template>
+                    <div class="slds-p-around_medium slds-grid slds-grid_align-end footer-fixed">
+                        <lightning-button variant="neutral" label="Close" onclick={handleClose}></lightning-button>
+                        <lightning-button class="slds-m-left_small" variant="brand" label="Create" onclick={handleCreatePO}></lightning-button>
+                    </div>
+                </template>
+                <template if:true={pendingPos.length}>
+                    <strong style="color:red; margin:30px 10px;font-size:18px" class="slds-align_absolute-center">Logistic team not verified documents yet!.</strong>
+                </template>
+                </template>        
+                <template if:true={noELIs}>
+                    <strong style="color:red; margin:30px 10px;font-size:18px" class="slds-align_absolute-center">The Quote Does Not Have The Products.Please Add Products To Proceed.</strong>
+                </template>
+            </template>
+        <template if:true={showUploadDocScreen}>
+            <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Upload GST & Partnership Deed Documents</h2>
+            </header>
+             <div class="slds-show_large slds-show_medium">
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered ">
+                    <thead class="slds-line-height_reset" style="padding: 10px;">
+                        <tr>
+                            <th>S.No</th>
+                            <th>Document Name</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template if:false={hasGSTDoc}>
+                            <tr>
+                                <td>1</td>
+                                <td>GST Document</td>
+                                <td>
+                                    <input data-id="GST" type="file" onchange={handleFileSelection} class="file-input" />
+                                </td>
+                            </tr>
+                        </template>
+                        <template if:false={hasPartenerDoc}>
+                            <tr>
+                                <template if:false={hasGSTDoc}><td>2</td></template>
+                                <template if:true={hasGSTDoc}><td>1</td></template>
+                                <td>Partnership Deed Document</td>
+                                <td>
+                                    <input data-id="DEED" type="file" onchange={handleFileSelection} class="file-input" />
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+                <!-- Mobile / Narrow -->
+            <div class="slds-hide_medium slds-hide_large">
+                <div class="mobile-card-list">
+
+                    <template if:false={hasGSTDoc}>
+                        <div class="slds-card mobile-card">
+                            <div class="slds-p-around_small">
+
+                                <div class="slds-grid slds-grid_align-spread slds-m-bottom_x-small">
+                                    <span class="slds-text-body_small slds-text-color_weak">S.No: 1</span>
+                                </div>
+
+                                <div class="slds-m-bottom_small">
+                                    <div class="slds-text-title_bold">GST Document</div>
+                                </div>
+
+                                <div>
+                                    <input data-id="GST" type="file" onchange={handleFileSelection} class="file-input" />
+                                </div>
+
+                            </div>
+                        </div>
+                    </template>
+
+                    <template if:false={hasPartenerDoc}>
+                        <div class="slds-card mobile-card">
+                            <div class="slds-p-around_small">
+
+                                <div class="slds-grid slds-grid_align-spread slds-m-bottom_x-small">
+                                    <template if:false={hasGSTDoc}>
+                                        <span class="slds-text-body_small slds-text-color_weak">S.No: 2</span>
+                                    </template>
+                                    <template if:true={hasGSTDoc}>
+                                        <span class="slds-text-body_small slds-text-color_weak">S.No: 1</span>
+                                    </template>
+                                </div>
+
+                                <div class="slds-m-bottom_small">
+                                    <div class="slds-text-title_bold">Partnership Deed Document</div>
+                                </div>
+
+                                <div>
+                                    <input data-id="DEED" type="file" onchange={handleFileSelection} class="file-input" />
+                                </div>
+
+                            </div>
+                        </div>
+                    </template>
+
+                </div>
+            </div>
+            <footer class="slds-modal__footer">
+                <lightning-button label="Cancel" onclick={handleClose}></lightning-button>
+                <lightning-button label="Upload File" variant="brand" onclick={handleSubmit}  class="slds-m-left_small"></lightning-button>
+            </footer>
+        </template>
+        </template>
+        <template if:false={documentsList.length}>
+            <strong style="color:red; margin:30px 10px;font-size:18px" class="slds-align_absolute-center">Please Create GST and Partnership folders on associated account to proceed.</strong>
+        </template>
+    </template>
+</template>

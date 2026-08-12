@@ -1,0 +1,141 @@
+.main-card {
+    background: #ffffff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+:host ::deep(label.slds-form-element__label) {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.group-card {
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 1rem;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.08);
+}
+
+.group-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+.group-header label {
+    font-weight: 600;
+    color: #505050;
+    min-width: 50px;
+}
+
+.group-header lightning-input {
+    flex: 1;
+}
+
+.add-group-btn {
+    background-color: #021b09;
+    color: white;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.consumption-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.consumption-table th {
+    background-color: #505050;
+    color: white;
+    padding: 8px;
+    text-align: center;
+}
+
+.consumption-table td {
+    padding: 6px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.consumption-table td lightning-input {
+    width: 100%;
+}
+
+.group-header lightning-icon{
+	margin-top: 25px;
+}
+
+.add-btn, .delete-btn {
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+}
+
+.add-btn {
+    background-color: #021b09;
+    color: white;
+    margin-right: 4px;
+}
+
+.delete-btn {
+    background-color: #021b09;
+    color: white;
+}
+
+.add-btn:hover {
+    background-color: #021b09;
+}
+
+.delete-btn:hover {
+    background-color: #021b09;
+}
+
+.dropdown {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    max-height: 150px;
+    overflow-y: auto;
+    width: 200px;
+    z-index: 10;
+    list-style: none;
+    padding: 0;
+    margin-top: 2px;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.dropdown li {
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.dropdown li:hover {
+    background-color: #f0f0f0;
+}
+
+.footer {
+    text-align: right;
+    margin-top: 1rem;
+}
+
+
+.footer label{
+    font-size : large;
+}

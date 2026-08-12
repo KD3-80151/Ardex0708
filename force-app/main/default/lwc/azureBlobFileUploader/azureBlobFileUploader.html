@@ -1,0 +1,48 @@
+<template>
+    <!-- <lightning-card title="Upload File to Azure Blob">
+        <div class="slds-p-around_medium">
+            <lightning-input type="file" label="Choose File" onchange={handleFileChange}></lightning-input>
+            <lightning-button label="Upload" onclick={uploadFile} class="slds-m-top_medium"></lightning-button>
+        </div>
+    </lightning-card> -->
+
+
+     <!-- <div class="upload-container">
+        <h2 class="title">Upload File to Azure Blob</h2>
+
+        <lightning-input 
+            label="Select File"
+            type="file"
+            onchange={handleFileChange}
+            class="file-input"
+        ></lightning-input>
+
+        <lightning-button 
+            label="Upload to Azure"
+            variant="brand"
+            onclick={uploadToAzure}
+            class="upload-button"
+        ></lightning-button>
+
+        <template if:true={uploadStatus}>
+            <p class="status">{uploadStatus}</p>
+        </template>
+    </div>
+
+<template if:true={pdfUrl}>
+     <lightning-card title="Azure PDF Viewer">
+        <iframe src={pdfUrl} width="100%" height="600px" style="border:none;"></iframe>
+    </lightning-card>
+    </template> -->
+
+
+
+  <lightning-card title="Upload Large File to Azure">
+    <input type="file" onchange={handleFileChange} />
+    <lightning-button label="Upload to Azure" onclick={uploadToAzure}></lightning-button>
+    <p>{uploadStatus}</p>
+  </lightning-card>
+
+
+    
+</template>

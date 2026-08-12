@@ -1,0 +1,84 @@
+<template>
+   
+     <h2 class="section-label">Account Tagging</h2>
+    <div class="table-container desktop-view">
+        <table >
+            <thead>
+                <tr>
+                    <th>Sr No.</th>
+                    <th>Associate Account</th>
+                    <th>Record Type</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={rows} for:item="row">
+                    <tr key={row.id}>
+                        <td class="tdcss">{row.serial}</td>
+                        <td  class="tdcss">
+                            <lightning-record-picker
+                                object-api-name="Account"
+                                placeholder="Search..."
+                                label="Select a record"
+                                data-index={row.id}
+                                value={row.accountId}
+                                onchange={handleChange}
+                                filter={filter}>
+                            </lightning-record-picker>
+                        </td>
+                        <td  class="tdcss">{row.recordType}</td>
+                        <td  class="tdcss">
+                            <lightning-button-icon icon-name="utility:add" onclick={addRow} alternative-text="Add"></lightning-button-icon>&nbsp;&nbsp;
+                            <lightning-button-icon icon-name="utility:delete" onclick={removeRow} data-index={row.id} alternative-text="Remove"></lightning-button-icon>
+                        </td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </div>
+    <!-- MOBILE CARD VIEW -->
+<div class="mobile-view">
+    <template for:each={rows} for:item="row">
+        <div key={row.id} class="slds-card slds-m-bottom_small">
+            <div class="slds-card__body slds-p-around_small">
+
+                <p><b>Sr No:</b> {row.serial}</p>
+
+                <lightning-record-picker
+                    object-api-name="Account"
+                    placeholder="Search..."
+                    label="Select a record"
+                    data-index={row.id}
+                    value={row.accountId}
+                    onchange={handleChange}
+                    filter={filter}>
+                </lightning-record-picker>
+
+                <p class="slds-m-top_x-small">
+                    <b>Record Type:</b> {row.recordType}
+                </p>
+
+                <div class="slds-m-top_small">
+                    <lightning-button-icon
+                        icon-name="utility:add"
+                        onclick={addRow}>
+                    </lightning-button-icon>
+                    &nbsp;&nbsp;
+                    <lightning-button-icon
+                        icon-name="utility:delete"
+                        onclick={removeRow}
+                        data-index={row.id}>
+                    </lightning-button-icon>
+                </div>
+
+            </div>
+        </div>
+    </template>
+</div>
+
+    <div class="buttonallign" >
+        <lightning-button label="Cancel" variant="destructive" onclick={handleCancel} class="slds-m-right_small"></lightning-button>
+        <lightning-button label="Save" variant="brand" onclick={handleSave} disabled={disableSave}></lightning-button>
+    </div>
+  
+</template>

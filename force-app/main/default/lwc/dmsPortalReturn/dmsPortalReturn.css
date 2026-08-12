@@ -1,0 +1,163 @@
+.mainDiv{
+    background-color: white;
+    color: black;
+    font-family: 'Poppins', sans-serif;
+}
+.heading {
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+.return-tab{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.return-item{
+  background-color: white;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  /* width: calc(33.333% - 13.33px);  */
+  box-sizing: border-box;
+  border: 1px solid #e6e6e6;
+}
+.return-item-header{ 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.return-item-body{
+    display: flex;
+    flex-direction: column;
+}
+.scrollable-images{
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 12px;
+}
+.product-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 5px;
+    margin: 0 12px 0 12px;
+}
+.return-item-footer{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.returnfield{
+    display: flex;
+    flex-direction: column;
+    margin-right: 1.5rem;
+}
+.title{
+     color: #5E5E5E;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+.titleDate{
+    font-size: 13px;
+}
+.viewDetail{
+    padding: 6px;
+    background-color: #0073C2;
+    color: white;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+}
+.badgeClass{
+    padding:0.3rem 0.5rem;
+    border-radius:3rem;
+    font-size: 12px;
+    font-weight: 400;
+}
+.Approved{
+    background-color: #07ad01;
+    color: white;
+}
+.Pending{
+    background-color: #FFC600;
+    color: white;
+}
+.Sent{
+    background-color: #4696f7;
+    color: white;
+}
+.Rejected{
+    background-color: #e60000;
+    color: white;
+}
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.3); 
+    z-index: 998; 
+}
+@media only screen and (max-width: 768px){
+    .return-tab{
+        flex-wrap: wrap;
+    }
+}
+/*-- Loader CSS --*/
+.loader {
+    width: 48px;
+    height: 48px;
+    background: #fff;
+    border-radius: 50%;
+    position: relative;
+    animation: roll 1s ease-in-out infinite alternate;
+    z-index: 1051;
+}
+.loader:after{
+    content:"";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    border: 5px solid ;
+    border-color: #0073C2 transparent;
+}
+.card {
+    max-width: 400px;
+    margin: 20px auto; /* Centers the card */
+    padding: 20px;
+    border: 1px solid #ff0000;
+    border-radius: 8px;
+    background-color: #fff4f4;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center; /* Centers the text inside */
+}
+
+.card .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+ 
+ .card-title {
+    color: #ff0000;
+    font-size: 18px;
+    font-weight: bolder;
+    margin-bottom: 10px;
+}
+
+.card .card-text {
+    color: #333;
+    font-size: 11px;
+}
+@keyframes roll {
+    0% {
+        transform: translateX(-150%) rotate(0deg) ;
+    }
+    100% {
+        transform:  translateX(150%) rotate(360deg);
+    }
+}

@@ -1,0 +1,3 @@
+<aura:component implements="force:lightningQuickAction" access="global">
+    <c:technicalApprovalCmp oncloseaction="{!c.handleClose}"/>
+</aura:component>

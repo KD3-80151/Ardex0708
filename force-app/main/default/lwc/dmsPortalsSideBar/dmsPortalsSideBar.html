@@ -1,0 +1,126 @@
+<template>
+    <template if:false={isLoading}>
+        <div class="container-fluid main-container p-0">
+            <!-- Sidebar -->
+            <div class={sidebarClass}>
+                <div class="d-flex flex-row sidebar-logo-container text-center mb-4">
+                    <img src={sideBarLogo} width="60%"  alt="Ardex Logo" class="d-none d-md-block m-1"/>
+                    <img src={sideBarLogoMobile} width="60%" alt="Ardex Logo" class="d-md-none m-1"/>
+                    <div class="contract-sidebar d-none d-md-block" onclick={toggleContraction}>
+                        <lightning-icon icon-name="utility:chevronleft" size="x-small" alternative-text="caollapse" style="--sds-c-icon-color-foreground-default: white; margin-bottom:0.35rem;"></lightning-icon>
+                    </div>
+                    <div class="cls-btn d-md-none" onclick={toggleSidebar}>
+                        <lightning-icon icon-name="utility:close" size="small" alternative-text="Close" title="Close"></lightning-icon>
+                    </div>
+                </div>
+                <template for:each={sidebarSectionsWithClasses} for:item="section">
+                    <div key={section.key} class="mb-3">
+                        <p class="text-uppercase section small mb-2">{section.title}</p>
+                        <template for:each={section.items} for:item="item">
+                            <div key={item.key}
+                                class={item.class}
+                                data-label={item.label}
+                                data-value={item.value}
+                                onclick={setActive}>
+                                <!-- <img src={imageUrl} alt="icon"> {item.label} -->
+                                <i class={item.activeIcon}></i> {item.label}
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+            <!-- Backdrop for mobile -->
+            <template if:true={sidebarVisible}>
+                <div class="mobile-backdrop d-md-none" onclick={toggleSidebar}></div>
+            </template>
+            <!-- Content -->
+            <div class="flex-fill content-container">
+                <div class="sticky-header p-3 z-3">
+                    <!-- Mobile Sidebar Toggle -->
+                    <button class="btn btn-light d-md-none sidebar-toggle" onclick={toggleSidebar}>
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <c-dms-portal-heading onsearch={handleSearch} onopencomponent={setActive} profile-pic-id={profilePicId} style="flex-grow: 1;"></c-dms-portal-heading>
+                </div>
+                <div class="scrollable-content p-3 mt-3">
+                    <template if:false={showDashboard}>
+                        <c-dms-portal-search-result acc-id={accId} onclosesearch={handleSearchCompClose} orders={allOrders} products={allPdts} product-ximage-url={productXimageUrl} search-term={searchTerm} logged-user={loggedUser} logged-account={loggedAccount} onopencomponentcart={setActive}></c-dms-portal-search-result>
+                    </template>
+                    <template if:true={showDashboard}>
+                        <template if:true={isDashboard}>
+                            <c-dms-portal-dashboard onopencomponent={setActive} logged-user={loggedUser} logged-account={loggedAccount} invoices-list={invoicesList} orders={allOrders}></c-dms-portal-dashboard>
+                        </template>
+                        <template if:true={isOrder}>
+                            <c-dms-portal-order-dashboard onopencomponent={setActive} product-ximage-url={productXimageUrl} logged-user={loggedUser} logged-account={loggedAccount}></c-dms-portal-order-dashboard>
+                        </template>
+                        <!-- <template if:true={isLeads}>
+                            <c-all-leads-v-s-t onopencomponent={setActive} logged-user={loggedUser} logged-account={loggedAccount}></c-all-leads-v-s-t>
+                        </template>
+                        <template if:true={isVisits}>
+                            <c-visits-v-s-t onopencomponent={setActive} logged-user={loggedUser} logged-account={loggedAccount}></c-visits-v-s-t>
+                        </template> -->
+                        <template if:true={isOem}>
+                            <c-dms-portal-oem-inventory acc-id={accId} pdt-xpbe={productXpricebookentry} all-pdts={allPdts} product-ximage-url={productXimageUrl} logged-account={loggedAccount} logged-user={loggedUser} onopencomponent={setActive}></c-dms-portal-oem-inventory>
+                        </template>
+                        <template if:true={isLead}>
+                            <c-dms-portal-leads logged-account={loggedAccount} logged-user={loggedUser} onopencomponent={setActive}></c-dms-portal-leads>
+                        </template>
+                        <template if:true={isAccount}>
+                            <c-dms-portal-accounts logged-account={loggedAccount} logged-user={loggedUser} onopencomponent={setActive}></c-dms-portal-accounts>
+                        </template>
+                        <template if:true={isDealer}>
+                            <c-dms-portal-dealer-inventory acc-id={accId} pdt-xpbe={productXpricebookentry} all-pdts={allPdts} product-ximage-url={productXimageUrl} logged-account={loggedAccount} logged-user={loggedUser} onopencomponent={setActive}></c-dms-portal-dealer-inventory>
+                        </template>
+                        <template if:true={isCart}>
+                            <c-dms-portal-shopping-cart acc-id={accId} lead-id={leadId} product-ximage-url={productXimageUrl} logged-account={loggedAccount} onopencomponent={setActive} currecy-conversion={currencyConversionList} logged-user={loggedUser}></c-dms-portal-shopping-cart>
+                        </template>
+                        <template if:true={isCreditLine}>
+                            <c-dms-portal-credit-line logged-account={loggedAccount} logged-user={loggedUser}></c-dms-portal-credit-line>
+                        </template>
+                        <template if:true={isPaymentHistory}>
+                            <c-dms-portal-payment-history logged-account={loggedAccount}></c-dms-portal-payment-history>
+                        </template>
+                        <template if:true={isReturnItem}>
+                            <c-dms-portal-return product-ximage-url={productXimageUrl} logged-account={loggedAccount} logged-user={loggedUser}></c-dms-portal-return>
+                        </template>
+                        <template if:true={isAlert}>
+                            <!-- <c-dms-portal-dashboard></c-dms-portal-dashboard> -->
+                        </template>
+                        <template if:true={isScheme}>
+                            <c-dms-portal-scheme-discounts></c-dms-portal-scheme-discounts>
+                        </template>
+                        <template if:true={isTicket}>
+                            <c-dms-portal-ticket-raise orders={allOrders} logged-account={loggedAccount}></c-dms-portal-ticket-raise>
+                        </template>
+                        <template if:true={isFeedBack}>
+                            <c-dms-portal-feedbacks logged-account={loggedAccount}></c-dms-portal-feedbacks>
+                        </template>
+                        <template if:true={isBlog}>
+                            <c-dms-portal-blog-section></c-dms-portal-blog-section>
+                        </template>
+                        <template if:true={isAddress}>
+                            <c-dms-portal-address-book logged-account={loggedAccount}></c-dms-portal-address-book>
+                        </template>
+                        <template if:true={isDocs}>
+                            <c-dms-portal-documents logged-account={loggedAccount}></c-dms-portal-documents>
+                        </template>
+                        <template if:true={isProfile}>
+                            <c-dms-portal-profile-page user={userProfile}></c-dms-portal-profile-page>
+                        </template>
+                        <template if:true={isOrderForProject}>
+                            <c-dms-portal-order-for-project logged-account={loggedAccount} logged-user={loggedUser} onopencomponent={setActive}></c-dms-portal-order-for-project>
+                        </template>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template if:true={isLoading}>
+        <div class="modal fade show d-block add-to-cart" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-dialog-centered justify-content-center" role="document">
+                <span class="loader"></span>
+            </div>
+        </div>
+            <div class="modal-backdrop fade show"></div>
+    </template>
+</template>

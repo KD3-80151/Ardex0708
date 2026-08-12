@@ -1,0 +1,33 @@
+<template>
+    <lightning-quick-action-panel header="Submit for Finance Approval">
+        <!-- <div class="slds-align_absolute-center slds-p-around_medium">
+           <p class="slds-text-heading_small slds-text-align_center">
+               <strong>Approval has been initiated and sent to the Finance User. Once approved, the division code will be updated automatically.</strong>
+            </p>
+        </div>
+        <div slot="footer">
+            <lightning-button variant="brand" label="Finish" onclick={handleClick}></lightning-button>
+        </div> -->
+        <div class="slds-p-around_medium">
+            <template if:true={picklistOptions}>
+                <lightning-dual-listbox name="divisionCodePicklist"
+                                          label="Select Proposed Division Code(s)"
+                                          source-label="Available"
+                                          selected-label="Selected"
+                                          options={picklistOptions}
+                                          value={selectedValues}
+                                          onchange={handleChange}
+                                          required>
+                </lightning-dual-listbox>
+            </template>
+            <template if:true={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+        </div>
+
+        <div slot="footer">
+            <lightning-button variant="neutral" label="Cancel" onclick={handleClose} class="slds-m-right_x-small"></lightning-button>
+            <lightning-button variant="brand" label="Finish" onclick={handleClick} disabled={isFinishDisabled}></lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

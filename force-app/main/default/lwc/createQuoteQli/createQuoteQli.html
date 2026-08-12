@@ -1,0 +1,265 @@
+<template>
+    <lightning-card>
+        <template if:true={isTenderDocumentPresent}>
+            <template if:true={step1}>
+                <div class="slds-text-align_center slds-p-bottom_medium slds-text-heading_medium">
+                    <b>Choose Products</b>
+                </div>
+                <template if:true={noProducts}>
+                    <div class="slds-text-align_center slds-text-color_error slds-p-vertical_medium">
+                        ⚠️ This Opportunity has no Opportunity Products.
+                        <br />
+                    Please add products before creating a Quote.
+                    </div>
+                </template>
+
+                <template if:false={noProducts}>
+                    <div class="slds-p-horizontal_medium">
+
+                        <div class="desktopView">
+                            <div class="table-container">
+                                <table>
+                                    <thead class="theader">
+                                        <tr>
+                                            <th></th>
+                                            <th>Product Name</th>
+                                            <th>Product Code</th>
+                                            <th>Quantity</th>
+                                            <th>Unit Price</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={paginatedRecords} for:item="row">
+                                            <tr key={row.Id}>
+                                                <td>
+                                                    <lightning-input type="checkbox" data-id={row.Id}
+                                                        checked={row.productChecked} onchange={handleCheckboxChange}>
+                                                    </lightning-input>
+                                                </td>
+                                                <td>{row.ProductName}</td>
+                                                <td>{row.ProductCode}</td>
+                                                <td>
+                                                    <lightning-input type="number" data-id={row.Id}
+                                                        onchange={handleQuantityChange} value={row.Quantity} min="1">
+                                                    </lightning-input>
+                                                </td>
+                                                <td>{row.UnitPrice}</td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="mobileView  slds-p-around_small">
+                            <template for:each={paginatedRecords} for:item="row">
+                                <div key={row.Id} class="mobile-product-card">
+
+                                    <div class="slds-grid slds-m-bottom_xxx-small">
+                                        <lightning-input
+                                            type="checkbox"
+                                            data-id={row.Id}
+                                            checked={row.productChecked}
+                                            onchange={handleCheckboxChange}>
+                                        </lightning-input>                                        
+                                        <span class="slds-text-title_bold">{row.ProductName}</span>
+                                    </div>
+
+                                    <div class="slds-text-body_small">
+                                        <span class="slds-text-title_bold">Product Code:</span>
+                                        <span class="slds-m-left_xx-small">{row.ProductCode}</span>
+                                    </div>
+
+                                  <div class="slds-grid slds-grid_vertical-align-center quantity-row">
+                                        <div class="quantity-label">
+                                            <span class="slds-text-title_bold">Quantity:</span>
+                                        </div>
+
+                                        <div class=" quantity-input">
+                                            <lightning-input
+                                                type="number"
+                                                variant="label-hidden"
+                                                data-id={row.Id}
+                                                value={row.Quantity}
+                                                min="1"
+                                                onchange={handleQuantityChange}>
+                                            </lightning-input>
+                                        </div>
+                                   </div>
+
+                                    <div class="slds-text-body_small">
+                                        <span class="slds-text-title_bold">Unit Price:</span>
+                                        <span class="slds-m-left_xx-small">{row.UnitPrice}</span>
+                                    </div>
+
+                                </div>
+                            </template>
+                        </div>                         
+
+                    </div>
+                    <div class="slds-align_absolute-center slds-m-top_large">
+                        <c-custom-pagination-comp class="jobPagination" list={productData}
+                            onpagechanged={jobPaginationCallback}></c-custom-pagination-comp>
+                    </div>
+
+                    <div class="slds-m-top_medium slds-grid slds-grid_align-end">
+                        <div class="slds-m-right_medium">
+                            <lightning-button label="Next" onclick={handleNext} disabled={isNextDisabled}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                </template>
+            </template>
+
+            <!-- <template if:true={step2}>
+            <div class="slds-text-align_center slds-p-bottom_medium slds-text-heading_medium">
+                <b>New Quote </b>
+            </div>
+            <div class="slds-p-horizontal_large">
+                <lightning-record-form 
+                    object-api-name="Quote" 
+                    columns="2" 
+                    onsuccess={handleSuccess} 
+                    oncancel={handleCancel}
+                    fields={fields}
+                    record-type-id={recordTypeId}
+                    default-field-values={defaultFieldValues}
+                    >
+                </lightning-record-form>
+            </div>
+        </template> -->
+            <template if:true={step2}>
+                <div class="slds-text-align_center slds-p-bottom_medium slds-text-heading_medium">
+                    <b>New Quote </b>
+                </div>
+                <hr style="margin: 0px;">
+                <div class="slds-p-horizontal_large">
+                    <lightning-record-edit-form object-api-name="Quote" onsuccess={handleSuccess}
+                        oncancel={handleCancel} class="slds-form">
+
+                        <lightning-messages></lightning-messages>
+
+                        <div class="slds-grid slds-wrap">
+                            <!-- <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                            <lightning-input-field field-name="Name"></lightning-input-field>
+                        </div> -->
+                            <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                                <lightning-input-field field-name="ExpirationDate" value={expiryDate} disabled></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                                <lightning-input-field field-name="Estimate_Type__c" onchange={handleQuoteTypeChange} required>
+                                </lightning-input-field>
+                            </div>
+                            <!-- <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                            <lightning-input-field field-name="Subject__c"></lightning-input-field>
+                        </div> -->
+
+                            <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                                <lightning-input-field field-name="BillingName" value={accName}></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                                <lightning-input-field field-name="ShippingName" value={oppName}></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">   
+                                <lightning-textarea label="Sold To" value={billingAddr} disabled="true">
+                                </lightning-textarea>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                                <lightning-textarea label="Ship To" value={shippingAddr} disabled="true">
+                                </lightning-textarea>
+                            </div>
+                            <!-- <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                            <lightning-input-field field-name="BillingAddress"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                            <lightning-input-field field-name="ShippingAddress"></lightning-input-field>
+                        </div> -->
+                            <template if:true={supplyApply}>
+                                <div
+                                    style="text-align: center; width: 100%;border-bottom:1px solid #c9c9c9;padding:10px 0;">
+                                    <h1 style="font-weight: bold;font-size:medium">Supply & Apply</h1>
+                                </div>
+
+                            </template>
+                            <template if:true={supplyApply}>
+                                <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field field-name="Apply_rate__c" required></lightning-input-field>
+                                </div>
+                            </template>
+                            <template if:true={supplyApply}>
+                                <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field field-name="Area__c" required></lightning-input-field>
+                                </div>
+                            </template>
+                            <template if:true={supplyApply}>
+                                <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field field-name="UOM__c" required></lightning-input-field>
+                                </div>
+                            </template>
+
+                            <lightning-input-field field-name="OpportunityId" value={recordId} class="slds-hide">
+                            </lightning-input-field>
+                            <!-- class="slds-hide" -->
+                        </div>
+
+                        <div class="slds-m-top_medium slds-grid slds-grid_align-center">
+
+                            <lightning-button variant="neutral" label="Cancel" onclick={handleCancel}>
+                            </lightning-button>
+                            <lightning-button type="submit" variant="brand" label="Save" class="slds-m-left_small">
+                            </lightning-button>
+                        </div>
+                    </lightning-record-edit-form>
+                </div>
+            </template>
+        </template>
+        <template if:false={isTenderDocumentPresent}>
+            <!-- <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container"> -->
+
+            <header class="slds-modal__header">
+                <h2 class="slds-text-heading_medium">Tender Documents Missing</h2>
+            </header>
+
+            <div class="slds-modal__content slds-p-around_medium">
+
+                <p style="color: red; font-weight: bold; font-size: 15px;">
+                    Tender is marked as uploaded, but no documents were found.
+                        Please upload tender documents.
+                </p>
+                <div class="upload-container">
+
+                    <div class="drag-drop-container" ondrop={handleDrop} ondragover={handleDragOver}
+                        ondragleave={handleDragLeave}>
+
+                        <img src={uploadImg} alt="Upload Image" class="upload-illustration" />
+
+                        <p class="drag-text">Drag and drop a file here</p>
+                        <p class="or-text">or</p>
+                        <template if:true={fileName}>
+                            <p class="file-name">{fileName}</p>
+                        </template>
+                        <div class="custom-file-input">
+                            <input id="tenderFileInput" type="file" onchange={handleFileSelection} class="file-input" />
+                            <label for="tenderFileInput" class="custom-label">Browse File</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="slds-modal__footer">
+                <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+                <lightning-button label="Upload File" variant="brand" onclick={handleTenderUpload}
+                    disabled={isUploadDisabled} class="slds-m-left_small"></lightning-button>
+            </footer>
+            <!-- </div>
+        </section> -->
+            <!-- <div class="slds-backdrop slds-backdrop_open"></div> -->
+        </template>
+                <template if:true={showSpinner}>
+                    <div class="slds-spinner_container" style="margin-top: 20px;">
+                        <lightning-spinner alternative-text="Uploading..." size="large"></lightning-spinner>
+                    </div>
+                </template>
+
+    </lightning-card>
+</template>

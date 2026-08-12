@@ -1,0 +1,82 @@
+.table-container {
+    overflow-x: auto;
+    margin-bottom: 2rem; 
+    padding: 0 1rem;
+     max-width: 1500px;         /* ✅ Increased card width */
+    width: 100%;
+    margin: 0 auto 2rem auto;
+}
+
+.section-label {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 1rem; /* Spacing between label and table */
+    margin-left: 0.5rem;  /* Optional: indent */
+    color: #333;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Table styling — no outer border */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Apply cell borders */
+th, td {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    border: 1px solid #ccc;
+}
+
+/* Remove top border from the first row */
+thead tr:first-child th {
+    border-top: none;
+}
+
+/* Optional: remove left border from first column and right from last column for clean edge */
+th:first-child,
+td:first-child {
+    border-left: none;
+}
+
+th:last-child,
+td:last-child {
+    border-right: none;
+}
+
+th {
+    background: #565656;
+    color: white;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.tdcss {
+    font-size: 16px;
+}
+
+.buttonallign {
+    text-align: center;
+    margin-top: -1rem;
+    margin-bottom: 1rem; 
+}
+.desktop-view {
+    display: block;
+}
+.mobile-view {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+    .desktop-view {
+        display: none;
+    }
+    .mobile-view {
+        display: block;
+    }
+}

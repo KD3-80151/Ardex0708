@@ -1,0 +1,109 @@
+.full-height-panel {
+  width: 100%;
+  position: fixed;
+  z-index: 4;
+  top: 0;
+  right: 0;
+}
+.full-height-panel .slds-panel__header {
+  background: #0073C2;
+  width: 100%;
+  padding: 1.25rem 1rem;
+}
+.full-height-panel .slds-panel__header .slds-panel__header-title {
+  color: #FFF;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  margin: 0;
+  text-transform: uppercase;
+  font-family: "Poppins", sans-serif;
+}
+.full-height-panel .slds-panel__header .slds-panel__header-actions {
+  background: #FFF;
+  width: 1.5rem;
+  height: 1.5rem;
+  -moz-border-radius: 50%;
+  -webkit-border-radius: 50%;
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+.full-height-panel .slds-p-around_medium {
+  padding: 1.5rem;
+}
+.full-height-panel .slds-p-around_medium .thumb {
+  background: #E6E6E6;
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  text-align: center;
+  -moz-border-radius: 0.5rem;
+  -webkit-border-radius: 0.5rem;
+  border-radius: 0.5rem;
+}
+.full-height-panel .slds-p-around_medium .thumb .product-image {
+  height: 8rem;
+}
+.full-height-panel .slds-p-around_medium .product-name {
+  color: #1A1A1A;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+.full-height-panel .slds-p-around_medium .category {
+  color: #5E5E5E;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.full-height-panel .slds-p-around_medium .package-size {
+  color: #5E5E5E;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  margin: 0.25rem 0 0.75rem 0;
+}
+.full-height-panel .slds-p-around_medium .package-size span {
+  color: #1A1A1A;
+}
+.full-height-panel .slds-p-around_medium h3 {
+  color: #1A1A1A;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  margin: 0.75rem 0 0 0;
+  font-family: "Poppins", sans-serif;
+}
+.full-height-panel .slds-p-around_medium .description {
+  color: #5E5E5E;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  margin: 1rem 0 0 0;
+}
+.full-height-panel .slds-p-around_medium .slds-list_dotted {
+  margin: 0;
+  padding: 0 0 0 1rem;
+}
+.full-height-panel .slds-p-around_medium .slds-list_dotted li {
+  color: #5E5E5E;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+
+@media screen and (min-width: 768px) {
+  .full-height-panel {
+    width: 26.25rem;
+  }
+  .full-height-panel .slds-panel__header {
+    padding: 1rem 1.5rem;
+  }
+  .full-height-panel .slds-panel__header .slds-panel__header-title {
+    font-size: 1.25rem;
+    line-height: 2rem;
+  }
+}

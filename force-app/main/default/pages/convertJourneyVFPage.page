@@ -1,0 +1,40 @@
+<apex:page standardController="Lead" standardStylesheets="true" showHeader="false">
+<apex:includeLightning />    
+<div id="convertJourney" />
+<script>
+    window.$A = window.$A || {};
+    window.$A.get = function() {
+        return {
+            setParams: function(){},
+            fire: function(){}
+        };
+    };
+    document.addEventListener('lightning__showtoast', event => {
+        sforce.one.showToast(event.toastAttributes);
+    });
+    window.addEventListener("navigateFromLwc", function(e) {
+        debugger;
+        var value = e.detail.url || e.detail.recordId;
+        if (typeof sforce !== "undefined" && sforce.one) {
+            if (value.startsWith('/one/one.app#')) {
+                sforce.one.navigateToURL(value);
+                return;
+            }
+            if (/^[a-zA-Z0-9]{15,18}$/.test(value)) {
+                sforce.one.navigateToSObject(value);
+                return;
+            }
+        }
+
+        window.top.location.href = value;
+    });
+    $Lightning.use("c:convertJourneyApp", function() {
+        $Lightning.createComponent("c:convertJourney",{
+            recordId : '{!$CurrentPage.parameters.id}'
+        },"convertJourney", 
+        function(cmp) {
+            console.log('Calling the LWC Component');
+        });
+    });
+</script>
+</apex:page>

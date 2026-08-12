@@ -1,0 +1,47 @@
+<template>
+    <div class="outer-container">
+        <lightning-card>
+            <div class="form-container">
+                <h2 class="form-title">Welcome! Please Fill Out Your Details</h2>
+
+                <lightning-input data-name="leadRec" label="First Name" name="FirstName" value={leadRec.FirstName} onchange={handleChange} required></lightning-input>
+                <lightning-input data-name="leadRec" label="Last Name" name="LastName" value={leadRec.LastName} onchange={handleChange} required></lightning-input>
+                <lightning-input data-name="leadRec" type="tel" label="Phone" name="Phone" pattern="[0-9]{10}" message-when-pattern-mismatch="Enter a 10-digit phone number" value={leadRec.Phone} onchange={handleChange} required></lightning-input>
+                <lightning-input data-name="leadRec" type="email" label="Email" name="Email" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" message-when-pattern-mismatch="Enter a valid email address" value={leadRec.Email} onchange={handleChange} required></lightning-input>
+                <lightning-input data-name="leadRec" label="Company" name="Company" value={leadRec.Company} onchange={handleChange} required></lightning-input>
+
+                <lightning-combobox name="Country" label="Country" value={leadRec.Country} placeholder="Select Country" options={countryOptions} onchange={handleCountryChange}> </lightning-combobox>
+                <lightning-combobox name="State" label="State" value={leadRec.State} placeholder="Select State" options={stateOptions} onchange={handleCountryChange}> </lightning-combobox>
+                <lightning-input data-name="leadRec" label="Street" name="Street" value={leadRec.Street} onchange={handleChange}></lightning-input>
+                <lightning-input data-name="leadRec" label="City" name="City" value={leadRec.City} onchange={handleChange}></lightning-input>
+                <lightning-input data-name="leadRec" label="Postal Code" type="text" pattern="[0-9]*" message-when-pattern-mismatch="Only numbers (0–9) are allowed" name="PostalCode" value={leadRec.PostalCode} onchange={handleChange} required></lightning-input>
+
+                <div class="product-section">
+                    <h3>Add Interested Products</h3>
+                    <div class="input-section">
+                        <input type="text" placeholder="Search Product..." oninput={handleInputChange1} value={searchKey} class="search-input" />
+                        <ul if:true={filteredProducts} class="dropdown">
+                            <template for:each={filteredProducts} for:item="product">
+                                <li key={product.Id} data-id={product.Id} onclick={handleSelect}>{product.Name}</li>
+                            </template>
+                        </ul>
+                    </div>
+
+                    <div class="chip-container">
+                        <template for:each={selectedProducts} for:item="product">
+                            <div key={product.Id} class="chip">
+                                {product.Name}
+                                <span class="close-btn" data-id={product.Id} onclick={removeProduct}>×</span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="button-container">
+                    <lightning-button type="submit" label="Submit" variant="brand" class="custom-submit-btn" onclick={saveLeadRecord}>
+                    </lightning-button>
+                </div>
+            </div>
+        </lightning-card>
+    </div>
+</template>

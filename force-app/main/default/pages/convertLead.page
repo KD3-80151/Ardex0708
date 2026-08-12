@@ -1,0 +1,24 @@
+<apex:page standardController="Lead" standardStylesheets="true" showHeader="false">
+    <apex:includeLightning />    
+
+    <!-- Container where the LWC will render -->
+    <div id="convertJourney"></div>
+
+    <script>
+       
+        $Lightning.use("c:convertLeadApp", function() {
+            debugger;
+          
+            $Lightning.createComponent(
+                "c:flowSequenceComponent",
+                {
+                    recordId : "{!Lead.Id}"   
+                },
+                "convertJourney",  
+                function(cmp) {
+                    console.log('LWC loaded inside VF');
+                }
+            );
+        });
+    </script>
+</apex:page>

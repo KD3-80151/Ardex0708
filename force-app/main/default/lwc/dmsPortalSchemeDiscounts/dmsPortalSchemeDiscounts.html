@@ -1,0 +1,36 @@
+<template>
+    <template if:false={isLoading}>
+        <div>
+            <p class="heading">Schemes & Discounts</p>
+            <template if:true={hasSchemes}>
+            <div class="row gap-4">
+                <template for:each={schemes} for:item="scheme">
+                    <div key={scheme.Id} class="col col-12 col-md-4 col-lg-3 cstm-card" style={scheme.randomStyle}>
+                        <p class="card-heading">{scheme.Title__c}</p>
+                        <p class="card-desc">
+                            {scheme.Notes__c}
+                        </p>
+                        <button class="tag-btn">{scheme.Product_Group__c}</button>
+                    </div>
+                </template>
+            </div>
+            </template>
+            <template if:false={hasSchemes}>
+                 <div class="card">
+                    <div class="card-body"> 
+                        <h3 class="card-title" style=" font-weight: bolder;">Schemes & Discounts Not Found</h3>
+                        <p class="card-text">No Schemes & Discounts are available. Please contact support for futher assistance</p>
+                    </div>  
+                </div>
+            </template>
+        </div>
+    </template>
+    <template if:true={isLoading}>
+        <div class="modal fade show d-block add-to-cart" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-dialog-centered justify-content-center" role="document">
+                <span class="loader"></span>
+            </div>
+        </div>
+            <div class="modal-backdrop fade show"></div>
+    </template>
+</template>

@@ -1,0 +1,85 @@
+<template>
+    <lightning-card title="Consumption Entry" >
+        <div class="container">
+            <template for:each={consumptionGroups} for:item="group" for:index="gIndex">
+                <div key={group.id} class="group-card">
+                    <div class="group-header">
+                        
+                        <lightning-input type="text" value={group.name} placeholder="Enter Location."  label = 'Location'
+                                        data-index={gIndex} onchange={handleGroupNameChange}></lightning-input>
+
+                                        <lightning-icon icon-name='utility:add' alternative-text='add' variant='success' size='small' onclick={addGroup} title='add'></lightning-icon>
+                        
+                    </div>
+
+
+                    
+
+                    <div class="table-container">
+                        <table class="consumption-table">
+                            <thead>
+                                <tr>
+                                    <th>Sr. No.</th>
+                                    <th>Scope</th>
+                                    <th>Product</th>
+                                    <th>Consumption</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={group.rows} for:item="row" for:index="rIndex">
+                                    <tr key={row.id}>
+                                        <td>{row.srNo}</td>
+                                        <td>
+                                            <lightning-input type="text" 
+                                                data-gindex={gIndex} data-rindex={rIndex}
+                                                value={row.scope}
+                                                onchange={handleScopeChange}></lightning-input>
+                                        </td>
+                                        <td>
+                                            <lightning-input type="search" 
+                                                placeholder="Search Product"
+                                                value={row.productName}
+                                                data-gindex={gIndex} data-rindex={rIndex}
+                                                onchange={handleProductSearch}></lightning-input>
+                                            <template if:true={row.showDropdown}>
+                                                <ul class="dropdown">
+                                                    <template for:each={row.filteredProducts} for:item="prod">
+                                                        <li key={prod.Id} 
+                                                            data-pid={prod.Id} data-pname={prod.Name}
+                                                            data-gindex={gIndex} data-rindex={rIndex}
+                                                            onclick={selectProduct}>
+                                                            {prod.Name}
+                                                        </li>
+                                                    </template>
+                                                </ul>
+                                            </template>
+                                        </td>
+                                        <td>
+                                            <lightning-input type="number" 
+                                                data-gindex={gIndex} data-rindex={rIndex}
+                                                value={row.consumption}
+                                                onchange={handleConsumptionChange}></lightning-input>
+                                        </td>
+                                        <td>
+
+                                            <lightning-icon icon-name='utility:add' alternative-text='add' variant='success' size='small'  data-gindex={gIndex} onclick={addRow} title='add'></lightning-icon>
+
+
+                                            <lightning-icon icon-name='utility:close' alternative-text='delete' variant='error'  size='small' data-gindex={gIndex} data-rindex={rIndex} title='delete'></lightning-icon>
+                                            
+                        
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </template>
+            <div class="footer">
+                <lightning-button variant="brand" label="Submit" onclick={handleSubmit} size='medium'></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,146 @@
+<template>
+    <div class="mainConatiner">
+
+        <template if:true={selectedCategory}>
+            <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_medium slds-wrap">
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <div class="slds-m-bottom_small">
+                        <lightning-button-icon 
+                            icon-name="utility:back" 
+                            alternative-text="Back" 
+                            size="large"
+                            variant="bare"
+                            onclick={handleBack}>
+                        </lightning-button-icon>
+                    </div>
+                <!-- </div>
+                <div class="slds-col"> -->
+                    <div class="slds-grid slds-grid_vertical-align-center">
+                        <lightning-icon 
+                            icon-name={categoryIcon}
+                            alternative-text={selectedCategory}
+                            size="small"
+                            class="slds-m-right_x-small">
+                        </lightning-icon>
+                        <h2 class="category">{selectedCategory}</h2>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3">   
+                    <lightning-input 
+                        type="search" 
+                        placeholder="Search" 
+                        value={searchTerm}
+                        onchange={handleSearch}
+                        class="searchbar">
+                    </lightning-input>
+                </div>
+            </div>
+            <c-field-visit-table category={selectedCategory} search-term={searchTerm}></c-field-visit-table>
+        </template>
+
+        <template if:false={selectedCategory}>
+            <h1 class="heading slds-m-bottom_medium">Assigned Area</h1>
+            <lightning-map
+                map-markers={mapMarkers}
+                zoom-level="10"
+                center={mapCenter}
+                class="map"
+                list-view="false"
+            ></lightning-map>
+            <h1 class="heading slds-m-vertical_small">Clients Summary</h1>
+             <template if:false={isSalesOrCTSLogged}>                         
+                <div class="slds-grid slds-wrap slds-gutters_x-small">
+                    <div class="slds-col slds-size_6-of-12 slds-medium-size_3-of-12 slds-m-bottom_small">
+                        <div class="summary-card" data-category="Total Opportunities" onclick={handleCardClick}>
+                            Total Opportunities
+                            <div class="card-num slds-m-around_small">{totalProspects}</div>
+                            <a href="javascript:void(0)" class="card-link slds-m-top_small">View More</a>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_6-of-12 slds-medium-size_3-of-12 slds-m-bottom_small">
+                        <div class="summary-card" data-category="Converted Leads" onclick={handleCardClick}>
+                            Accounts
+                            <div class="card-num slds-m-around_small">{existingToBusiness}</div>
+                            <a href="javascript:void(0)" class="card-link slds-m-top_small">View More</a>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_6-of-12 slds-medium-size_3-of-12 slds-m-bottom_small">
+                        <div class="summary-card" data-category="New Leads" onclick={handleCardClick}>
+                            New Leads
+                            <div class="card-num slds-m-around_small">{newToBusiness}</div>
+                            <a href="javascript:void(0)" class="card-link slds-m-top_small">View More</a>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_6-of-12 slds-medium-size_3-of-12 slds-m-bottom_small">
+                        <div class="summary-card" data-category="Lost Opportunities" onclick={handleCardClick}>
+                            Lost Opportunities
+                            <div class="card-num slds-m-around_small">{lostclients}</div>
+                            <a href="javascript:void(0)" class="card-link slds-m-top_small">View More</a>
+                        </div>
+                    </div>
+                    <!-- <div class="slds-col slds-small-size_6-of-12 slds-large-size_3-of-12 slds-m-vertical_small">
+                        <div class="summary-card">
+                            Total Prospects
+                            <div class="card-num slds-m-around_small">{totalProspects}</div>
+                            <a href="javascript:void(0)" class="card-link slds-m-top_small">View More</a>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-small-size_6-of-12 slds-large-size_3-of-12 slds-m-vertical_small">
+                        <div class="summary-card">
+                            Existing To Business
+                            <div class="card-num slds-m-around_small">{existingToBusiness}</div>
+                            <a href="javascript:void(0)" class="card-link slds-m-top_small">View More</a>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-small-size_6-of-12 slds-large-size_3-of-12 slds-m-vertical_small">
+                        <div class="summary-card">  
+                            New To Business
+                            <div class="card-num slds-m-around_small">{newToBusiness}</div>
+                            <a href="javascript:void(0)" class="card-link slds-m-top_small">View More</a>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-small-size_6-of-12 slds-large-size_3-of-12 slds-m-vertical_small">
+                        <div class="summary-card">
+                            Lost Clients
+                            <div class="card-num slds-m-around_small">{lostclients}</div>
+                            <a href="javascript:void(0)" class="card-link slds-m-top_small">View More</a>
+                        </div>
+                    </div> -->
+                </div>
+             </template>
+             <template if:true={isSalesOrCTSLogged}>
+                <div class="slds-grid slds-wrap slds-gutters_x-small">
+                    <div class="slds-col slds-size_6-of-12 slds-medium-size_3-of-12 slds-m-bottom_small">
+                        <div class="summary-card" data-category="Total Cases" onclick={handleCardClick}>
+                            Total Cases
+                            <div class="card-num slds-m-around_small">{totalCases}</div>
+                            <a href="javascript:void(0)" class="card-link slds-m-top_small">View More</a>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_6-of-12 slds-medium-size_3-of-12 slds-m-bottom_small">
+                        <div class="summary-card" data-category="Sampling Cases" onclick={handleCardClick}>
+                            Sampling
+                            <div class="card-num slds-m-around_small">{samplingCases}</div>
+                            <a href="javascript:void(0)" class="card-link slds-m-top_small">View More</a>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_6-of-12 slds-medium-size_3-of-12 slds-m-bottom_small">
+                        <div class="summary-card" data-category="Training Cases" onclick={handleCardClick}>
+                            Training
+                            <div class="card-num slds-m-around_small">{trainingCases}</div>
+                            <a href="javascript:void(0)" class="card-link slds-m-top_small">View More</a>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_6-of-12 slds-medium-size_3-of-12 slds-m-bottom_small">
+                        <div class="summary-card" data-category="Testing Cases" onclick={handleCardClick}>
+                            Testing
+                            <div class="card-num slds-m-around_small">{testingCases}</div>
+                            <a href="javascript:void(0)" class="card-link slds-m-top_small">View More</a>
+                        </div>
+                    </div>
+                    </div>
+             </template>
+        </template>
+    </div>
+</template>

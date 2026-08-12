@@ -1,0 +1,8 @@
+<template>
+    <lightning-input label="Search Accounts" onchange={handleSearch}></lightning-input>
+    <div class="custom-dropdown">
+        <template for:each={filteredAccounts} for:item="acc">
+            <div data-id={acc.Id} key={acc.Id} onclick={handleSelect}>{acc.Name}</div>
+        </template>
+    </div>
+</template>

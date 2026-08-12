@@ -1,0 +1,12 @@
+<template>
+    <div class="container">
+        <lightning-icon icon-name="utility:chevronleft" size="small" class="monthBarIcons" onclick={handlePrevious}></lightning-icon>
+        <template for:each={visibleMonths} for:item="month">
+            <div key={month.key} class={month.class} data-id={month.key} onclick={handleMonthClick}>
+                <div>{month.label}</div>
+                <!-- <div class={month.subClass}>{month.subLabel}</div> -->
+            </div>
+        </template>
+        <lightning-icon icon-name="utility:chevronright" size="small" class="monthBarIcons" onclick={handleNext}></lightning-icon>
+    </div>
+</template>

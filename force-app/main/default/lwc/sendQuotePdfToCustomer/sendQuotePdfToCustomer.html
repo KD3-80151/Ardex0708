@@ -1,0 +1,64 @@
+<template>
+    <div class="slds-p-around_medium slds-is-relative">
+        <template if:true={loading}>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </template>
+
+        <h2 class="slds-text-heading_medium slds-text-align_center slds-m-bottom_medium">
+            Send Quote to Customer
+        </h2>
+
+        <template if:true={hasNoContacts}>
+            <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_warning slds-m-bottom_medium" role="alert">
+                No contact with an email address was found on the related Account.
+            </div>
+        </template>
+
+        <template if:true={hasSingleContact}>
+            <p class="slds-m-bottom_medium">
+                <strong>Sending to:</strong> {singleContactLabel}
+            </p>
+        </template>
+
+        <template if:true={hasMultipleContacts}>
+            <lightning-combobox
+                label="Select Contact"
+                placeholder="Choose a contact"
+                value={selectedContactId}
+                options={contacts}
+                onchange={handleContactChange}
+                class="slds-m-bottom_medium">
+            </lightning-combobox>
+        </template>
+
+        <lightning-input
+            label="Subject"
+            value={subject}
+            onchange={handleSubjectChange}>
+        </lightning-input>
+        <div class="rich-text-fix">
+            <lightning-input-rich-text
+                label="Email Body"
+                value={htmlBody}
+                onchange={handleBodyChange}
+                onfocus={handleBodyFocus}>
+            </lightning-input-rich-text>
+        </div>
+
+        <div class="slds-m-top_medium slds-text-align_right">
+            <lightning-button
+                variant="neutral"
+                label="Back"
+                onclick={handleBack}
+                class="slds-m-right_small">
+            </lightning-button>
+            <lightning-button
+                variant="brand"
+                label="Send Email"
+                onclick={handleSend}
+                disabled={disableSend}>
+            </lightning-button>
+        </div>
+
+    </div>
+</template>

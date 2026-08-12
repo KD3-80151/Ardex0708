@@ -1,0 +1,129 @@
+<apex:page standardController="Quote" extensions="ArdexQuotePDFController" applyHtmlTag="false" docType="html-5.0" showheader="false" renderAs="Pdf" standardStylesheets="true" sidebar="false" >
+    
+    <html>
+        <head>
+            <style>
+                @page {
+                size: A4;
+                margin: 1cm;
+                }
+                body { font-family: Arial, sans-serif; font-size: 9pt; }
+                table { width: 100%; border-collapse: collapse; margin-top: 10px;  page-break-inside: auto; }
+                th, td { border: 1px solid #000; padding: 4px; vertical-align: top; }
+                th { background-color: #f2f2f2; text-align: left; }
+                h3, h4 { margin: 10px 0; }
+                .page-break {
+                page-break-after: always;
+                }
+                .no-break {
+                page-break-inside: avoid;
+                }
+            </style>
+        </head>
+        <body>
+            
+            <div style="text-align: center; margin-bottom: 20px;">
+                <apex:image value="{!URLFOR($Resource.ArdexEnduraLogo)}" height="80px" width="270px"/>
+            </div>
+            
+            <p><b>Date:</b> <apex:outputText value="{0,date,dd MMMM yyyy}">
+                <apex:param value="{!TODAY()}" />
+                </apex:outputText></p>
+            
+            <p>
+                To,<br/>
+                <b>
+                    &nbsp;&nbsp;M/s {!IF(NOT(ISBLANK(Quote.Opportunity.Account.Name)), Quote.Opportunity.Account.Name, 'NA')}<br/>
+                    &nbsp;&nbsp;{!IF(NOT(ISBLANK(Quote.Opportunity.Account.BillingCity)), Quote.Opportunity.Account.BillingCity, 'NA')}
+                </b>
+            </p>
+            
+            <p style="text-align: center;"><u><b>Kind Attention: {!conName}</b></u></p>
+            
+            <p style="text-align: center;"><u><b>Subject: Quotation for ‘ARDEX Product’ manufactured by Ardex Endura (India) Pvt. Ltd. For your requirement at your site</b> </u> </p>
+            
+            <p>Respected Sir,</p>
+            <p style="text-align: center;"> With reference to our product range, we are pleased to propose our best prices detailed as mentioned below of our Tile adhesive.</p>
+            
+            <h4>1) <u>About ARDEX ENDURA:</u></h4>
+            <ul style="font-weight: normal;">
+                <li><b>A company committed to provide end to end solution for tile and stone fixing on varied substrates. Also provide experts advice on fixing and maintenance through a team of technical service engineers.</b></li>
+            </ul>
+            
+            <h4>2) <u>Technical Service provided by ARDEX ENDURA:</u></h4>
+            <ol style="font-weight: normal;">
+                <li>
+                    Our technical service engineer shall visit your premises before you start fixing tiles and advice / guide you or your mason on the care required to be taken while tile fixing to give you higher satisfaction of the use of adhesives and grouts of ARDEX ENDURA.
+                </li>
+                <li>
+                    Our technical service engineers shall also advise you on maintenance of your tile flooring.
+                </li>
+                <li><b>Please note that nothing substitutes a good workmanship and supervision.</b></li>
+            </ol>
+            
+            <h4><u>Pricing Structure:-</u></h4>
+            <table>
+                <tr>
+                    <th style="white-space: nowrap;">Sr. No.</th>
+                    <th>Tile Sizes</th>
+                    <th>Application</th>
+                    <th>Product</th>
+                    <th>Pack Size</th>
+                    <th>Basic Rate / Unit</th>
+                    <th>GST (Extra)</th>
+                </tr>
+                <apex:repeat value="{!wrappedDocLineItems}" var="wrap">
+                    <tr class="no-break">
+                        <td>{!wrap.rowNumber}</td>
+                        <td>need to ask</td>
+                        <td>need to ask</td>
+                        <!-- {!IF(NOT(ISBLANK(wrap.qli.Product2.Family)), wrap.qli.Product2.Family, 'NA')}-->
+                        <td>{!wrap.lineItem.Product__c}</td>
+                        <td>{!wrap.lineItem.Quantity__c}</td>
+                        <td>{!wrap.lineItem.Amount__c}</td>
+                        <td>{!IF(NOT(ISBLANK(wrap.lineItem.Total_GST__c)), wrap.lineItem.Total_GST__c, 'NA')}</td>
+                        
+                    </tr>
+                </apex:repeat>
+            </table>
+            <h4>
+                <b><u> Note – The substrate should be in line, level &amp; Plumb for achieving the desired coverage as per the attached TDS.</u></b>
+            </h4>
+            <h4><b><u>{!termsCond.Name__c}</u></b></h4>
+            <ul style="margin-left: 10px;">
+                <li style="padding-left: 20px;">{!termsCond.t_c1__c}</li>
+                <li style="padding-left: 20px;"><u>{!termsCond.t_c2__c}</u></li>
+                <li style="padding-left: 20px;"><u><i>{!termsCond.t_c3__c}</i></u></li>
+                <li style="padding-left: 20px;">{!termsCond.t_c4__c}</li>
+            </ul>
+            
+            <p><b>Validity:</b> This offer is valid till <b>({!quoteExpirationDate})</b></p>
+            
+            <p><b>Payments:</b> For each consignment, 100% advance in the name of our <b>Authorized Dealer</b> payable at <b>(Location)</b> against a confirmed purchase order with schedule.</p>
+            
+            <p><b>Delivery:</b> We require a lead time of 7-10 working days on confirmed and valid purchase order along with the payment. Supplies will be made direct or through our authorised dealers on a case-to-case basis.</p>
+            
+            <p>Please mention your <b><u>delivery address</u></b> with <b><u>contact person name and telephone number in your purchase order</u></b>.</p>
+            
+            <p>
+                If at any time you have any other queries, you can give me a call at <b>({!ownerPhone})</b>. Also you can email me at 
+                <b>{!ownerEmail}</b><br/>
+                <span>We are confident that you will find our proposal and services attractive and will give us an opportunity to associate ourselves with your valued projects.</span>
+            </p>
+            
+            <p>Thanking you and assuring you of our best services, we remain.</p>
+            
+            <p>Warm Regards,</p>
+            
+            <p><b>For Ardex Endura (India) Pvt. Ltd.</b></p>
+            
+            <p>
+                {!managerName}<br/>
+                {!managerRole}<br/>
+                Mobile No. – {!managerMobile}
+            </p>
+            
+            
+        </body>
+    </html>
+</apex:page>

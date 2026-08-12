@@ -1,0 +1,759 @@
+<template>
+    <template if:true={showErrorMessage}>
+        <div class="slds-p-around_large">
+            <lightning-button icon-name="utility:back" onclick={handleCancel} label="Back" variant="brand"></lightning-button>
+        </div>
+        <template if:true={classificationNotMQL}>
+            <div class="slds-text-heading_medium slds-p-around_large">
+                <p style="color: red;text-align:center;">Lead is not classified as MQL. Please classify the lead as MQL to proceed further.</p>
+            </div>
+        </template>
+        <template if:false={hasProposedDivisionCode}>
+            <div class="slds-text-heading_medium">
+                <p style="color: red;text-align:center;">Proposed Division Code is required to convert lead.</p>
+            </div>
+        </template>
+        <template if:true={isChannelPartnerFieldsMissing}>
+            <div class="slds-text-heading_medium slds-p-around_large">
+                <p style="color: red;text-align:center;">For 'Channel partner' customer type, 'Nature of Business' and 'Principal Suppliers' are required to convert the lead.</p>
+            </div>
+        </template>
+    </template>
+    <template if:false={showErrorMessage}>
+        <template if:true={leadDetails}>
+            <div style="background-color: #ffffff;border-radius: 5px;border:1px solid #bfbfbf;box-shadow: 1px 1px 13px grey;">
+                <div class="slds-page-header__col-details slds-p-around_medium">
+                    <!-- <div style="display: flex; align-items: center;">
+                        <lightning-icon icon-name="custom:custom20" size="medium"></lightning-icon>
+                        <div style="margin-left: 10px; display: flex; flex-direction: column;">
+                            <div>Lead</div>
+                            <div style="font-size: 18px;">Add Opportunity</div>
+                        </div>
+                    </div> -->
+
+                    <ul class="slds-grid slds-wrap slds-p-top_medium">
+                        <template if:true={leadDetails.Contact__c}>
+                            <template if:true={leadDetails.Contact__r.Account}>
+                                <li class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-p-around_small">
+                                    <div class="slds-text-title slds-p-bottom_xx-small">Account Name</div>
+                                    <div class="slds-text-body_regular">
+                                        <span class="link" data-id={leadDetails.Contact__r.Account.Id} onclick={navigateToRecordView}>{leadDetails.Contact__r.Account.Name}</span>
+                                    </div>
+                                </li>
+                            </template>
+                        </template>
+                        <template if:false={leadDetails.Contact__c}>
+                            <li class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-p-around_small">
+                                <div class="slds-text-title slds-p-bottom_xx-small">Lead Name</div>
+                                <div class="slds-text-body_regular">
+                                    <span class="link" data-id={leadDetails.Id} onclick={navigateToRecordView}>{leadDetails.Name}</span>
+                                </div>
+                            </li>
+                        </template>
+                        <template if:true={leadDetails.Owner}>
+                            <li class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-p-around_small">
+                                <div class="slds-text-title slds-p-bottom_xx-small">Owner</div>
+                                <div class="slds-text-body_regular">
+                                    <span class="link" data-id={leadDetails.Owner.Id} onclick={navigateToRecordView}>{leadDetails.Owner.Name}</span>
+                                </div>
+                            </li>
+                        </template>
+                        <template if:true={leadDetails.Id}>
+                            <li class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-p-around_small">
+                                <div class="slds-text-title slds-p-bottom_xx-small">Lead Name</div>
+                                <div class="slds-text-body_regular">
+                                    <span class="link" data-id={leadDetails.Id} onclick={navigateToRecordView}> {leadDetails.LastName}</span>
+                                </div>
+                            </li>
+                        </template>
+                        <template if:false={hasLead}>
+                            <template if:true={leadDetails.Contact__r}>
+                                <li class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-p-around_small">
+                                    <div class="slds-text-title slds-p-bottom_xx-small">Contact Name</div>
+                                    <div class="slds-text-body_regular">
+                                        <span class="link" data-id={leadDetails.Contact__r.Id} onclick={navigateToRecordView}> {leadDetails.Contact__r.LastName}</span>
+                                    </div>
+                                </li>
+                            </template>
+                        </template>
+                        <li class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-p-around_small">
+                            <div class="slds-text-title slds-p-bottom_xx-small">Company</div>
+                            <div class="slds-text-body_regular">
+                                {leadDetails.Company}
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </template>
+
+        <div class="scroll-container">
+            <lightning-input type="search" value={searchOppKey} onchange={handleSearchChange} name="opportunity" class="slds-p-top_small" style="width: 30%;"></lightning-input>
+            <div class="slds-p-top_small">
+                <table class="slds-table slds-table_bordered slds-table_striped slds-show_medium">
+                    <thead>
+                        <tr>
+                            <th scope="col"><div class="slds-truncate" title="Opportunity Name">Opportunity Name</div></th>
+                            <th scope="col"><div class="slds-truncate" title="Type">Type</div></th>
+                            <th scope="col"><div class="slds-truncate" title="Lead Source">Lead Source</div></th>
+                            <th scope="col"><div class="slds-truncate" title="Close Date">Close Date</div></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template if:true={paginatedOppRecs}>
+                            <template for:each={paginatedOppRecs} for:item="opp">
+                                <tr key={opp.Id}>
+                                    <td><span class="link" data-id={opp.Id} onclick={navigateToRecordView}>{opp.Name}</span> </td>
+                                    <td><div class="slds-truncate" title={opp.Type}>{opp.Type}</div></td>
+                                    <td><div class="slds-truncate" title={opp.LeadSource}>{opp.LeadSource}</div></td>
+                                    <td><div class="slds-truncate" title={opp.CloseDate}>{opp.CloseDate}</div></td>
+                                </tr>
+                            </template>
+                        </template>
+                    </tbody>
+                </table>
+                <!-- Mobile Cards -->
+                <template if:true={paginatedOppRecs}>
+                    <div class="slds-hide_medium">
+                        <template for:each={paginatedOppRecs} for:item="opp">
+                            <div key={opp.Id} class="slds-card slds-m-around_small slds-p-around_medium slds-border slds-rounded card-shadow">
+                                <div class="slds-grid slds-wrap slds-grid_vertical-align-start">
+                                    
+                                    <div class="slds-size_1-of-1 slds-p-bottom_small">
+                                        <input type="radio" name="selectedOpp" value={opp.Id} data-name="opportunity" onchange={handleAccountSelection}/>
+                                        <span class="slds-text-title slds-p-left_small">Select this Opportunity</span>
+                                    </div>
+
+                                    <div class="slds-size_1-of-1 slds-p-bottom_xx-small">
+                                        <span class="slds-text-title">Opportunity Name:</span>
+                                        <span class="link slds-p-left_x-small" data-id={opp.Id} onclick={navigateToRecordView}>{opp.Name}</span>
+                                    </div>
+
+                                    <div class="slds-size_1-of-1 slds-p-bottom_xx-small">
+                                        <span class="slds-text-title">Type:</span>
+                                        <span class="slds-p-left_x-small">{opp.Type}</span>
+                                    </div>
+
+                                    <div class="slds-size_1-of-1 slds-p-bottom_xx-small">
+                                        <span class="slds-text-title">Lead Source:</span>
+                                        <span class="slds-p-left_x-small">{opp.LeadSource}</span>
+                                    </div>
+
+                                    <div class="slds-size_1-of-1">
+                                        <span class="slds-text-title">Close Date:</span>
+                                        <span class="slds-p-left_x-small">{opp.CloseDate}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+            <template if:true={hasOppRecords}>
+                <div class="slds-float_right slds-m-bottom_medium">
+                    <c-custom-pagination-comp  list={oppDetails} onpagechanged={jobPaginationCallback}></c-custom-pagination-comp>
+                </div>
+            </template>
+        </div>
+
+        <div class="footer"
+            style="position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 0.75rem 1rem; border-top: 1px solid #dddbda; display: flex; justify-content: flex-end; gap: 0.5rem; margin: 0; z-index: 100;">
+            <lightning-button icon-name="utility:close" onclick={showCloseReminderPopup} label="Cancel" variant="brand" style="margin: 0;"></lightning-button>
+            <!-- <lightning-button icon-name="utility:add" onclick={addOpportunity} disabled={accountSelected} label="Add Opportunity" variant="brand" style="margin: 0;"></lightning-button> -->
+        </div>
+
+        <template if:true={isShowModal}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={hideModalBox}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="inverse" size="small"></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Add Opportunity</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <lightning-input type="text" label="Name" value={oppRec.Name} onchange={handleChangeOpp} required data-name="opp-form" name="Name"></lightning-input>
+                        <lightning-combobox label="Type" value={oppRec.Type} onchange={handleChangeOpp} name="Type" data-name="opp-form" options={typeOptions} required></lightning-combobox>
+                        <lightning-combobox label="Lead Source" value={oppRec.LeadSource} onchange={handleChangeOpp} data-name="opp-form" name="LeadSource" options={leadSourceOptions}></lightning-combobox>
+                        <lightning-input type="date" label="Close Date" value={oppRec.CloseDate} onchange={handleChangeOpp} data-name="opp-form" required name="CloseDate"></lightning-input>
+                        <!-- Sold To -->
+                        <div>
+                            <p class="sub-heading">Sold To</p>
+                            <template if:false={noBillAddr}>
+                                <div class="table-container slds-p-around_small">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Select</th>
+                                                <th>Address</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="select">
+                                                    <lightning-input 
+                                                        type="radio" 
+                                                        name="billing-address" 
+                                                        readonly 
+                                                        checked>
+                                                    </lightning-input>
+                                                </td>
+                                                <td>{formattedBillAddress}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </template>
+                            <template if:true={noBillAddr}>
+                                <p class="not-found">No Billing Address Found</p>
+                            </template>
+                        </div>
+
+                        <hr class="line">
+
+                        <!-- Ship To -->
+                        <div>
+                            <p class="sub-heading">Ship To</p>
+                            <template if:false={noShipAddr}>
+                                <div class="table-container slds-p-around_small">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Select</th>
+                                                <th>Address</th>
+                                                <th>Source</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={formattedShipAddresses} for:item="shipAddress">
+                                                <tr key={shipAddress.Id}>
+                                                    <td class="select">
+                                                        <lightning-input 
+                                                            type="radio" 
+                                                            name="address" 
+                                                            data-id={shipAddress.Id}
+                                                            onchange={handleSelect} 
+                                                            checked={shipAddress.selected}>
+                                                        </lightning-input>
+                                                    </td>
+                                                    <td>{shipAddress.address}</td>
+                                                    <td>{shipAddress.source}</td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </template>
+                            <template if:true={noShipAddr}>
+                                <p class="not-found">No Shipping Address Found</p>
+                            </template>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={hideModalBox}>Cancel</button>
+                        <button class="slds-button slds-button_brand" onclick={saveOppRec} disabled={disableOppModal}>Save</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <template if:true={isShowReminderPopup}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-011" aria-modal="true" aria-describedby="modal-content-id-11" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={hideCloseReminderPopup}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="inverse" size="small"></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="modal-heading-011" class="slds-text-heading_medium slds-hyphenate">Confirmation Message</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-11">
+                        <div class="slds-p-around_large">Are you sure you want to close this page?</div>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button icon-name="utility:close" onclick={hideCloseReminderPopup} label="No" variant="border" class="footer-button"> </lightning-button>
+                        <lightning-button icon-name="utility:check" onclick={handleCancel} label="Yes" variant="brand" class="slds-m-left_small footer-button"> </lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <template if:true={accountSelected}>
+            <template if:true={showAccPopup}>
+                <template if:false={showCreateNewOrg}>
+                    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                        <div class="slds-modal__container custom-modal-width">
+                            <header class="slds-modal__header">
+                                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeAccModal}>
+                                    <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="inverse" size="small"></lightning-icon>
+                                    <span class="slds-assistive-text">Close</span>
+                                </button>
+                                <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Account Selector
+                                </h2>
+                            </header>
+                            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                                <div class="" style="background-color: #f2f2f2;border-radius: 5px;border:1px solid #bfbfbf;">
+                                    <div class="slds-page-header__col-details slds-p-around_medium">
+                                        <div style="display: flex; align-items: center;">
+                                            <lightning-icon icon-name="custom:custom20" size="medium"></lightning-icon>
+                                            <div style="margin-left: 10px; display: flex; flex-direction: column;">
+                                                <template if:true={leadDetails.Contact__c}>
+                                                    <div>Contact</div>
+                                                    <span class="link" data-id={leadDetails.Contact__r.Id} onclick={navigateToRecordView}>{leadDetails.Contact__r.LastName}</span>
+                                                </template>
+                                                <template if:false={leadDetails.Contact__c}>
+                                                    <template if:true={leadDetails.Id}>
+                                                        <div>Lead</div>
+                                                        <span class="link" data-id={leadDetails.Id} onclick={navigateToRecordView}>{leadDetails.LastName}</span>
+                                                    </template>
+                                                </template>
+                                            </div>
+                                        </div>
+                                        <ul class="slds-grid slds-wrap slds-p-top_medium">
+                                        <li class="slds-col slds-size_1-of-1 slds-medium-size_2-of-4 slds-p-around_xx-small">
+                                                <div class="slds-text-title slds-p-bottom_xx-small">Email</div>
+                                                <template if:true={leadDetails.Id}>
+                                                    <template if:true={leadDetails.Email}>
+                                                        <div class="slds-text-body_regular">{leadDetails.Email}</div>
+                                                    </template>
+                                                </template>
+                                                <template if:true={leadDetails.Contact__r}>
+                                                    <template if:true={leadDetails.Contact__r.Email}>
+                                                        <div class="slds-text-body_regular">{leadDetails.Contact__r.Email}</div>
+                                                    </template>
+                                                </template>
+                                            </li>
+
+                                            <li class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-around_xx-small">
+                                                <div class="slds-text-title slds-p-bottom_xx-small">Phone</div>
+                                                <template if:true={leadDetails.Id}>
+                                                    <template if:true={leadDetails.Phone}>
+                                                        <div class="slds-text-body_regular">{leadDetails.Phone}</div>
+                                                    </template>
+                                                </template>
+                                                <template if:true={leadDetails.Contact__r}>
+                                                    <template if:true={leadDetails.Contact__r.Phone}>
+                                                        <div class="slds-text-body_regular">{leadDetails.Contact__r.Phone}</div>
+                                                    </template>
+                                                </template>
+                                            </li>
+
+                                            <li class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-around_xx-small">
+                                                <div class="slds-text-title slds-p-bottom_xx-small">Company</div>
+                                                <div class="slds-text-body_regular">{leadDetails.Company}</div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="slds-p-top_medium slds-show_medium">
+                                    <table class="slds-table slds-table_bordered slds-table_striped">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col"><div class="slds-truncate">Action</div></th>
+                                                <th scope="col"><div class="slds-truncate">Account Name</div></th>
+                                                <th scope="col"><div class="slds-truncate">Account Record Type</div></th>
+                                                <th scope="col"><div class="slds-truncate">Account Type</div></th>
+                                                <th scope="col"><div class="slds-truncate">Division Code</div></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template if:true={accDetails}>
+                                                <template for:each={accDetails} for:item="acc">
+                                                    <tr key={acc.Id}>
+                                                        <td><input type="radio" name="selectedAccount" value={acc.Id} data-name="account" onchange={handleAccountSelection} /></td>
+                                                        <td><span class="link" data-id={acc.Id} onclick={navigateToRecordView}>{acc.Name}</span></td>
+                                                        <td><div class="slds-truncate" title={acc.RecordType.Name}>{acc.RecordType.Name}</div></td>
+                                                        <td><div class="slds-truncate" title={acc.Type}>{acc.Type}</div></td>
+                                                        <td><div class="slds-truncate" title={acc.Division_Code__c}> {acc.Division_Code__c}</div></td>
+                                                    </tr>
+                                                </template>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <!-- Card view for Mobile -->
+                                <div class="slds-hide_medium">
+                                    <template if:true={accDetails}>
+                                        <template for:each={accDetails} for:item="acc">
+                                            <article key={acc.Id} class="custom-card slds-m-top_small">
+                                                <div class="slds-card__body slds-card__body_inner">
+                                                    <lightning-layout multiple-rows="true" vertical-align="start">
+                                                        <lightning-layout-item size="12" class="">
+                                                            <lightning-input type="radio" name="selectedAccount" value={acc.Id}
+                                                                            label="Select this Account"
+                                                                            data-name="account" onchange={handleAccountSelection}>
+                                                            </lightning-input>
+                                                        </lightning-layout-item>
+                                                        <lightning-layout-item size="12" class="slds-text-title_bold">
+                                                            <span>Account Name: </span>
+                                                            <span class="link" data-id={acc.Id} onclick={navigateToRecordView}>
+                                                                {acc.Name}
+                                                            </span>
+                                                        </lightning-layout-item>
+                                                        <lightning-layout-item size="12"><span class="field-label">Record Type:</span> {acc.RecordType.Name}</lightning-layout-item>
+                                                        <lightning-layout-item size="12"><span class="field-label">Account Type:</span> {acc.Type}</lightning-layout-item>
+                                                        <lightning-layout-item size="12"><span class="field-label">Division Code:</span> {acc.Division_Code__c}</lightning-layout-item>
+                                                    </lightning-layout>
+                                                </div>
+                                            </article>
+                                        </template>
+                                    </template>
+                                </div>
+                            </div>
+                            <template if:true={showNoAccRecMsg}>
+                                <div class="noAccs">No matched Accounts found that are Approved - Please continue by creating an Account below.</div>
+                            </template>
+                            <footer class="slds-modal__footer">
+                                <button class="modal-btn slds-button slds-button_neutral" onclick={createNewOrg} disabled={contactExists}>Create New Account</button>
+                                <button class="modal-btn slds-button slds-button_brand" onclick={useSelectedAcc} disabled={disableUseSelectedAcc}>Use Selected Account</button>
+                            </footer>
+                        </div>
+                    </section>
+                    <div class="slds-backdrop slds-backdrop_open"></div>
+                </template>
+                <!-- Create New Org (Account) -->
+                <template if:true={showCreateNewOrg}>
+                    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                        <div class="slds-modal__container custom-modal-width">
+                            <header class="slds-modal__header">
+                                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={showAccSelectorPopUp}>
+                                    <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="inverse" size="small"></lightning-icon>
+                                    <span class="slds-assistive-text">Close</span>
+                                </button>
+                                <h2 id="modal-heading-03" class="slds-text-heading_medium slds-hyphenate">Create New Account</h2>
+                            </header>
+                            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-3">
+                                <ul style="list-style-type: disc; margin-left: 1.5rem; color:red;">
+                                    <li>Since you are creating a new Account, this Lead will now be converted and a new Account record will be created.</li>
+                                    <li>Please fill in all the necessary Account details and submit it for approval.</li>
+                                    <li>Once the Account is approved, you will be able to create a new Opportunity under that Account.</li>
+                                </ul>
+                                <div class="slds-grid slds-gutters slds-wrap">
+                                    <!-- Left Column -->
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                        <lightning-input 
+                                            type="text" 
+                                            label="Account Name" 
+                                            value={accRec.Name} 
+                                            data-name="account-form" 
+                                            onchange={handleChangeAcc} 
+                                            required 
+                                            name="Name">
+                                        </lightning-input>
+
+                                        <lightning-input 
+                                            type="email" 
+                                            label="Email" 
+                                            value={accRec.Email} 
+                                            required 
+                                            data-name="account-form" 
+                                            onchange={handleChangeAcc} 
+                                            name="Email">
+                                        </lightning-input>
+
+                                        <lightning-input 
+                                            type="text" 
+                                            label="First Name" 
+                                            value={accRec.FirstName} 
+                                            required 
+                                            data-name="account-form" 
+                                            onchange={handleChangeAcc} 
+                                            name="FirstName">
+                                        </lightning-input>
+                                    </div>
+
+                                    <!-- Right Column -->
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                        <lightning-combobox 
+                                            label="Account Record Type" 
+                                            value={accRec.RecordTypeId} 
+                                            required 
+                                            data-name="account-form" 
+                                            onchange={handleChangeAcc} 
+                                            name="RecordTypeId" 
+                                            options={accRecordTypeOptions}>
+                                        </lightning-combobox>
+
+                                        <lightning-input 
+                                            type="tel" 
+                                            label="Phone" 
+                                            value={accRec.Phone} 
+                                            required 
+                                            data-name="account-form" 
+                                            onchange={handleChangeAcc} 
+                                            name="Phone">
+                                        </lightning-input>
+
+                                        <lightning-input 
+                                            type="text" 
+                                            label="Last Name" 
+                                            value={accRec.LastName} 
+                                            required 
+                                            data-name="account-form" 
+                                            onchange={handleChangeAcc} 
+                                            name="LastName">
+                                        </lightning-input>
+                                    </div>
+                                </div>
+                            </div>
+                            <footer class="slds-modal__footer">
+                                <button class="slds-button slds-button_neutral" onclick={showAccSelectorPopUp}>Back</button>
+                                <button class="slds-button slds-button_brand" onclick={showProjectSelectorPopUp} disabled={disableCreateNewOrgBtn}>Create New Account</button>
+                            </footer>
+                        </div>
+                    </section>
+                    <div class="slds-backdrop slds-backdrop_open"></div>
+                </template>
+            </template>
+        </template>
+        <template if:true={showProjectPopup}>
+            <template if:false={showCreateNewProject}>
+                <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                    <div class="slds-modal__container custom-modal-width">
+                        <header class="slds-modal__header">
+                            <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeProjectModal}>
+                                <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="inverse" size="small"></lightning-icon>
+                                <span class="slds-assistive-text">Close</span>
+                            </button>
+                            <h2 id="modal-heading-021" class="slds-text-heading_medium slds-hyphenate">Select Project
+                            </h2>
+                        </header>
+                        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-21">
+                            <div class="" style="background-color: #f2f2f2;border-radius: 5px;border:1px solid #bfbfbf;">
+                                <div class="slds-page-header__col-details slds-p-around_medium">
+                                    <div style="display: flex; align-items: center;">
+                                        <lightning-icon icon-name="custom:custom20" size="medium"></lightning-icon>
+                                        <div style="margin-left: 10px; display: flex; flex-direction: column;">
+                                            <template if:true={leadDetails.Contact__c}>
+                                                <div>Contact</div>
+                                                <span class="link" data-id={leadDetails.Contact__r.Id} onclick={navigateToRecordView}>{leadDetails.Contact__r.LastName}</span>
+                                            </template>
+                                            <template if:false={leadDetails.Contact__c}>
+                                                <template if:true={leadDetails.Id}>
+                                                    <div>Lead</div>
+                                                    <span class="link" data-id={leadDetails.Id} onclick={navigateToRecordView}>{leadDetails.LastName}</span>
+                                                </template>
+                                            </template>
+                                        </div>
+                                    </div>
+                                    <ul class="slds-grid slds-wrap slds-p-top_medium">
+                                        <li class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-p-around_xx-small">
+                                            <div class="slds-text-title slds-p-bottom_xx-small">Email</div>
+                                            <template if:true={leadDetails.Id}>
+                                                <template if:true={leadDetails.Email}>
+                                                    <div class="slds-text-body_regular">{leadDetails.Email}</div>
+                                                </template>
+                                            </template>
+                                            <template if:true={leadDetails.Contact__r}>
+                                                <template if:true={leadDetails.Contact__r.Email}>
+                                                    <div class="slds-text-body_regular">{leadDetails.Contact__r.Email}</div>
+                                                </template>
+                                            </template>
+                                        </li>
+                                        <li class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-p-around_xx-small">
+                                            <div class="slds-text-title slds-p-bottom_xx-small">Phone</div>
+                                            <template if:true={leadDetails.Id}>
+                                                <template if:true={leadDetails.Phone}>
+                                                    <div class="slds-text-body_regular">{leadDetails.Phone}</div>
+                                                </template>
+                                            </template>
+                                            <template if:true={leadDetails.Contact__r}>
+                                                <template if:true={leadDetails.Contact__r.Phone}>
+                                                    <div class="slds-text-body_regular">{leadDetails.Contact__r.Phone}</div>
+                                                </template>
+                                            </template>
+                                        </li>
+                                        <li class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-p-around_xx-small">
+                                            <div class="slds-text-title slds-p-bottom_xx-small">Company</div>
+                                            <div class="slds-text-body_regular">{leadDetails.Company}</div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <lightning-input type="search" value={searchedProject} onchange={handleSearchChange} name="project" class="slds-p-top_xx-small" style="width: 30%; margin-left: auto;"></lightning-input>
+                            <table class="slds-table slds-table_bordered slds-table_striped slds-show_medium">
+                                <thead>
+                                    <tr>
+                                        <th scope="col"><div class="slds-truncate">Action</div></th>
+                                        <th scope="col"><div class="slds-truncate">Project Name</div></th>
+                                        <th scope="col"><div class="slds-truncate">Project Type</div></th>
+                                        <th scope="col"><div class="slds-truncate">Project Category</div></th>
+                                        <th scope="col"><div class="slds-truncate">Project Sub Category</div></th>
+                                        <th scope="col"><div class="slds-truncate">Start Date</div></th>
+                                        <th scope="col"><div class="slds-truncate">End Date</div></th>
+                                        <th scope="col"><div class="slds-truncate">Project Cost</div></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template if:true={hasOtherProjects}>
+                                        <template for:each={paginatedOtherProjects} for:item="proj">
+                                            <tr key={proj.Id}>
+                                                <td><input type="radio" name="selectedProject" value={proj.Id} data-name="project" onchange={handleAccountSelection} checked={proj.isChecked}/></td><td>
+                                                    <span class="link" data-id={proj.Id} onclick={navigateToRecordView}>{proj.Name}</span>
+                                                </td>
+                                                
+                                                <td><div class="slds-truncate">{proj.Project_Types__c}</div></td>
+                                                <td><div class="slds-truncate">{proj.Project_Category__c}</div></td>
+                                                <td><div class="slds-truncate">{proj.Project_Sub_Category__c}</div></td>
+                                                <td><div class="slds-truncate">{proj.Project_Construction_Start_Date__c}</div></td>
+                                                <td><div class="slds-truncate">{proj.Project_Construction_End_Date__c}</div></td>
+                                                <td><div class="slds-truncate">{proj.Project_Cost__c}</div></td>
+                                            </tr>
+                                        </template>
+                                    </template>
+                                </tbody>
+                            </table>
+                            <div class="slds-hide_medium">
+                                <template if:true={hasOtherProjects}>
+                                    <template for:each={paginatedOtherProjects} for:item="proj">
+                                        <article key={proj.Id} class="custom-card slds-m-around_small slds-m-bottom_small slds-p-around_small">
+                                            <div class="slds-grid slds-wrap slds-grid_vertical-align-start">
+                                                
+                                                <!-- Radio Button -->
+                                                <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                                            <!-- <lightning-input type="radio" name="selectedProject" value={proj.Id}
+                                                                            label="Select this Project"
+                                                                            data-name="project" onchange={handleAccountSelection} checked={proj.isChecked}>
+                                                            </lightning-input> -->
+                                                    <input type="radio" name="selectedProject" value={proj.Id} data-name="project" onchange={handleAccountSelection} checked={proj.isChecked}/> 
+                                                    Select this Project
+                                                </div>
+                                                
+                                                <!-- Project Name -->
+                                                <div class="slds-col slds-size_1-of-1 slds-text-title_bold">
+                                                    <div class="slds-text-title slds-p-bottom_xx-small">Project Name</div>
+                                                    <span class="link" data-id={proj.Id} onclick={navigateToRecordView}>{proj.Name}</span>
+                                                </div>
+
+                                                <!-- Project Type -->
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-text-title_bold slds-p-bottom_xx-small">Project Type</div>
+                                                    <div class="slds-text-body_regular">{proj.Project_Types__c}</div>
+                                                </div>
+
+                                                <!-- Project Category -->
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-text-title_bold slds-p-bottom_xx-small">Project Category</div>
+                                                    <div class="slds-text-body_regular">{proj.Project_Category__c}</div>
+                                                </div>
+
+                                                <!-- Project Sub Category -->
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-text-title_bold slds-p-bottom_xx-small">Sub Category</div>
+                                                    <div class="slds-text-body_regular">{proj.Project_Sub_Category__c}</div>
+                                                </div>
+
+                                                <!-- Start Date -->
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-text-title_bold slds-p-bottom_xx-small">Start Date</div>
+                                                    <div class="slds-text-body_regular">{proj.Project_Construction_Start_Date__c}</div>
+                                                </div>
+
+                                                <!-- End Date -->
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-text-title_bold slds-p-bottom_xx-small">End Date</div>
+                                                    <div class="slds-text-body_regular">{proj.Project_Construction_End_Date__c}</div>
+                                                </div>
+
+                                                <!-- Project Cost -->
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-text-title_bold slds-p-bottom_xx-small">Project Cost</div>
+                                                    <div class="slds-text-body_regular">{proj.Project_Cost__c}</div>
+                                                </div>
+                                            </div>
+                                        </article>
+                                    </template>
+                                </template>
+                            </div>
+                            <template if:true={hasOtherProjects}>
+                                <div class="slds-float_right slds-m-bottom_medium">
+                                    <c-custom-pagination-comp data-id="modal-pagination" list={finalPaginatedProjects} onpagechanged={jobPaginationCallback1}></c-custom-pagination-comp>
+                                </div>
+                            </template>
+                            <template if:false={hasOtherProjects}>
+                                <div class="noAccs">No Projects found!!!</div>
+                            </template>
+                        </div>
+                        <footer class="slds-modal__footer">
+                            <button class="modal-btn slds-button slds-button_neutral" onclick={createNewProject}>Create New Project</button>
+                            <button class="modal-btn slds-button slds-button_brand" onclick={useSelectedProject} disabled={disableUseSelectedProj}>Use Selected Project</button>
+                        </footer>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+
+            <!-- Create New Project -->
+            <template if:true={showCreateNewProject}>
+                <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                    <div class="slds-modal__container custom-modal-width" style="width: 80vw;">
+                        <header class="slds-modal__header">
+                            <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={hideProjectSelectorPopUp}>
+                                <lightning-icon icon-name="utility:close" alternative-text="close" class="customClose" variant="inverse" size="small"></lightning-icon>
+                                <span class="slds-assistive-text">Close</span>
+                            </button>
+                            <h2 id="modal-heading-033" class="slds-text-heading_medium slds-hyphenate">Create New Project</h2>
+                        </header>
+                        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-33">
+                            <div class="slds-grid slds-gutters slds-wrap">
+                                <div class="slds-col  slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3">
+                                    <lightning-input type="text" label="Project Name" value={projectRec.Name} required data-name="project-form" onchange={handleChangeProject} name="Name"></lightning-input>
+                                    <lightning-input type="date" label="Construction Start Date" value={projectRec.Project_Construction_Start_Date__c}  data-name="project-form" onchange={handleChangeProject} name="Project_Construction_Start_Date__c"></lightning-input>
+                                    <!-- <lightning-input type="number" label="Project Cost" value={projectRec.Project_Cost__c} required data-name="project-form" onchange={handleChangeProject} name="Project_Cost__c"></lightning-input> -->
+                                    <lightning-input type="date" label="Construction End Date" value={projectRec.Project_Construction_End_Date__c}  data-name="project-form" onchange={handleChangeProject} name="Project_Construction_End_Date__c"></lightning-input>
+                                    <lightning-combobox label="Project Type" value={projectRec.Project_Types__c} options={projectTypeOptions}  data-name="project-form" onchange={handleChangeProject} name="Project_Types__c"></lightning-combobox>
+
+                                </div>
+                                
+                                <div class="slds-col  slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3">                                    
+                                    <lightning-combobox label="Project Purpose" value={projectRec.Project_Purpose__c} options={projectPurposeOptions} data-name="project-form" onchange={handleChangeProject} name="Project_Purpose__c" required></lightning-combobox>
+                                    <lightning-combobox label="Project Stage" value={projectRec.Project_Stage__c} options={projectStageOptions} data-name="project-form" onchange={handleChangeProject} name="Project_Stage__c" required={hasprojectStageOptions}></lightning-combobox>
+                                    <lightning-combobox label="Project Sub Status" value={projectRec.Project_Sub_Status__c} options={projectSubStatusOptions} data-name="project-form" onchange={handleChangeProject} name="Project_Sub_Status__c" required={hasprojectSubStatusOptions}></lightning-combobox>
+                                    <lightning-input type="text" label="GST Number" value={projectRec.GST_Number__c} required data-name="project-form" onchange={handleChangeProject} name="GST_Number__c"></lightning-input>
+
+                                </div> 
+                                <div class="slds-col  slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3">
+                                     <lightning-input-address 
+                                    street-label="Street"
+                                    city-label="City"
+                                    province-label="State/Province"
+                                    postal-code-label="Zip/Postal Code"
+                                    country-label="Country"
+                                    country-options={shippingCountryOptions} province-options={shippingStateOptions}
+                                    street={projectRec.Project_Location__Street__s}
+                                    city={projectRec.Project_Location__City__s}
+                                    province={projectRec.Project_Location__StateCode__s}
+                                    postal-code={projectRec.Project_Location__PostalCode__s}
+                                    country={projectRec.Project_Location__CountryCode__s}
+                                    onchange={handleChangeProjectAddress}
+                                    required="true"
+                                    ></lightning-input-address>
+                                    
+                                </div>                                                   
+                            </div>
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-size_1-of-2">
+                                    
+                                </div>
+                                <!-- <div class="slds-col slds-size_1-of-3">
+                                    <lightning-combobox label="Project Category" value={projectRec.Project_Category__c} options={projectCategoryOptions} data-name="project-form" onchange={handleChangeProject} name="Project_Category__c"></lightning-combobox>
+                                    <lightning-combobox label="Project Sub Category" value={projectRec.Project_Sub_Category__c} options={projectSubCategoryOptions} data-name="project-form" onchange={handleChangeProject} name="Project_Sub_Category__c"></lightning-combobox>
+                                </div> -->
+                            </div>
+                        </div>
+                        <footer class="slds-modal__footer">
+                            <button class="slds-button slds-button_neutral" onclick={goBackToProjectCreation}>Back</button>
+                            <button class="slds-button slds-button_brand" onclick={showModalBox} disabled={disableCreateNewProjBtn}>Create New Project</button>
+                        </footer>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+        </template>
+    </template>
+    
+</template>

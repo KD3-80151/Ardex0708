@@ -1,0 +1,71 @@
+.custom-icon-service_resource { 
+    --sds-c-icon-color-background: #414040;
+}
+.custom-icon-new_custom31 { 
+    --sds-c-icon-color-background: #414040;
+}
+.sub-heading {
+    padding: 0.5rem;
+    font-size: 15px;
+    font-weight: 400;
+}
+.not-found {
+    padding: 0.5rem;
+    font-size: 15px;
+    font-weight: 500;
+    color: red;
+}
+.table-container {
+    overflow-x: auto;
+    margin-top:1rem;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 5px;
+    overflow: hidden;
+}
+th, td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #111010;
+    
+}
+th {
+    background: #565656;
+    color: white;
+    font-weight: 800;
+}
+.table-container table tr th,
+.table-container table tr td {
+    padding: 0.5rem;
+    border: 1px solid #747474;
+}
+.table-container table tr .select {
+    text-align: center;
+}
+.table-container table tr {
+    font-size: 15px;
+}
+
+.spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.75);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.loading-text {
+    margin-top: 1rem;
+    font-size: 1rem;
+    color: #0176d3;
+    font-weight: 500;
+}

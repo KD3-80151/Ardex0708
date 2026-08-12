@@ -1,0 +1,55 @@
+table {
+  border-collapse: collapse;
+  width: 100%;
+  border: 2px solid #0073C2;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+thead {
+  background-color: #0073C2;
+  color: white;
+}
+
+thead th {
+  padding: 8px 12px;
+  border-right: 1px solid rgba(255,255,255,0.4);
+  text-align: left;
+}
+
+thead th:last-child {
+  border-right: none;
+}
+
+tbody td {
+  padding: 8px 12px;
+}
+
+tbody tr {
+  border-bottom: 1px solid #ddd;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+.creatrevisit{
+  background-color: green;
+  color: white;
+  margin-bottom: 8px;
+}
+.createTask{
+  background-color: rgb(153, 95, 207);
+  color: white;
+  padding:0px 5px;
+
+}
+.logActivity{
+background-color: rgb(42, 172, 128);
+color: white;
+padding: 0px 5px;
+}

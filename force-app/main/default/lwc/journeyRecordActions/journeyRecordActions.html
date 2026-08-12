@@ -1,0 +1,40 @@
+<template>
+    <!-- <lightning-card>
+        <div class="slds-p-around_medium slds-align_absolute-center">
+            <button class="custom-button green" onclick={handleViewRelated}>View Related Leads</button>
+            <button class="custom-button teal slds-m-left_small" onclick={handleAddJourney}>Add Lead</button>
+            <button class="custom-button gray slds-m-left_small" disabled>Reopen Lead</button>
+        </div>
+    </lightning-card>
+
+    <template if:true={showModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal-position">
+            <div class="slds-modal__container custom-modal">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-modal__close" title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+                    </button>
+                     <h2 class="slds-text-heading_medium">
+                        <template if:true={isAddMode}>Lead Details</template>
+                        <template if:true={isViewMode}><span style="font-weight: bold;">Lead Details</span></template>
+                    </h2>
+                </header>
+
+               <div class="slds-modal__content slds-p-around_medium">
+                    <template if:true={loadJourneyComponent}>
+                        <div style="margin-top:-15px;">
+                        <template if:true={isAddMode}>
+                            <c-journey-lead-component record-id={recordId} onclose={closeModal}></c-journey-lead-component>
+                        </template>
+                        </div>
+                        <template if:true={isViewMode}>
+                            <c-journey-lead-table record-id={recordId} onclose={closeModal} style="margin-top:-35px;"></c-journey-lead-table>
+                        </template>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template> -->
+</template>

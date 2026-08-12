@@ -1,0 +1,51 @@
+<template>
+    <div class="slds-card">
+        <template if:true={financeApproved}>
+            <p class="heading">Ship To</p>
+            <hr class="line">
+            <template if:false={noShipAddr}>
+                <div class="table-container slds-p-around_small">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Select</th>
+                                <th>Address</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- <tr>
+                                <td class="select"><lightning-input type="radio" name="address" disabled checked></lightning-input></td>
+                                <td>{accAdress}</td>
+                            </tr> -->
+                            <template for:each={shipAddresses} for:item="shipAddress">
+                                <tr key={shipAddress.Id}>
+                                    <td class="select">
+                                        <lightning-input 
+                                            type="radio" 
+                                            name="address" 
+                                            data-id={shipAddress.Id}
+                                            onchange={handleSelect} 
+                                            checked={shipAddress.selected}>
+                                        </lightning-input>
+                                    </td>
+                                    <td>{shipAddress.address}</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+            <template if:true={noShipAddr}>
+                <p class="not-found">No Shipping Address Found</p>
+            </template>
+            <hr class="line">
+            <div class="footer">
+                <button class="slds-button slds-button_outline-brand slds-m-horizontal_x-small slds-m-bottom_x-small" onclick={handleCancel}>Cancel</button>
+                <button class="slds-button slds-button_brand slds-m-horizontal_x-small slds-m-bottom_x-small" onclick={handleNext} disabled={isNextDisabled}>Next</button>"
+            </div>
+        </template>
+        <template if:false={financeApproved}>
+            <div class="slds-align_absolute-center" style="font-size: 1.5rem; font-weight: 600; color: red; padding: 2rem; height: 100px;">Initiate account approval process, once approved you can proceed.</div>
+        </template>
+    </div>
+</template>

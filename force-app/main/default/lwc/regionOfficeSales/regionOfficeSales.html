@@ -1,0 +1,90 @@
+<template>
+    <div class="ros-container">
+        <div class="ros-kpi-row">
+            <template for:each={summaryCards} for:item="card">
+                <div key={card.key} class={card.cls}>
+                    <div class="ros-kpi-icon"><lightning-icon icon-name={card.icon} size="small" variant="inverse"></lightning-icon></div>
+                    <div class="ros-kpi-text">
+                        <span class="ros-kpi-value">{card.value}</span>
+                        <span class="ros-kpi-label">{card.label}</span>
+                        <span class="ros-kpi-hint">{card.hint}</span>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <div class="slds-grid slds-gutters slds-wrap pwm-filters">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 pwm-filter-field">
+                <label class="pwm-flabel pwm-flabel-a"><lightning-icon icon-name="utility:date_input" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Fiscal Year</span></label>
+                <lightning-combobox variant="label-hidden" value={selectedFiscalYearId} options={fyOptions} onchange={handleFyChange}></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 pwm-filter-field">
+                <label class="pwm-flabel pwm-flabel-b"><lightning-icon icon-name="utility:event" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Month</span></label>
+                <lightning-combobox variant="label-hidden" value={selectedMonth} options={monthOptions} onchange={handleMonthChange}></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 pwm-filter-field">
+                <label class="pwm-flabel pwm-flabel-c"><lightning-icon icon-name="utility:merge_field" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Business Unit</span></label>
+                <lightning-combobox variant="label-hidden" value={selectedBusinessUnit} options={buOptions} onchange={handleBuChange} placeholder="All Business Units"></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 pwm-filter-actions">
+                <button class="pwm-clear-btn" onclick={handleClear}><lightning-icon icon-name="utility:close" size="xx-small" class="pwm-btn-icon"></lightning-icon><span>Clear</span></button>
+                <lightning-button-icon icon-name="utility:refresh" variant="border-filled" alternative-text="Refresh" title="Refresh" onclick={handleRefresh} disabled={isLoading} class="ros-refresh"></lightning-button-icon>
+                <lightning-button label={exportLabel} icon-name="utility:download" onclick={handleExport} disabled={disableExport} class="ros-export-btn" title="Export all rows for current filters to Excel"></lightning-button>
+            </div>
+        </div>
+
+        <template if:true={isLoading}><div class="ros-spinner"><lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner></div></template>
+        <template if:true={errorMessage}><div class="slds-p-around_medium"><div class="slds-notify slds-notify_alert slds-alert_error" role="alert"><lightning-icon icon-name="utility:error" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon><span>{errorMessage}</span></div></div></template>
+
+        <template if:true={hasRows}>
+            <div class="ros-table-scroll">
+                <table class="ros-table">
+                    <thead>
+                        <tr class="ros-title-row">
+                            <th class="ros-fixed-group" colspan="3" scope="colgroup">{headerTitle}</th>
+                            <th class="ros-total-group" colspan="2" scope="colgroup">Total</th>
+                            <template for:each={divisionColumns} for:item="div">
+                                <th key={div.code} class={div.groupClass} colspan="2" scope="colgroup">{div.label}</th>
+                            </template>
+                        </tr>
+                        <tr class="ros-subhead-row">
+                            <th class="ros-sticky ros-col-region"><div class="ros-th"><span class="ros-l">Region</span></div></th>
+                            <th class="ros-sticky ros-col-office"><div class="ros-th"><span class="ros-l">Branch</span></div></th>
+                            <th class="ros-sticky ros-col-city"><div class="ros-th"><span class="ros-l">City</span></div></th>
+                            <template for:each={totalSubHeaders} for:item="sub">
+                                <th key={sub.key} class="ros-num-head"><div class="ros-th-sub ros-sub-total"><span class="ros-l">{sub.label}</span></div></th>
+                            </template>
+                            <template for:each={divisionColumns} for:item="div">
+                                <template for:each={div.subHeaders} for:item="sub">
+                                    <th key={sub.key} class="ros-num-head"><div class={div.subClass}><span class="ros-l">{sub.label}</span></div></th>
+                                </template>
+                            </template>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rows} for:item="row">
+                            <tr key={row.key} class={row.rowCls}>
+                                <td class="ros-sticky ros-col-region ros-region">{row.region}</td>
+                                <td class="ros-sticky ros-col-office">{row.salesOffice}</td>
+                                <td class="ros-sticky ros-col-city">{row.city}</td>
+                                <template for:each={row.flatCells} for:item="cell">
+                                    <td key={cell.key} class={cell.cls}>{cell.value}</td>
+                                </template>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+
+        <template if:true={showEmpty}>
+            <div class="ros-empty slds-p-around_xx-large slds-align_absolute-center">
+                <div class="slds-text-align_center">
+                    <lightning-icon icon-name="utility:world" size="large" class="slds-m-bottom_small"></lightning-icon>
+                    <p class="slds-text-heading_small">No sales for {selectedMonth} · {fyName}</p>
+                    <p class="slds-text-body_small">Try a different Fiscal Year or Month.</p>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

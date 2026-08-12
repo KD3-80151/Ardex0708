@@ -1,0 +1,176 @@
+<template>
+    <template if:false={isLoading}>
+        <div class="d-flex justify-content-between mb-2">
+            <p class="heading">Tickets</p>
+            <button class="cstm-btn" onclick={handleRaiseTicket}> RAISE A TICKET</button>
+        </div>
+
+        <div class="d-none d-lg-block table-container">
+            <table>
+                <template if:true={hasData}>
+                    <thead>
+                        <tr class="custom-header">
+                            <th>#</th>
+                            <th>Ticket ID</th>
+                            <th>Subject</th>
+                            <th>Product Description</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={paginatedData} for:item="caseItem">
+                            <tr key={caseItem.Id}>
+                                <td>{caseItem.serial}</td>
+                                <td>{caseItem.CaseNumber}</td>
+                                <td>{caseItem.Subject}</td>
+                                <td>{caseItem.Description}</td>
+                                <td>
+                                    <span class={caseItem.statusClass}>{caseItem.Status}</span>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </template>
+            </table>
+            <template if:false={hasData}>
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title" style=" font-weight: bolder;">Tickets Not Found</h3>
+                        <p class="card-text">NO Tickets are available. Please contact support for futher assistance</p>
+                    </div>
+                </div>
+            </template>
+        </div>
+        <div class="d-block d-lg-none">
+        <template if:true={hasData}>
+            <template for:each={paginatedData} for:item="caseItem">
+                <div class="pymnt-card" key={caseItem.Id}>
+                    <p class="d-flex"><span>Ticket Id: &nbsp;</span><span class="value">{caseItem.CaseNumber}</span></p>
+                    <p class="d-flex"><span>Subject: &nbsp;</span><span class="value">{caseItem.Subject}</span></p>
+                    <p class="d-flex"><span>Product Description: &nbsp;</span><span class="value">{caseItem.Description}</span></p>
+                    <p class="d-flex"><span>Status: &nbsp;</span><span class="value"><span class={caseItem.statusClass}>{caseItem.Status}</span></span></p>
+                </div>
+            </template>
+        </template>
+ 
+        <template if:false={hasData}>
+            <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title" style=" font-weight: bolder;">Tickets Not Found</h3>
+                        <p class="card-text">NO Tickets are available. Please contact support for futher assistance</p>
+                    </div>
+                </div>
+        </template> 
+        </div>
+        
+        <template if:true={hasData}>
+        <c-custom-dms-pagination class="slds-p-around_medium slds-float_right" list={cases} onpagechange={handlePagination}></c-custom-dms-pagination>
+        </template>
+        
+
+        <template if:true={showForm}>
+            <div class="modal fade show d-block" tabindex="-1" role="dialog">
+                <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+                    <div class="modal-content rounded-4 shadow-sm">
+                        
+                        <!-- Modal Header -->
+                        <div class="modal-header bg-primary text-white rounded-top-4">
+                            <p class="modal-title w-100 text-center fw-bold">RAISE A TICKET</p>
+                        </div>
+                        <!-- Modal Body -->
+                        <div class="modal-body">
+                            <!-- Case Type -->
+                            <div class="mb-3">
+                                <label for="caseType" class="form-label">Case Type
+                                    <span style="color:red;font-weight:500;">*</span>
+                                </label>
+                                    <!-- <select id="caseType" class="form-select" data-id="CaseType" onchange={handleCaseTypeChange}>
+                                        <option value="">--SELECT--</option>
+                                        <option value="General">General</option>
+                                        <option value="Order Related">Order Related</option>
+                                    </select> -->
+                                    <select id="caseType" class="form-select" data-id="Case_Type__c" onchange={handleCaseTypeChange}>
+                                        <option value="">--SELECT--</option>
+                                        <template for:each={caseTypeOptions} for:item="option">
+                                        <option key={option.value} value={option.value}>{option.label}</option>
+                                        </template>
+                                    </select>
+                            </div>
+                            <!-- Order Selection -->
+                            <template if:true={isOrderRelated}>
+                            <div class="mb-3">
+                                <!-- <label for="orderSearch" class="form-label">Order ID<span style="color:red;font-weight:500;">*</span></label>
+                                <select id="orderSearch" class="form-select" data-id="Order__c" onchange={handleChange}>
+                                    <option value="">--SELECT--</option>
+                                    <template for:each={orderOptions} for:item="option">
+                                        <option value={option.value} key={option.value}>{option.label}</option>
+                                    </template>
+                                </select> -->
+                                <label for="orderSearch" class="form-label">Order ID<span style="color:red;font-weight:500;">*</span></label>
+                                    <input type="text" class="form-control"  id="orderSearch"  placeholder="Search Order" value={orderSearchTerm} oninput={handleOrderInput} /> 
+                                    <template if:true={filteredOrders}>
+                                    <ul class="list-group position-absolute z-3 ">
+                                        <template for:each={filteredOrders} for:item="order">
+                                            <li key={order.Id} class="list-group-item list-group-item-action"
+                                                onclick={handleOrderSelect}
+                                                data-id={order.Id}
+                                                data-name={order.OrderNumber}>
+                                                {order.OrderNumber}
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </template> 
+                            </div>
+                            </template>
+                            <!-- Subject -->
+                            <template if:true={showSubjectDesc}>  
+                            <div class="mb-3">
+                                <label for="subjectInput" class="form-label">Subject<span style="color:red;font-weight:500;">*</span></label>
+                                <input
+                                    type="text"
+                                    id="subjectInput"
+                                    class="form-control"
+                                    data-id="Subject"
+                                    oninput={handleChange}
+                                />
+                            </div>
+                            <!-- Description -->
+                            <div class="mb-3">
+                                <label for="descriptionTextarea" class="form-label">Description<span style="color:red;font-weight:500;">*</span></label>
+                                <textarea
+                                    id="descriptionTextarea"
+                                    class="form-control"
+                                    rows="4"
+                                    data-id="Description"
+                                    oninput={handleChange}>
+                                </textarea>
+                            </div>
+                            </template>
+                        </div>
+                        <hr>
+                        <!-- Modal Footer -->
+                        <div class="modal-footer d-flex justify-content-center border-0">
+                            <button type="button" class="btn cstm-modal-cncl-btn me-2" onclick={handleCloseModal}>
+                                CANCEL
+                            </button>
+                            <button type="button" class="btn cstm-modal-sbmt-btn" onclick={handleSubmit} disabled={isSubmitDisabled}>
+                                SUBMIT
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Backdrop -->
+            <div class="modal-backdrop fade show"></div>
+        </template>
+
+    </template>
+    <template if:true={isLoading}>
+        <div class="modal fade show d-block add-to-cart" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-dialog-centered justify-content-center" role="document">
+                <span class="loader"></span>
+            </div>
+        </div>
+            <div class="modal-backdrop fade show"></div>
+    </template>
+</template>

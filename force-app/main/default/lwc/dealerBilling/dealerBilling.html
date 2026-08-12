@@ -1,0 +1,143 @@
+<template>
+    <div class="dlr-container">
+        <div class="dlr-kpi-row">
+            <template for:each={summaryCards} for:item="card">
+                <div key={card.key} class={card.cls}>
+                    <div class="dlr-kpi-icon"><lightning-icon icon-name={card.icon} size="small" variant="inverse"></lightning-icon></div>
+                    <div class="dlr-kpi-text">
+                        <span class="dlr-kpi-value">{card.value}</span>
+                        <span class="dlr-kpi-label">{card.label}</span>
+                        <span class="dlr-kpi-hint">{card.hint}</span>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <div class="dlr-filters">
+            <div class="dlr-filter-fields">
+                <div class="pwm-filter-field dlr-ff">
+                    <label class="pwm-flabel pwm-flabel-a"><lightning-icon icon-name="utility:event" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Year</span></label>
+                    <lightning-combobox variant="label-hidden" value={selectedYear} options={yearOptions} onchange={handleYearChange}></lightning-combobox>
+                </div>
+                <div class="pwm-filter-field dlr-ff">
+                    <label class="pwm-flabel pwm-flabel-c"><lightning-icon icon-name="utility:number_input" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Cust. Code</span></label>
+                    <lightning-input type="search" variant="label-hidden" placeholder="SAP code…" value={codeInput} onchange={handleCodeInput} oncommit={handleSearch}></lightning-input>
+                </div>
+                <div class="pwm-filter-field dlr-ff">
+                    <label class="pwm-flabel pwm-flabel-d"><lightning-icon icon-name="utility:search" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Dealer Name</span></label>
+                    <lightning-input type="search" variant="label-hidden" placeholder="Dealer name…" value={nameInput} onchange={handleNameInput} oncommit={handleSearch}></lightning-input>
+                </div>
+                <div class="pwm-filter-field dlr-ff dlr-dd">
+                    <label class="pwm-flabel pwm-flabel-sp"><lightning-icon icon-name="utility:user" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>SG Name</span></label>
+                    <button type="button" class={spBtnClass} onclick={toggleSp}>
+                        <span class="dlr-dd-btn-label">{spButtonLabel}</span>
+                        <lightning-icon icon-name="utility:chevrondown" size="xx-small" class="dlr-dd-caret"></lightning-icon>
+                    </button>
+                    <template if:true={spOpen}>
+                        <div class="dlr-dd-panel" onclick={stopDd}>
+                            <div class="dlr-dd-search"><lightning-input type="search" variant="label-hidden" placeholder="Search salesperson…" value={spQuery} onchange={handleSpSearch} oninput={handleSpSearch}></lightning-input></div>
+                            <ul class="dlr-dd-list">
+                                <li class="dlr-dd-item dlr-dd-item-all" onclick={clearSp}>All Salespersons</li>
+                                <template for:each={filteredSpOptions} for:item="opt">
+                                    <li key={opt.value} class={opt.itemClass} data-value={opt.value} onclick={selectSp}>{opt.label}</li>
+                                </template>
+                                <template if:true={spEmpty}><li class="dlr-dd-empty">No matches</li></template>
+                            </ul>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            <div class="pwm-filter-actions dlr-filter-actions">
+                <button class="pwm-search-btn" onclick={handleSearch}><lightning-icon icon-name="utility:search" size="xx-small" variant="inverse" class="pwm-btn-icon"></lightning-icon><span>Search</span></button>
+                <button class="pwm-clear-btn" onclick={handleClear}><lightning-icon icon-name="utility:close" size="xx-small" class="pwm-btn-icon"></lightning-icon><span>Clear</span></button>
+                <button class="dlr-export-btn" onclick={handleExport} disabled={disableExport} title="Export all rows to Excel"><lightning-icon icon-name="utility:download" size="xx-small" variant="inverse" class="pwm-btn-icon"></lightning-icon><span>{exportLabel}</span></button>
+                <lightning-button-icon icon-name="utility:refresh" variant="border-filled" alternative-text="Refresh" title="Refresh" onclick={handleRefresh} disabled={isLoading} class="dlr-refresh"></lightning-button-icon>
+            </div>
+        </div>
+
+        <template if:true={isLoading}><div class="dlr-spinner"><lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner></div></template>
+        <template if:true={errorMessage}><div class="slds-p-around_medium"><div class="slds-notify slds-notify_alert slds-alert_error" role="alert"><lightning-icon icon-name="utility:error" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon><span>{errorMessage}</span></div></div></template>
+
+        <template if:true={hasRows}>
+            <div class="dlr-table-scroll">
+                <table class="dlr-table">
+                    <thead>
+                        <tr class="dlr-title-row">
+                            <th class="dlr-id-group" colspan="9" scope="colgroup">New Dealer (05+08) Billed</th>
+                            <th class="dlr-mon-group" colspan={monthGroupColspan} scope="colgroup">Monthly Billed</th>
+                        </tr>
+                        <tr class="dlr-subhead-row">
+                            <th class="dlr-sticky dlr-col-sno"><div class="dlr-th"><span class="dlr-l">S.No.</span></div></th>
+                            <th class="dlr-sticky dlr-col-code"><div class="dlr-th"><span class="dlr-l">Cust. Code</span></div></th>
+                            <th><div class="dlr-th"><span class="dlr-l">Dealers Name</span></div></th>
+                            <th><div class="dlr-th"><span class="dlr-l">City</span></div></th>
+                            <th><div class="dlr-th"><span class="dlr-l">SG Code</span></div></th>
+                            <th><div class="dlr-th"><span class="dlr-l">SG Name</span></div></th>
+                            <th><div class="dlr-th"><span class="dlr-l">Branch</span></div></th>
+                            <th><div class="dlr-th"><span class="dlr-l">Regions</span></div></th>
+                            <th><div class="dlr-th"><span class="dlr-l">Dealer Created Date</span></div></th>
+                            <template for:each={monthColumns} for:item="mc">
+                                <th key={mc.key} class="dlr-num-head"><div class="dlr-th dlr-th-center"><span class="dlr-l">{mc.label}</span></div></th>
+                            </template>
+                            <th class="dlr-total-head"><div class="dlr-th dlr-th-center"><span class="dlr-l">TOTAL</span></div></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rows} for:item="row">
+                            <tr key={row.key} class="dlr-body-row">
+                                <td class="dlr-sticky dlr-col-sno">{row.serial}</td>
+                                <td class="dlr-sticky dlr-col-code">{row.custCode}</td>
+                                <td class="dlr-name">{row.dealerName}</td>
+                                <td>{row.city}</td>
+                                <td>{row.sgCode}</td>
+                                <td>{row.salesGroupName}</td>
+                                <td class="dlr-branch">{row.branch}</td>
+                                <td>{row.region}</td>
+                                <td>{row.dealerCreatedDate}</td>
+                                <template for:each={row.monthCells} for:item="mc">
+                                    <td key={mc.key} class={mc.cls}>{mc.value}</td>
+                                </template>
+                                <td class="dlr-total">{row.total}</td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+
+            <template if:true={showPagination}>
+                <div class="pwm-pagination">
+                    <div class="pwm-page-info">{pageInfo}</div>
+                    <div class="pwm-page-controls">
+                        <div class="pwm-page-size"><span class="pwm-rows-label">Rows</span>
+                            <lightning-combobox variant="label-hidden" label="Rows per page" value={pageSize} options={pageSizeOptions} onchange={handlePageSizeChange} dropdown-alignment="auto" class="pwm-rows-combo"></lightning-combobox>
+                        </div>
+                        <div class="pwm-pager">
+                            <button class="pwm-nav-btn" onclick={goFirst} disabled={disablePrev} title="First">«</button>
+                            <button class="pwm-nav-btn" onclick={goPrev} disabled={disablePrev} title="Previous">‹</button>
+                            <template for:each={pageWindow} for:item="pg">
+                                <template if:true={pg.isGap}><span key={pg.key} class="pwm-page-gap">…</span></template>
+                                <template if:false={pg.isGap}><button key={pg.key} class={pg.btnClass} data-page={pg.number} onclick={handlePageClick}>{pg.number}</button></template>
+                            </template>
+                            <button class="pwm-nav-btn" onclick={goNext} disabled={disableNext} title="Next">›</button>
+                            <button class="pwm-nav-btn" onclick={goLast} disabled={disableNext} title="Last">»</button>
+                        </div>
+                        <div class="pwm-goto"><span class="pwm-goto-label">Go to</span>
+                            <lightning-input type="number" variant="label-hidden" min="1" max={totalPages} value={goToValue} placeholder="#" class="pwm-goto-input" onchange={handleGoToInput} oncommit={handleGoToCommit}></lightning-input>
+                            <button class="pwm-nav-btn pwm-goto-btn" onclick={handleGoToCommit}>Go</button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </template>
+
+        <template if:true={showEmpty}>
+            <div class="dlr-empty slds-p-around_xx-large slds-align_absolute-center">
+                <div class="slds-text-align_center">
+                    <lightning-icon icon-name="utility:company" size="large" class="slds-m-bottom_small"></lightning-icon>
+                    <p class="slds-text-heading_small">No dealer billing for {selectedYear}</p>
+                    <p class="slds-text-body_small">Try a different Year or clear the filters.</p>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,48 @@
+<apex:page controller="UpdateCaseStatatusOnApproval" action="{!updateCaseStatus}">
+
+    <style>
+        .page-center {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .status-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;   
+            font-weight: bold;
+            color: #ffffff;   
+        }
+
+        .accepted {
+            background-color: #4CAF50; 
+        }
+
+        .rejected {
+            background-color: #E53935; 
+        }
+    </style>
+
+    <div class="page-center">
+        <apex:outputPanel id="mainPanel">
+
+            <!-- Accepted -->
+            <apex:outputPanel rendered="{!Status='Accepted'}">
+                <div class="status-circle accepted">✓</div>
+            </apex:outputPanel>
+
+            <!-- Rejected -->
+            <apex:outputPanel rendered="{!Status='Rejected'}">
+                <div class="status-circle rejected">✓</div>
+            </apex:outputPanel>
+
+        </apex:outputPanel>
+    </div>
+
+</apex:page>

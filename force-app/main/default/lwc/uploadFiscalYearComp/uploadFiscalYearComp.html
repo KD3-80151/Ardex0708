@@ -1,0 +1,116 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading" size="medium" variant="brand"></lightning-spinner>
+    </template>
+    <template if:false={isLoading}>
+        <div class="page-wrapper">
+            <div class="slds-align_absolute-center text">Upload Fiscal Years</div>
+            <div class="buttons-div slds-align_absolute-center">
+                
+                <button class="buttons" onclick={handleTemplateDownload}><lightning-icon icon-name="utility:download" size="x-small" class="icon"></lightning-icon>Download Template</button>
+                <button class="buttons" onclick={handleFiscalYearUpload}>Upload Fiscal Years</button>
+            </div>
+            <div class="slds-m-bottom_medium">
+                <div class="slds-text-heading_small slds-m-bottom_x-small">
+                     <strong style="color: rgb(75, 113, 236);">Instructions:</strong>
+                </div>
+                <ul class="slds-list_dotted slds-m-left_medium">
+                    <li>All fields are mandatory. Please fill in every column for each row.</li>
+                    <li>Date format must be <strong>DD-MM-YYYY</strong> (Example: <strong>28-05-2027</strong>).</li>
+                    <li>End Date must be greater than or equal to Start Date.</li>
+                    <li>No duplicate Monthly Targets are allowed under the same Fiscal Year.</li>
+                    <li>
+                        For the same Fiscal Year, the combination of
+                        <strong> User + Month + Division Code</strong> must be unique.
+                    </li>
+                </ul>
+            </div>
+            <input class="upload" type="file" accept=".csv,text/csv" onchange={handleFileUpload} style="display: none;"/>
+            <template if:true={showheaderErrors}>
+                <div class="error-summary">
+                <strong>Header Errors:</strong> {headerErrorMessage}
+                </div>
+                <p class="error-note">
+                    **Please download and use the correct template format.**
+                </p>
+            </template>
+            <template if:true={showRowsErrors}>
+                <div class="error-summary">
+                    <strong>Rows with Errors:</strong> {dataRowsErrorMessage}
+                </div>
+                <p class="error-note">
+                    **Please resolve the errors in these rows before proceeding.**
+                </p>
+            </template>
+            <template if:true={canShowErrorTable}>
+                <template if:true={hasErrorColumn}>
+                    <div class="table-scroll-x">
+                        <table class="has-error-col">
+                            <thead>
+                                <tr>
+                                    <template for:each={headersToDisplay} for:item="column">
+                                        <th key={column}>{column}</th>
+                                    </template>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template if:true={canShowErrorTable}>
+                                    <template for:each={paginatedRowsToDisplay} for:item="data">
+                                        <tr key={data}>
+                                            <template for:each={data} for:item="column">
+                                                <td key={column}>{column}</td>
+                                            </template>
+                                        </tr>
+                                    </template>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+
+            </template>
+            <template if:true={canShowValidTable}>
+                    <table>
+                        <thead>
+                            <tr>
+                                <template for:each={headersToDisplay} for:item="column">
+                                    <th key={column}>{column}</th>
+                                </template>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={paginatedRowsToDisplay} for:item="data">
+                                <tr key={data}>
+                                    <template for:each={data} for:item="column">
+                                        <td key={column}>{column}</td>
+                                    </template>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+            </template>
+            <template if:true={showPaginationComp}>
+                <div class="action-row slds-m-top_large">
+
+                    <div class="left-action">
+                        <template if:true={canShowSave}>
+                            <button class="buttons" style="padding: 3px 25px;" onclick={handleSave} disabled={disableSave}>
+                                Save
+                            </button>
+                        </template>
+                    </div>
+
+                    <div class="right-action">
+                        <c-custom-pagination-comp
+                            class="jobPagination"
+                            list={recordsToDisplay}
+                            onpagechanged={jobPaginationCallback}>
+                        </c-custom-pagination-comp>
+                    </div>
+
+                </div>
+            </template>
+            
+        </div>
+    </template>
+</template>

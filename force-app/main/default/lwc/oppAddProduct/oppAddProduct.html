@@ -1,0 +1,396 @@
+<template>
+    <template if:true={isTenderDocumentPresent}>
+    <template if:true={opportunity}>
+        <div class="" style="background-color: #f2f2f2; border-radius: 5px; border: 1px solid #bfbfbf; box-shadow: 1px 1px 13px grey; margin-bottom: 1rem;">
+            <div class="slds-page-header__col-details slds-p-around_medium">
+                <div style="display: flex; align-items: center;">
+                    <lightning-icon icon-name="standard:opportunity" size="medium"></lightning-icon>
+                    <div style="margin-left: 10px; display: flex; flex-direction: column;">
+                        <div class="slds-text-title">OPPORTUNITY</div>
+                        <div style="font-size: 18px;">Manage Product</div>
+                    </div>
+                </div>
+
+                <ul class="slds-list_horizontal slds-wrap slds-p-top_medium">
+                    <li class="slds-size_1-of-3 slds-large-size_3-of-12">
+                        <div class="slds-text-title slds-p-bottom_xx-small">Opportunity Name</div>
+                        <div class="slds-text-body_regular">
+                            <a href="#" data-id={opportunity.Id} onclick={navigateToRecordView}>{opportunity.Name}</a>
+                        </div>
+                    </li>
+                    <li class="slds-size_1-of-3 slds-large-size_3-of-12">
+                        <div class="slds-text-title slds-p-bottom_xx-small">Account Name</div>
+                        <div class="slds-text-body_regular">
+                            <a href="#" data-id={opportunity.Account.Id} onclick={navigateToRecordView}>{opportunity.Account.Name}</a>
+                        </div>
+                    </li>
+                    <li class="slds-size_1-of-3 slds-large-size_2-of-12">
+                        <div class="slds-text-title slds-p-bottom_xx-small">Opportunity Owner</div>
+                        <div class="slds-text-body_regular">
+                            <a href="#" data-id={opportunity.Owner.Id} onclick={navigateToRecordView}>{opportunity.Owner.Name}</a>
+                        </div>
+                    </li>
+                    <li class="slds-size_1-of-4 slds-large-size_1-of-12">
+                        <div class="slds-text-title slds-p-bottom_xx-small">Division Code</div>
+                        <div class="slds-text-body_regular">{opportunity.Division_Code__c}</div>
+                    </li>
+                    <li class="slds-size_1-of-4 slds-large-size_1-of-12">
+                        <div class="slds-text-title slds-p-bottom_xx-small">Closed Date</div>
+                        <div class="slds-text-body_regular">{opportunity.CloseDate}</div>
+                    </li>
+                    <li class="slds-size_1-of-4 slds-large-size_1-of-12">
+                        <div class="slds-text-title slds-p-bottom_xx-small">Stage Name</div>
+                        <div class="slds-text-body_regular">{opportunity.StageName}</div>
+                    </li>
+                    <li class="slds-size_1-of-4 slds-large-size_1-of-12">
+                        <div class="slds-text-title slds-p-bottom_xx-small">Product Type</div>
+                        <div class="slds-text-body_regular">{opportunity.Product_Type__c}</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </template>
+ 
+
+    <template if:true={isShowModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Fill Division Code</h2>
+            </header>
+            <div class="slds-modal__content slds-p-horizontal_xx-large slds-p-vertical_large" id="modal-content-id-1">
+                <lightning-combobox label="Division Code" value={divisionCode} options={divisionCodeOptions} required onchange={handleChangeDivision}></lightning-combobox>
+            </div>
+            <footer class="slds-modal__footer">
+                <button class="slds-button slds-button_brand" onclick={hideModalBox}>Save</button>
+            </footer>
+        </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={askPdtFamily}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Select category to select products</h2>
+            </header>
+            <div class="slds-modal__content slds-p-horizontal_xx-large slds-p-vertical_large" id="modal-content-id-2">
+                <lightning-combobox label="Prduct Type" value={pdtCode} options={pdtCodeOptions} required onchange={handleChangePdtCode}></lightning-combobox>
+            </div>
+            <footer class="slds-modal__footer">
+                <button class="slds-button slds-button_brand" onclick={hidePdtCodeBox}>Save</button>
+            </footer>
+        </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={showConfirmationPopUp}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-011" aria-modal="true" aria-describedby="modal-content-id-11" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 id="modal-heading-021" class="slds-text-heading_medium slds-hyphenate">Save Products</h2>
+            </header>
+            <div class="slds-modal__content slds-p-horizontal_xx-large slds-p-vertical_large" id="modal-content-id-21">
+                <div><b>The selected product type is '{opportunity.Product_Type__c}'. Are you sure you want to proceed with adding these products? If yes, click Submit to save the products.</b></div>
+            </div>
+            <footer class="slds-modal__footer">
+                <button class="slds-button slds-button_outline-brand" onclick={handleCancel}>Cancel</button>
+                <button class="slds-button slds-button_brand" onclick={saveProducts}>Submit</button>
+            </footer>
+        </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <div class="product-header slds-grid slds-wrap slds-p-around_medium slds-border_bottom slds-m-bottom_small slds-grid_align-spread slds-grid_vertical-align-end">
+        <!-- <div class="slds-col slds-size_1-of-2">
+            <span class="slds-text-heading_small">Product</span>
+        </div> -->
+        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+            <!-- <span class="slds-text-heading_small"> -->
+                <lightning-input name="search" label="Search Product" type="search" onchange={handleSearch}></lightning-input>
+            <!-- </span> -->
+            <!-- <template if:true={searchResult}>
+                <ul class="slds-card">
+                    <template for:each={searchResult} for:item="result">
+                        <li key={result.Id} class="slds-p-around_xx-small slds-border_bottom">
+                            {result.name}
+                        </li>
+                    </template>
+                </ul>
+            </template>
+            No Results Found
+            <template if:true={noResults}>
+                <p>No Products found.</p>
+            </template> -->
+        </div>
+        <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+            <div class="slds-grid slds-grid_vertical-align-end slds-grid_align-end ">
+                <template if:true={askPdtFamily2}><div class="slds-text-align_left slds-m-right_small"><lightning-combobox label="Prduct Type" value={pdtCode} options={pdtCodeOptions} required onchange={handleChangeProductFam}></lightning-combobox></div></template>
+                <lightning-input class="slds-m-right_small" name="expiry" label="Expiry Date" type="date" value={expiryDate} onchange={handleExpiryDate} required></lightning-input>
+                <lightning-button class="slds-m-left_small" label="Add Product" onclick={addRow} variant="brand"></lightning-button>
+            </div>
+        </div>
+    </div>
+
+    <div class="slds-scrollable_y" style="max-height: 80vh; padding-bottom: 100px;">
+        <template if:true={productRows.length}>
+            <!-- <lightning-accordion allow-multiple-sections-open
+                                active-section-name={activeSections}> -->
+            <ul class="slds-accordion">
+                <template for:each={filteredProducts} for:item="row" for:index="index">
+                    <!-- <lightning-accordion-section key={row.id} name={row.Id} label={row.name}>
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small"><lightning-record-picker label="Product" object-api-name="Product2" value={row.productId} data-index={index} onchange={handleProductChange} required></lightning-record-picker></div>
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small"><lightning-input label="Quantity" type="number" value={row.quantity} data-index={index} data-field="quantity" onchange={handleInputChange} required></lightning-input></div>
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small"><lightning-input label="List Price" type="number" value={row.listPrice} disabled></lightning-input></div>
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small">
+                                <template if:false={row.rateContract}>
+                                    <lightning-input label="Sales Price" type="number" step="0.01" value={row.salesPrice} data-index={index} data-field="salesPrice" onchange={handleInputChange} required></lightning-input>
+                                </template>
+                                <template if:true={row.rateContract}>
+                                    <lightning-input label="Sales Price" type="number" step="0.01" value={row.salesPrice} data-index={index} data-field="salesPrice" onchange={handleInputChange} required disabled></lightning-input>
+                                </template>
+                            </div>
+                            <template if:false={row.Id}>
+                                <template if:true={row.hasRateContract}>
+                                    <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small">
+                                        <lightning-combobox
+                                            label="Rate Contract"
+                                            data-field="rateContract"
+                                            data-index={index}
+                                            placeholder="Select Rate Contract"
+                                            value={row.rateContract}
+                                            options={row.rateContractOptions}
+                                            onchange={handleInputChange}>
+                                        </lightning-combobox>
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:true={row.Id}>
+                                <template if:true={row.rateContract}>
+                                    <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small">
+                                        <lightning-input label="Rate Contract" value={row.rateContract} disabled></lightning-input>
+                                    </div>
+                                </template>
+                            </template>
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small"><lightning-input label="Date" type="date" value={row.date} data-index={index} data-field="date" onchange={handleInputChange}></lightning-input></div>
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small"><lightning-input label="Product Group" value={row.productGroup} disabled></lightning-input></div>
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small"><lightning-input label="Product Code" value={row.productCode} disabled></lightning-input></div>
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small"><lightning-input label="UOM" value={row.uom} disabled></lightning-input></div>
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small"><lightning-input label="Description" type="text" value={row.description} data-index={index} data-field="description" onchange={handleInputChange}></lightning-input></div>
+                            <div class="slds-col slds-shrink-none slds-p-horizontal_x-small slds-text-align_right slds-p-around_x-small"><lightning-button-icon icon-name="utility:delete" alternative-text="Remove" data-index={index} onclick={removeRow}></lightning-button-icon></div>
+                        </div>
+                    </lightning-accordion-section> -->
+                    <li class="slds-accordion__list-item" key={row.id}>
+                        <section class="slds-accordion__section">
+                            <div class="slds-accordion__summary">
+                                <h2 class="slds-accordion__summary-heading">
+                                    <button class="slds-button slds-button_reset slds-accordion__summary-action" 
+                                            aria-controls={row.Id} 
+                                            aria-expanded="true" 
+                                            title={row.name}
+                                            onclick={handleAccordionToggle}>
+                                        <lightning-icon 
+                                            icon-name="utility:switch" 
+                                            size="x-small"
+                                            class="slds-accordion__summary-action-icon slds-button__icon slds-button__icon_left"
+                                            aria-hidden="true">
+                                        </lightning-icon>
+                                        <div class="slds-grid slds-grid_align-spread slds-grow">
+                                            <span><strong>Product name: </strong>{row.name}</span>
+                                            <span><strong>&nbsp;Quantity: </strong>&nbsp;{row.quantity}</span>
+                                            <span><strong>&nbsp;Product Code: </strong>&nbsp;{row.productCode}</span>
+                                        </div>
+                                    </button>
+                                </h2>
+                            </div>
+                            <div class="slds-accordion__content" id={row.Id}>
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small"><lightning-record-picker label="Product" object-api-name="Product2" matching-info={matchingInfo} display-info={displayInfo} filter={productFilter} value={row.productId} data-index={index} onchange={handleProductChange} required></lightning-record-picker></div>
+                                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small"><lightning-input label="Quantity" type="number" value={row.quantity} data-index={index} data-field="quantity" onchange={handleInputChange} required></lightning-input></div>
+                                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small"><lightning-input label="List Price" type="number" value={row.listPrice} disabled></lightning-input></div>
+                                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small">
+                                        <template if:true={isSalesOpportunity}>
+                                            <template if:false={row.rateContract}>
+                                                <lightning-input label="Sales Price" type="number" step="0.01" value={row.salesPrice} data-index={index} data-field="salesPrice" onchange={handleInputChange} required></lightning-input>
+                                            </template>
+                                            <template if:true={row.rateContract}>
+                                                <lightning-input label="Sales Price" type="number" step="0.01" value={row.salesPrice} data-index={index} data-field="salesPrice" onchange={handleInputChange} required disabled></lightning-input>
+                                            </template>
+                                        </template>
+                                        <template if:false={isSalesOpportunity}>
+                                            <lightning-input label="Sales Price" type="number" step="0.01" value={row.salesPrice} data-index={index} data-field="salesPrice" onchange={handleInputChange} required disabled></lightning-input>
+                                        </template>
+                                    </div>
+                                    <template if:false={row.Id}>
+                                        <!-- <template if:true={row.hasRateContract}>
+                                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small"> -->
+                                                <!-- <lightning-combobox
+                                                    label="Rate Contract"
+                                                    data-field="rateContract"
+                                                    data-index={index}
+                                                    placeholder="Select Rate Contract"
+                                                    value={row.rateContract}
+                                                    options={row.rateContractOptions}
+                                                    onchange={handleInputChange}>
+                                                </lightning-combobox> -->
+                                                <!-- <lightning-input label="Rate Contract" value={row.rateContractName} disabled></lightning-input>
+                                            </div>
+                                        </template> -->
+                                    </template>
+                                    <template if:true={row.Id}>
+                                        <!-- <template if:true={row.rateContract}>
+                                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small">
+                                                <lightning-input label="Rate Contract" value={row.rateContractName} disabled></lightning-input>
+                                            </div>
+                                        </template> -->
+                                    </template>
+                                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small"><lightning-input label="Date" type="date" value={row.date} data-index={index} data-field="date" onchange={handleInputChange} required disabled></lightning-input></div>
+                                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small"><lightning-input label="Product Group" value={row.productGroup} disabled></lightning-input></div>
+                                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small"><lightning-input label="Product Code" value={row.productCode} disabled></lightning-input></div>
+                                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small"><lightning-input label="UOM" value={row.uom} disabled></lightning-input></div>
+                                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small"><lightning-input label="Description" type="text" value={row.description} data-index={index} data-field="description" onchange={handleInputChange}></lightning-input></div>
+                                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small"><lightning-input label="Total Price" type="number" value={row.totalPrice} disabled></lightning-input></div>
+                                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small"><lightning-input label="Discount(%)" type="percent" value={row.discount} disabled></lightning-input></div>
+                                   
+                                    <div class="slds-col slds-shrink-none slds-p-horizontal_x-small slds-text-align_right slds-p-around_x-small"><lightning-button-icon icon-name="utility:delete" alternative-text="Remove" data-index={index} onclick={removeRow}></lightning-button-icon></div>
+                                </div>
+                            </div>
+                        </section>
+                    </li>
+                    <!-- <div key={row.id} class="slds-box slds-m-around_medium"> -->
+                        <!-- <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small">
+                                <lightning-record-picker label="Product" object-api-name="Product2" value={row.productId} data-index={index} onchange={handleProductChange} required></lightning-record-picker>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small">
+                                <lightning-input label="Quantity" type="number" value={row.quantity} data-index={index} data-field="quantity" onchange={handleInputChange} required></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small">
+                                <lightning-input label="Sales Price" type="number" step="0.01" value={row.salesPrice} data-index={index} data-field="salesPrice" onchange={handleInputChange} required></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small">
+                                <lightning-input label="Date" type="date" value={row.date} data-index={index} data-field="date" onchange={handleInputChange}></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small">
+                                <lightning-input label="Product Group" value={row.productGroup} disabled></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small">
+                                <lightning-input label="Product Code" value={row.productCode} disabled></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small">
+                                <lightning-input label="UOM" value={row.uom} disabled></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small">
+                                <lightning-input label="Description" type="text" value={row.description} data-index={index} data-field="description" onchange={handleInputChange}></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-text-align_right slds-p-horizontal_x-small">
+                                <lightning-button-icon icon-name="utility:delete" alternative-text="Remove" data-index={index} onclick={removeRow}></lightning-button-icon>
+                            </div>
+                        </div> -->
+                        <!-- <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small"><lightning-record-picker label="Product" object-api-name="Product2" value={row.productId} data-index={index} onchange={handleProductChange} required></lightning-record-picker></div>
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small"><lightning-input label="Quantity" type="number" value={row.quantity} data-index={index} data-field="quantity" onchange={handleInputChange} required></lightning-input></div>
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small"><lightning-input label="List Price" type="number" value={row.listPrice} disabled></lightning-input></div>
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small">
+                                <template if:false={row.rateContract}>
+                                    <lightning-input label="Sales Price" type="number" step="0.01" value={row.salesPrice} data-index={index} data-field="salesPrice" onchange={handleInputChange} required></lightning-input>
+                                </template>
+                                <template if:true={row.rateContract}>
+                                    <lightning-input label="Sales Price" type="number" step="0.01" value={row.salesPrice} data-index={index} data-field="salesPrice" onchange={handleInputChange} required disabled></lightning-input>
+                                </template>
+                            </div>
+                            <template if:false={row.Id}>
+                                <template if:true={row.hasRateContract}>
+                                    <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small">
+                                        <lightning-combobox
+                                            label="Rate Contract"
+                                            data-field="rateContract"
+                                            data-index={index}
+                                            placeholder="Select Rate Contract"
+                                            value={row.rateContract}
+                                            options={row.rateContractOptions}
+                                            onchange={handleInputChange}>
+                                        </lightning-combobox>
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:true={row.Id}>
+                                <template if:true={row.rateContract}>
+                                    <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small">
+                                        <lightning-input label="Rate Contract" value={row.rateContract} disabled></lightning-input>
+                                    </div>
+                                </template>
+                            </template>
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small"><lightning-input label="Date" type="date" value={row.date} data-index={index} data-field="date" onchange={handleInputChange}></lightning-input></div>
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small"><lightning-input label="Product Group" value={row.productGroup} disabled></lightning-input></div>
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small"><lightning-input label="Product Code" value={row.productCode} disabled></lightning-input></div>
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small"><lightning-input label="UOM" value={row.uom} disabled></lightning-input></div>
+                            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_x-small"><lightning-input label="Description" type="text" value={row.description} data-index={index} data-field="description" onchange={handleInputChange}></lightning-input></div>
+                            <div class="slds-col slds-shrink-none slds-p-horizontal_x-small slds-text-align_right slds-p-around_x-small"><lightning-button-icon icon-name="utility:delete" alternative-text="Remove" data-index={index} onclick={removeRow}></lightning-button-icon></div>
+                        </div>
+                    </div> -->
+                </template>
+            <!-- </lightning-accordion> -->
+            </ul>
+        </template>      
+    </div>
+
+    <div class="slds-is-fixed slds-text-align_right slds-p-around_medium slds-docked-form-footer">
+        <lightning-button label="Close" icon-name="utility:close" icon-position="left" variant="destructive" onclick={handleCancel} class="slds-m-right_medium"></lightning-button>
+        <lightning-button label="Save Products" icon-name="utility:save" icon-position="left" onclick={openConfirmationPopUp} variant="success" disabled={isSaveDisabled}>
+        </lightning-button>
+    </div>
+    </template>
+
+       <template if:false={isTenderDocumentPresent}>
+        <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Tender Documents Missing</h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+
+                    <p style="color: red; font-weight: bold; font-size: 15px;">
+                        Tender is marked as uploaded, but no documents were found.
+                        Please upload tender documents.
+                    </p>
+                    <div class="upload-container">
+
+                        <div class="drag-drop-container" ondrop={handleDrop} ondragover={handleDragOver}
+                            ondragleave={handleDragLeave}>
+
+                            <img src={uploadImg} alt="Upload Image" class="upload-illustration" />
+
+                            <p class="drag-text">Drag and drop a file here</p>
+                            <p class="or-text">or</p>
+                            
+                            <div class="custom-file-input">
+                                <input id="tenderFileInput" type="file" onchange={handleFileSelection} class="file-input" />
+                                <label for="tenderFileInput" class="custom-label">Browse File</label>
+                            </div>
+                            <template if:true={fileName}>
+                                <p class="file-name">{fileName}</p>
+                            </template>
+                        </div>                      
+                    </div>
+                    <template if:true={showSpinner}>
+                        <div class="slds-spinner_container" style="margin-top: 20px;">
+                            <lightning-spinner alternative-text="Uploading..." size="large"></lightning-spinner>
+                        </div>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+                    <lightning-button label="Upload File" variant="brand" onclick={handleTenderUpload} disabled={isUploadDisabled} class="slds-m-left_small"></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

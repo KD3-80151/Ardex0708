@@ -1,0 +1,144 @@
+<template>
+    <!-- <div>
+        <template if:true={showJourneyList}>
+            <lightning-card>
+                <div class="journey-info slds-p-around_small slds-text-align_center">
+                    <span class="journey-text">{journeySummary}</span>
+                </div>
+
+                <lightning-tabset variant="scoped">
+                    <lightning-tab label="Open Journey(s)">
+                        <div class="tab-content">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered journey-table">
+                                <thead>
+                                    <tr>
+                                        <th class="thheadingcss">NAME</th>
+                                        <th class="thheadingcss">NEXT CONTACT DATE</th>
+                                        <th class="thheadingcss">STATUS</th>
+                                        <th class="thheadingcss">PHONE</th>
+                                        <th class="thheadingcss">SOURCE</th>
+                                        <th class="thheadingcss">SUB SOURCE</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template if:true={openJourneys.length}>
+                                        <template for:each={openJourneys} for:item="journey">
+                                            <tr key={journey.Id}>
+                                                <td>{journey.First_Name__c} {journey.Last_Name__c}</td>
+                                                <td>{journey.Next_Contact_Date__c}</td>
+                                                <td>{journey.Status__c}</td>
+                                                <td>{journey.Mobile__c}</td>
+                                                <td>{journey.Source__c}</td>
+                                                <td>{journey.Sub_Source__c}</td>
+                                            </tr>
+                                        </template>
+                                    </template>
+                                    <template if:false={openJourneys.length}>
+                                        <tr>
+                                            <td colspan="6" class="slds-text-align_left" style="font-weight: bold; font-size: 16px; color: #444; padding: 12px 0;">No open journeys found.</td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </lightning-tab>
+
+                    <lightning-tab label="Closed Journey(s)">
+                        <div class="tab-content">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                                <thead>
+                                    <tr>
+                                        <th class="thheadingcss">NAME</th>
+                                        <th class="thheadingcss">NEXT CONTACT DATE</th>
+                                        <th class="thheadingcss">STATUS</th>
+                                        <th class="thheadingcss">PHONE</th>
+                                        <th class="thheadingcss">SOURCE</th>
+                                        <th class="thheadingcss">SUB SOURCE</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template if:true={closedJourneys.length}>
+                                        <template for:each={closedJourneys} for:item="journey">
+                                            <tr key={journey.Id}>
+                                                <td>{journey.First_Name__c} {journey.Last_Name__c}</td>
+                                                <td>{journey.Next_Contact_Date__c}</td>
+                                                <td>{journey.Status__c}</td>
+                                                <td>{journey.Mobile__c}</td>
+                                                <td>{journey.Source__c}</td>
+                                                <td>{journey.Sub_Source__c}</td>
+                                            </tr>
+                                        </template>
+                                    </template>
+                                    <template if:false={closedJourneys.length}>
+                                        <tr>
+                                            <td colspan="6" class="slds-text-align_left" style="font-weight: bold; font-size: 16px; color: #444; padding: 12px 0;">No closed journeys found.</td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </lightning-tab>
+                </lightning-tabset>
+
+                <div class="slds-m-top_medium slds-grid slds-grid_align-end">
+                    <lightning-button label="Close" onclick={handleClose} class="slds-m-right_small"></lightning-button>
+                    <lightning-button label="Add Journey" variant="brand" onclick={handleAddJourney}></lightning-button>
+                </div>
+            </lightning-card>
+        </template>
+
+        <template if:true={showAddJourneyForm}>
+            <lightning-card title="">
+                <div class="">
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="First Name" value={firstName} disabled></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Last Name" value={lastName} disabled></lightning-input>
+                        </div>
+                    </div>
+
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Company" value={company} disabled></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Phone" value={phone} disabled></lightning-input>
+                        </div>
+                    </div>
+
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-combobox
+                                name="source"
+                                label="Source"
+                                value={source}
+                                placeholder="Select Source"
+                                options={sourceOptions}
+                                onchange={handleSourceChange} required>
+                            </lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-combobox
+                                name="subsource"
+                                label="Subsource"
+                                value={subsource}
+                                placeholder="Select Subsource"
+                                options={subsourceOptions}
+                                onchange={handleSubsourceChange} required>
+                            </lightning-combobox>
+                        </div>
+                    </div>
+
+                    <br/>
+
+                    <div class="slds-m-top_medium slds-grid slds-grid_align-end">
+                        <lightning-button label="Cancel" onclick={handleCancel} class="slds-m-right_small"></lightning-button>
+                        <lightning-button label="Save" variant="brand" onclick={handleSave}></lightning-button>
+                    </div>
+                </div>
+            </lightning-card>
+        </template>
+    </div> -->
+</template>

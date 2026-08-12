@@ -1,0 +1,678 @@
+.mainConatiner{
+    background-color: #f3f3f3;
+}
+.header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+}
+.heading {
+    color: #0158A5;
+    font-size: 20px;
+    font-weight: 600;
+}
+.sub-container {
+    background-color: white;
+    border-radius: 8px;
+    height: 35rem;
+}  
+
+.slds-modal__close {
+    color: black !important;
+}
+
+.customClose {
+        --slds-c-icon-color-foreground: #000000;
+}
+
+/* .slds-modal__close {
+    display: none !important;
+} */
+@media only screen and (max-width: 767px) {
+    .sub-container {
+        background-color: white;
+        border-radius: 8px;
+        height: auto;
+    }
+}     
+.round-card {
+    font-size: 12px;
+    font-weight: 400;
+    min-height: 24px;
+    border-radius: 12px;
+    padding: 5px 10px;
+    border: 1px solid gainsboro;
+    margin-right: 10px;
+}
+.inside-card {
+    max-width: fit-content;
+}
+.SiteVisit {
+    background-color: #DFF0FF;
+    color: #006ECE;
+    font-weight: 400;
+    border: none;
+}
+.completed {
+    background-color: #6BBD6E;
+    color: white;
+    border: none;
+}
+.task-card {
+    min-height: 119px;
+    border-left: 5px solid #A094ED;
+    border-radius: 4px;
+    background: #f3f3f3;
+    margin: 0px;
+    margin-bottom: 5px;
+}
+.task-info {
+    width: 100%;
+}
+.con-name {
+    font-size: 17px;
+    font-weight: 600;
+}
+.conName {
+    font-size: 18px;
+    font-weight: 600;
+}
+.task-card-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.visit-header {
+    display:flex;
+    align-items: center;
+    background-color: #6CA1E9;
+    color: white;
+    border-radius: 8px 8px 0 0;
+}
+.visit-header a {
+    color: white;
+}
+.key1 {
+    font-weight: 400;
+    font-size: 14px;
+    color: #7D7D7D;
+}
+.link {
+    color: #006ECE;
+    font-weight: 700;
+    padding-bottom: 5px;
+}
+.link:hover {
+    color: blue;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.fixed-footer {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.5rem;
+    border-radius: 50%;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+    width: 48px; 
+    height: 48px;
+}
+.custom-icon-custom106 { 
+    --slds-c-icon-color-foreground: #ffffff;
+    --slds-c-icon-color-background: #f02424;
+    border-radius: 20px;
+}
+.value1 {
+    font-weight: 600;
+    font-size: 14px;
+    color: black;
+}
+
+.key2 {
+    font-weight: 400;
+    font-size: 13px;
+    color: #7D7D7D;
+    word-break: break-word;
+}
+
+.value2 {
+    font-weight: 600;
+    font-size: 13px;
+    color: black;
+}
+
+.contact_list {
+    max-height: fit-content;
+    --sds-c-icon-color-background: #A094ED;
+    margin: 15px 5px;
+}
+
+.custom-button {
+    color: white;
+    border: none;
+    font-size: 14px;
+    padding: 0 10px;
+    /* padding: 0.25rem 1.5rem; */
+}
+
+.file-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.custom-label {
+    padding: 8px 16px;
+    background-color: #0070d2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+
+.upload-container {
+    width: 40%;
+    /* height: 80%; */
+    padding: 4% 7% 4% 9%;
+    border: 2px dotted #0071CB;
+    border-radius: 8px;
+    position: relative;
+    background: #DFEDF8;
+    margin-left: 30%;
+    margin-bottom: 2%;
+    margin-top: 4%;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+/* .file-name {
+        width: 100%;
+        white-space: normal;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        text-align: center; 
+        margin-top: 10px;
+    } */
+
+.img-class {
+    margin-left: 31%;
+    width: 100px;
+    height: auto;
+}
+
+/* ✅ Mobile Responsive CSS */
+@media screen and (max-width: 768px) {
+    .upload-container {
+        width: 90%;              /* Full width on mobile */
+        height: auto;            /* Let height adjust automatically */
+        margin: 5% auto;         /* Center horizontally */
+        padding: 6%;
+        border-radius: 10px;
+    }
+
+    .img-class {
+        margin-left: 0;
+        display: block;
+        margin: 0 auto 15px auto; /* Center image */
+        width: 80px;
+    }
+
+    .drag-drop-container p {
+        font-size: 12px !important;
+        line-height: 18px !important;
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    .custom-file-input {
+        display: flex;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .custom-label {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+    /* .file-name {
+        width: 100%;
+        white-space: normal;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        text-align: center;
+        margin-top: 10px;
+    } */
+}
+
+/* ✅ For very small phones (less than 480px) */
+@media screen and (max-width: 480px) {
+    .upload-container {
+        width: 95%;
+        padding: 5%;
+    }
+
+    .custom-label {
+        font-size: 13px;
+        padding: 6px 14px;
+    }
+
+    .img-class {
+        width: 70px;
+    }
+    .file-name {
+        width: 100%;
+        white-space: normal;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        text-align: center;
+        margin-top: 10px;
+    }
+}
+
+
+
+
+
+
+.tab-button {
+    display: none;
+    text-align:right;
+}
+.iconCursor{
+    cursor: pointer;
+}
+@media(min-width:768px) and (max-width:1024px) {
+    .desktop-mobile-button {
+        display: none;
+    }
+    .tab-button {
+        display:block;
+    }
+}
+.cust-button {
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    font-size: 13px;
+    background-color: #6bbd6e;
+    border-radius: 4px;
+    margin: 0 5px 5px 0;
+}
+@media only screen and (max-width: 767px) {
+    .task-container {
+        overflow-y: auto;
+        scrollbar-width: none;
+        height: auto;
+    }
+}
+.task-container {
+    overflow-y: auto;
+    scrollbar-width: none;
+    height: 30rem;
+}
+.map {
+    height: 30rem;
+}
+.main-box {
+    gap: 1rem;
+}
+.noTaskcard {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+.noTaskImg {
+    height: 20rem;
+    width: 20rem;
+}
+.noTaskText {
+    color: #7B7B7B;
+    font-size: 16px;
+    font-weight: 400;
+    text-align: center;
+}
+.button-cont {
+    text-align: center;
+}
+.visitMainContainer {
+    background-color: #f3f3f3;
+}
+.clientInfo {
+    background-color: white;
+    border-radius: 8px;
+}
+.clientData {
+    background-color: white;
+    border-radius: 8px;
+}
+.buttonContainer {
+    justify-content: flex-end;
+    display: flex;
+    flex-direction: row;
+}
+.no-records {
+    text-align: center;
+    padding: 10px;
+    color: red;
+    font-weight: 700;
+}
+.slds-tabs_default__nav {
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+@media(max-width:1024px){
+    .visitMainContainer {
+        flex-direction: column-reverse;
+    }
+}
+@media(max-width:767px){
+    .mobileButton {
+        height: 30px;
+    }
+    /* .mobileButtonCstm {
+        line-height: 20px;
+        padding: 0 5px;
+    } */
+}
+.tabslabel.slds-is-active {
+    color: #0070d2;
+    font-weight: bold;
+    border-bottom: 2px solid #0070d2;
+}
+.tabslabel{
+	font-size : 13px;
+	font-weight: 700;
+	color: #080707;
+}
+.table-container {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+th, td {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+th {
+    background: #2b77da;
+    color: white;
+    font-weight: 500;
+}
+.card {
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    color: #403d3d;
+}
+.status {
+    display: flex;
+    align-items: center;
+}
+.status-pill {
+    margin-left: 8px;
+    background-color: #e0e0e0;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 12px;
+}
+.blueColor{
+    background-color: #6699ff;
+    color: white;
+}
+.redColor{
+    background-color: #ff3333;
+    color: white;
+}
+.greenColor{
+    background-color: #6BBD6E;
+    color: white;
+}
+.orangeColor{
+    background-color: #e69500;
+    color: white;
+}
+.blackColor{
+    background-color: #737373;
+    color: white;
+}
+.commonCss{
+    padding: 5px 10px;
+    border-radius: 20px;
+    margin-right: 10px;
+}
+.custom-modal-width {
+    max-width: 52rem; 
+    width: 80%; 
+}
+.spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.refresh-icon {
+    margin: 10px 10px 10px auto;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    --sds-c-icon-color-foreground-default: white;
+    /* color: #0070d2; */
+}
+
+/* .refresh-icon:hover {
+    transform: scale(1.2);
+    color: #005fb2;
+} */
+
+/* One-time spin animation */
+.spin-once {
+    animation: spin 0.8s ease-in-out;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+/* Container */
+.upload-container {
+  width: 40%;
+  margin: 4% auto 2% auto;
+  text-align: center;
+}
+
+/* Inner box (blue dotted area) */
+/* .drag-drop-container {
+  border: 2px dotted #0071cb;
+  border-radius: 8px;
+  background: #dfedf8;
+  padding: 16px 12px 20px;
+} */
+
+/* Image */
+.upload-illustration {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 8px auto 10px auto;
+}
+
+/* Text */
+.drag-text {
+  font-family: "SF Pro Display", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #1a1a1a;
+  margin: 6px 0 2px 0;
+}
+
+.or-text {
+  font-family: "SF Pro Display", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #1a1a1a;
+  margin: 2px 0 8px 0;
+}
+
+/* Browse button styling */
+.custom-file-input {
+  position: relative;
+  display: inline-block;
+}
+
+.custom-label {
+  padding: 8px 16px;
+  background-color: #0070d2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-block;
+  font-weight: bold;
+}
+
+.file-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Selected filename */
+/* .file-name {
+  margin-top: 8px;
+  color: #1a1a1a;
+  font-size: 14px;
+} */
+
+/* Footer buttons centered */
+.slds-modal__footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 480px) {
+  .upload-container {
+    width: 100%;
+  }
+
+  .custom-label {
+    width: 100%;
+  }
+  
+}
+.file-name {
+  width: 100%;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  text-align: center; 
+  margin-top: 10px;
+}
+@media only screen and (max-width: 480px) {
+
+    .slds-modal__header {
+        padding: 0.5rem !important;
+    }
+
+    .slds-modal__close lightning-icon svg {
+        width: 14px !important;
+        height: 14px !important;
+    }
+
+    .slds-modal__close {
+        width: 24px !important;
+        height: 24px !important;
+        min-width: 24px !important;
+    }
+
+    .slds-modal__close .slds-button {
+        padding: 0 !important;
+    }
+}
+
+.custom-footer {
+    padding: 1rem;
+}
+
+/* Container */
+.footer-container {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+/* Desktop */
+.cancel-btn,
+.checkout-btn {
+    min-width: 120px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .cancel-btn,
+    .checkout-btn {
+        width: 100%;
+    }
+}
+
+.footer-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+/* Make sure buttons don't overflow on small screens */
+.footer-row lightning-button {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Optional: control ratio */
+.footer-row lightning-button:first-child {
+    flex: 1;
+}
+
+.footer-row lightning-button:last-child {
+    flex: 2;
+}

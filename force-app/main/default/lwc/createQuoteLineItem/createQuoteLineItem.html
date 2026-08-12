@@ -1,0 +1,28 @@
+<template>
+    <div class="custom-card">
+    <lightning-card title="Select Products for Quote">
+            <template if:true={step1}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={productData}
+                    columns={columns}
+                    onrowselection={handleRowSelection}>
+                </lightning-datatable>
+                <div class="slds-m-top_medium slds-grid slds-grid_align-end">
+                    <div class="slds-m-right_medium"> 
+                        <lightning-button label="Next" onclick={handleNext}></lightning-button>
+                    </div>
+                </div>
+            </template>
+    
+           <template if:true={step2}>
+            <div class="form-padding">
+                <lightning-record-form  key={formKey}  object-api-name="Quote" columns="2" layout-type="Compact"
+                    onsuccess={handleSuccess} oncancel={handleCancel} class="slds-m-horizontal_medium"
+                    fields={fields}  default-field-values={defaultValues}  mode="create"
+                    ></lightning-record-form>
+            </div>
+            </template>
+        </lightning-card>
+        </div>
+    </template>

@@ -1,0 +1,15 @@
+:host {
+    display: block;
+    position: relative;
+}
+
+/* ensure dropdown is on top of modal and not clipped */
+.dropdown-pane {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 10000;         /* big z-index to beat modal overlay */
+    max-height: 220px;
+    overflow: auto;
+    background: var(--lwc-colorBackground, #fff);
+}

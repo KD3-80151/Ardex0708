@@ -1,0 +1,52 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 80vh; 
+    width: 100%;
+    background: #f4f6f9;
+    border-radius: 8px;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.heading {
+    flex: 0 0 auto;
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.iframe-container {
+    flex: 1 1 auto;     
+    overflow: auto;   
+    min-height: 0;     
+}
+.iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.footer {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.buttons {
+    border-radius: 8px;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: large;
+}
+.cancel {
+    background-color: gray;
+}
+.save {
+    background-color: black;
+}

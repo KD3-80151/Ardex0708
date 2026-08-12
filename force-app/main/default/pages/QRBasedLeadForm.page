@@ -1,0 +1,37 @@
+<apex:page standardStylesheets="true" showHeader="false">
+    <apex:includeLightning />    
+    <div id="qRBasedCampaignLeadForm"></div>
+    <script>
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+        const campaignId = getQueryParam("campaign");
+
+        $Lightning.use("c:QRBasedLeadFormApp", function() {
+            $Lightning.createComponent(
+                "c:qRBasedCampaignLeadForm",
+                { recordId: campaignId },
+                "qRBasedCampaignLeadForm",
+                function(cmp) {
+                    console.log('LWC Component Loaded');
+
+                    // Listen for toast events from LWC
+                    window.addEventListener('showtoast', function(e) {
+                        const detail = e.detail;
+                        if (typeof sforce !== 'undefined' && sforce.one) {
+                            sforce.one.showToast({
+                                title: detail.title,
+                                message: detail.message,
+                                type: detail.type
+                            });
+                        } else {
+                            // fallback if sforce.one is not available
+                            alert(`${detail.title}: ${detail.message}`);
+                        }
+                    });
+                }
+            );
+        });
+    </script>
+</apex:page>

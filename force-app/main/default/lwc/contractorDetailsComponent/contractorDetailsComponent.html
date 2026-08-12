@@ -1,0 +1,71 @@
+<template>
+    <lightning-card title="Contractor Details" icon-name="standard:contact">
+        <div class="slds-p-around_medium modal-body">
+            <template for:each={contractorBoxes} for:item="box">
+                <div key={box.id} class="slds-m-bottom_small">
+                    <div class="slds-grid slds-wrap slds-grid_vertical-align-center contractor-row">
+                        <div class="contractor-row">
+                                <lightning-input
+                                    type="text"
+                                    label={box.label}
+                                    value={box.value}
+                                    data-id={box.id}
+                                    onchange={handleInputChange}>
+                                </lightning-input>
+
+                            <div class="action-icons">
+                                <lightning-button-icon
+                                    icon-name="utility:add"
+                                    variant="brand"
+                                    data-id={box.id}
+                                    onclick={handleAddBox}>
+                                </lightning-button-icon>
+
+                                <lightning-button-icon
+                                    icon-name="utility:delete"
+                                    variant="destructive"
+                                    data-id={box.id}
+                                    onclick={handleDeleteBox}
+                                    disabled={box.isFirstBox}>
+                                </lightning-button-icon>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </template>
+
+            <div class="slds-m-top_medium slds-align_absolute-center">
+                <lightning-button
+                    variant="brand"
+                    label="Save"
+                    title="Save Contractor Details"
+                    onclick={handleSave}
+                    class="slds-m-top_small">
+                </lightning-button>
+            </div>
+
+            <template if:true={showSuccessMessage}>
+                <div class="slds-m-top_medium">
+                    <lightning-card>
+                        <div class="slds-text-color_success slds-p-around_small">
+                            <lightning-icon icon-name="utility:success" size="small" class="slds-m-right_x-small"></lightning-icon>
+                            Record saved successfully!
+                        </div>
+                    </lightning-card>
+                </div>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="slds-m-top_medium">
+                    <lightning-card>
+                        <div class="slds-text-color_error slds-p-around_small">
+                            <lightning-icon icon-name="utility:error" size="small" class="slds-m-right_x-small"></lightning-icon>
+                            {errorMessage}
+                        </div>
+                    </lightning-card>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

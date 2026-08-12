@@ -1,0 +1,70 @@
+.heading {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-top: 0.25rem;
+    text-align: center;
+}
+
+.sub-heading {
+    padding: 0.5rem;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.not-found {
+    padding: 0.5rem;
+    font-size: 15px;
+    font-weight: 500;
+    color: red;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-top:1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+   background: white;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #111010;
+    
+}
+th {
+    background: #565656;
+    color: white;
+    font-weight: 800;
+}
+
+.line {
+    margin: 0.5rem 0;
+}
+
+.table-container table tr th,
+.table-container table tr td {
+    padding: 0.5rem;
+    border: 1px solid #747474;
+}
+
+.table-container table tr .select {
+    text-align: center;
+}
+
+.table-container table tr {
+    font-size: 15px;
+}
+
+.footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    font-size: 12px;
+    /* gap: 1rem; */
+}

@@ -1,0 +1,277 @@
+.mainDivTravelInsights{
+    background-color: #F3F3F3;
+    padding: 20px;
+}
+.travelName{
+    color: #0158A5;
+    font-size: 20px;
+    font-weight: 600;
+}
+.wrapper {
+    padding: 1rem;
+    background: #F3F3F3;
+}
+@media (max-width: 767px) {
+    .wrapper {
+        background: #F3F3F3;
+        padding: 0% !important;
+    }
+}
+@media (max-width: 767px) {
+    .mainDivTravelInsights{
+        background-color: #F3F3F3;
+        padding: 0% !important;
+    }
+}
+.no-beat-plan-image{
+    max-width: 50%;
+}
+.bgWhite{
+    background: white;
+    /* border-radius: 4px; */
+}
+.noBeatText{
+    font-size: 16px;
+    font-weight: 600;
+    padding: 5px;
+}
+.createBeatPlan{
+    cursor: pointer;
+    padding: 7px 20px 0px 20px;
+    background: #6BBD6E;
+    border-radius: 4px;
+}
+.whiteIcon{
+    --sds-c-icon-color-foreground-default: white;
+    padding-right: 10px;
+}
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    background: linear-gradient(90deg, #6DA2EA, #DFB5FF);
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.title-section h2 {
+    margin: 0;
+    font-size: 23px;
+}
+.travelInsightName{
+    padding-bottom: 10px;
+}
+@media (max-width: 767px) {
+    .title-section h2 {
+        margin: 0;
+        font-size: 18px;
+    }
+}
+.createdOn{
+    font-size: 15px;
+}
+@media (max-width: 767px) {
+    .createdOn{
+        font-size: 12px;
+    }
+}
+.status-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.pendingCss {
+    background: #FF9A3C;
+    color: white;
+    padding: 2px 2px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+.approvedCss{
+    background: #00C6B7;
+    color: white;
+    padding: 2px 2px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+.approve-btn {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+th {
+    background: #2b77da;
+    color: white;
+    font-weight: 500;
+}
+.travelPendingCss {
+    background: #e0e0e0;
+    color: #333;
+    padding: 0.3rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+.travelApprovedCss {
+    background: #DFF1D0;
+    color: #149418;
+    padding: 0.3rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+.travelUnderApprovalCss{
+    background: #FFF7DC;
+    color: #FEA100;
+    padding: 0.3rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+.approvedButtonCss {
+    display: inline-flex;
+    align-items: center;
+    background-color: #00C6B7;
+    border-radius: 40px;
+    padding: 3px 10px 3px 2px;
+    font-weight: 400;
+    font-size: 14px;
+    color: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.pendingButtonCss{
+    display: inline-flex;
+    align-items: center;
+    background-color: #FF9A3C;
+    border-radius: 40px;
+    padding: 3px 10px 3px 2px;
+    font-weight: 400;
+    font-size: 14px;
+    color: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.approvedButtonCss .icon-wrapper {
+    background-color: white;
+    border-radius: 50%;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    width: 24px;
+    height: 24px;
+}
+.pendingButtonCss .icon-wrapper {
+    background-color: white;
+    border-radius: 50%;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    width: 24px;
+    height: 24px;
+}
+.approvedButtonCss .check-icon {
+    --sds-c-icon-color-foreground-default: #00C6B7;
+}
+.pendingButtonCss .check-icon {
+    --sds-c-icon-color-foreground-default: #FF9A3C;
+}
+.card {
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 10px;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.mobileCardLeft{
+    font-weight: 500;
+    font-size: 12px;
+    color: black;
+}
+.mobileCardRight{
+    font-weight: 500;
+    font-size: 12px;
+    color: #838383;
+}
+.date {
+    color: #1589EE;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    color: #403d3d;
+}
+.row > div {
+    flex: 1;
+    min-width: 0;
+    padding-right: 10px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+}
+
+.status-pill {
+    margin-left: 8px;
+    background-color: #e0e0e0;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 12px;
+}
+.submitForApprovalMobile {
+    padding: 12px;
+    border-radius: 5px;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+.submitForApprovalDesktop{
+    padding: 10px;
+    border-radius: 5px;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    float: right;
+    margin-bottom: 15px;
+}

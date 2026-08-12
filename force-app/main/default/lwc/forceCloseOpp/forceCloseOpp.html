@@ -1,0 +1,105 @@
+<template>
+    <lightning-card title="Force Close Opportunity" class="force-close-container">
+        <div class="slds-p-around_medium">
+            
+            <!-- Information text -->
+            <div class="info-banner slds-text-heading_small">
+                Force Close Quote will update the below records
+            </div>
+
+            <!-- Quote Line Items Table -->
+            <div class="table-container">
+                <!-- Table Header -->
+                <div class="table-header">
+                    <h2>Quote Line Items</h2>
+                </div>
+                
+                <!-- Table Content -->
+                <table class="slds-table data-table">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="product-name-col">
+                                <div class="slds-truncate" title="Product Name">Product Name</div>
+                            </th>
+                            <th scope="col" class="quantity-col slds-text-align_right">
+                                <div class="slds-truncate" title="Opp Product Quantity">Opp Quantity</div>
+                            </th>
+                            <th scope="col" class="quantity-col slds-text-align_right">
+                                <div class="slds-truncate" title="Estimate Quantity">Quote Qty</div>
+                            </th>
+                            <th scope="col" class="quantity-col slds-text-align_right">
+                                <div class="slds-truncate" title="Ordered Quantity">Ordered Qty</div>
+                            </th>
+                            <th scope="col" class="quantity-col slds-text-align_right">
+                                <div class="slds-truncate" title="Remaining Quantity">Remaining Qty</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={quoteLineItems} for:item="item">
+                            <tr key={item.id} class="data-row">
+                                <td class="product-name-cell">
+                                    <div class="slds-truncate" title={item.productName}>{item.productName}</div>
+                                </td>
+                                <td class="quantity-cell slds-text-align_right">
+                                    <div class="slds-truncate" title={item.oppProductQuantity}>{item.oppProductQuantity}</div>
+                                </td>
+                                <td class="quantity-cell slds-text-align_right">
+                                    <div class="slds-truncate" title={item.estimateQuantity}>{item.estimateQuantity}</div>
+                                </td>
+                                <td class="quantity-cell slds-text-align_right">
+                                    <div class="slds-truncate" title={item.orderedQuantity}>{item.orderedQuantity}</div>
+                                </td>
+                                <td class="quantity-cell slds-text-align_right">
+                                    <div class="slds-truncate remaining-quantity" title={item.remainingQuantity}>{item.remainingQuantity}</div>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+                
+                <!-- Empty State -->
+                <template if:true={noLineItems}>
+                    <div class="empty-state">
+                        <div class="slds-text-heading_small">
+                            No quote line items found
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Total Remaining Quantity -->
+            <div class="summary-section">
+                <div class="slds-grid slds-grid_align-spread">
+                    <div class="slds-col">
+                        <strong>Total Remaining Quantity:</strong>
+                    </div>
+                    <div class="slds-col slds-text-align_right">
+                        <span class="total-quantity">{totalRemainingQuantity}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="button-container">
+                <lightning-button
+                    label="Force Close Opportunity"
+                    variant="brand"
+                    onclick={handleSubmit}
+                    disabled={isLoading}>
+                </lightning-button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="loading-overlay">
+                    <div class="slds-spinner slds-spinner_medium" role="status">
+                        <span class="slds-assistive-text">Loading</span>
+                        <div class="slds-spinner__dot-a"></div>
+                        <div class="slds-spinner__dot-b"></div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

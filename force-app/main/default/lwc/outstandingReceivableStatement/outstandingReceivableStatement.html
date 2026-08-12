@@ -1,0 +1,91 @@
+<template>
+    <div class="ors-shell">
+        <!-- top banner -->
+        <div class="ors-topbar">
+            <div class="ors-topbar-icon">
+                <lightning-icon icon-name="standard:balance_sheet" size="small" variant="inverse"></lightning-icon>
+            </div>
+            <div class="ors-topbar-text">
+                <span class="ors-title">Sales &amp; Receivables Statement</span>
+                <span class="ors-subtitle">Margins · receivables ageing · sales performance</span>
+            </div>
+        </div>
+
+        <template if:true={showNoAccess}>
+            <div class="ors-noaccess">
+                <lightning-icon icon-name="utility:lock" size="large" class="ors-noaccess-icon"></lightning-icon>
+                <p class="ors-noaccess-title">You don't have access to these reports</p>
+                <p class="ors-noaccess-sub">This app is available to the Sales and Finance hierarchies only. Please contact your administrator if you believe this is a mistake.</p>
+            </div>
+        </template>
+
+        <div if:true={showApp} class="ors-body">
+            <!-- sidebar with sections -->
+            <aside class="ors-sidebar">
+                <template for:each={navSections} for:item="sec">
+                    <div key={sec.title} class="ors-section">
+                        <div class="ors-section-head">{sec.title}</div>
+                        <template for:each={sec.items} for:item="it">
+                            <button key={it.id} data-id={it.id} class={it.cls} onclick={handleNav} type="button">
+                                <span class="ors-nav-icon">
+                                    <lightning-icon icon-name={it.icon} size="x-small" variant="inverse"></lightning-icon>
+                                </span>
+                                <span class="ors-nav-text">
+                                    <span class="ors-nav-label">{it.label}</span>
+                                    <span class="ors-nav-desc">{it.description}</span>
+                                </span>
+                            </button>
+                        </template>
+                    </div>
+                </template>
+            </aside>
+
+            <!-- content -->
+            <main class="ors-content">
+                <div class="ors-content-head">
+                    <lightning-icon icon-name="utility:table" size="x-small" class="ors-content-head-icon"></lightning-icon>
+                    <span>{activeLabel}</span>
+                </div>
+                <template if:true={showMargins}>
+                    <c-product-wise-margins></c-product-wise-margins>
+                </template>
+                <template if:true={showMarginsGross}>
+                    <c-product-wise-margins-gross></c-product-wise-margins-gross>
+                </template>
+                <template if:true={showPgMonthly}>
+                    <c-product-group-monthly-sales></c-product-group-monthly-sales>
+                </template>
+                <template if:true={showCustomer}>
+                    <c-customer-receivable-ageing></c-customer-receivable-ageing>
+                </template>
+                <template if:true={showSalesperson}>
+                    <c-salesperson-sales-target></c-salesperson-sales-target>
+                </template>
+                <template if:true={showDebtors}>
+                    <c-invoice-debtors-ageing></c-invoice-debtors-ageing>
+                </template>
+                <template if:true={showCredit}>
+                    <c-customer-credit-review></c-customer-credit-review>
+                </template>
+                <template if:true={showRegionOffice}>
+                    <c-region-office-sales></c-region-office-sales>
+                </template>
+                <template if:true={showCustSales}>
+                    <c-customer-sales-summary></c-customer-sales-summary>
+                </template>
+                <template if:true={showDealerBilling}>
+                    <c-dealer-billing></c-dealer-billing>
+                </template>
+                <template if:true={showPgTarget}>
+                    <c-product-group-sales-target></c-product-group-sales-target>
+                </template>
+                <template if:true={showCustMonthly}>
+                    <c-customer-monthly-sales></c-customer-monthly-sales>
+                </template>
+                <template if:true={showEmpPerf}>
+                    <c-employee-performance></c-employee-performance>
+                </template>
+            </main>
+        </div>
+    </div>
+</template>

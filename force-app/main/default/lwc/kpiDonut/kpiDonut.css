@@ -1,0 +1,125 @@
+.donut-container {
+  height: auto;
+  padding: 10px;
+  border-radius: 8px;
+  color: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  width: 185px;
+}
+@media only screen and (max-width: 767px) {
+    .donut-container {
+        padding: 4px;
+    }
+}
+/* .donut-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.label {
+  font-weight: 600;
+  font-size: 18px;
+  margin-left: 8px;
+  flex-shrink: 0;
+  max-width: 80px;
+  word-wrap: break-word;
+} */
+
+.donut-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LEFT SIDE - LABEL */
+.label {
+  flex: 0 0 50%; 
+  font-weight: 600;
+  font-size: 18px;
+  margin-left: 8px;
+  word-wrap: break-word;
+}
+
+/* RIGHT SIDE - SVG */
+.circular-chart {
+  flex: 0 0 50%; 
+  width: 100%;
+  height: auto;
+  max-width: 80px; 
+  margin-left: auto;
+}
+.circle-bg {
+  fill: none;
+  stroke: #919191;
+  stroke-width: 3.8;
+}
+.circle {
+  fill: none;
+  stroke: white;
+  stroke-width: 3.8;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transition: stroke-dashoffset 0.5s;
+}
+.percentage {
+  fill: white;
+  font-size: 6px;
+  text-anchor: middle;
+  font-weight: 700;
+}
+@media only screen and (max-width: 767px) {
+    .cardWidth {
+        width: 155px;
+    }
+}
+@media only screen and (min-width: 1281px) and (max-width: 1440px) {
+    .cardWidth {
+      width: 186px;
+    }
+}
+@media only screen and (min-width: 1441px) {
+    .cardWidth {
+        width: 297px;
+    }
+}
+@media only screen and (max-width: 767px) {
+  .labelPadding {
+    font-size: 14px;
+    /* max-width: 70px; */
+    margin-left: 0;
+  }
+}
+@media only screen and (min-width: 1281px) and (max-width: 1440px) {
+  .labelPadding {
+    font-size: 20px;
+    margin-left: 10px;
+    max-width: none;
+  }
+}
+@media only screen and (min-width: 1441px) {
+  .labelPadding {
+    font-size: 20px;
+    margin-left: 20px;
+    max-width: none;
+  }
+}
+/* .circular-chart {
+  width: 80px;
+  height: 80px;
+} */
+@media only screen and (max-width: 767px) {
+  .circular-chart {
+    flex: 0 0 50%;
+    width: 70px;
+    height: 70px;
+  }
+}
+@media only screen and (min-width: 1441px) {
+  .circular-chart {
+       flex: 0 0 50%;
+    width: 80px;
+    height: 80px;
+    margin-right: 25px;
+  }
+}

@@ -1,0 +1,68 @@
+.inventory-management .card-container {
+  gap: 1rem;
+  flex-wrap: wrap;
+  display: flex;
+}
+.inventory-management .card-container .grey-card {
+  background: #F4F4F4;
+  width: 47%;
+  margin: 1rem 0 0 0;
+  padding: 1.5rem 1rem;
+  -moz-border-radius: 0.5rem;
+  -webkit-border-radius: 0.5rem;
+  border-radius: 0.5rem;
+  text-align: center;
+}
+.inventory-management .card-container .grey-card .card-value {
+  color: #1A1A1A;
+  font-size: 2rem;
+  line-height: 2.5rem;
+  font-weight: 500;
+}
+.inventory-management .card-container .grey-card .card-label {
+  color: #1A1A1A;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  margin: 0.5rem 0 0 0;
+}
+.inventory-management .grey-section {
+  background: #F4F4F4;
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem;
+  position: relative;
+  -moz-border-radius: 0.5rem;
+  -webkit-border-radius: 0.5rem;
+  border-radius: 0.5rem;
+  text-align: center;
+}
+.inventory-management .grey-section .title {
+  color: #1A1A1A;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  margin: 0 0 1rem 0;
+  text-align: left;
+}
+.inventory-management .grey-section .percentage {
+  color: #181818;
+  font-size: 1.5rem;
+  line-height: 2.25rem;
+  font-weight: 400;
+  margin: 1rem 0 0 0;
+}
+
+@media only screen and (min-width: 768px) {
+  .inventory-management .card-container {
+    flex-wrap: nowrap;
+  }
+  .inventory-management .card-container .grey-card {
+    width: 25%;
+    padding: 1.5rem;
+  }
+  .inventory-management .card-container .grey-card .card-value {
+    font-size: 2.25rem;
+    line-height: 3.375rem;
+  }
+}

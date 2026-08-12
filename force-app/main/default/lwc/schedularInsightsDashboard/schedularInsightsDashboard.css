@@ -1,0 +1,316 @@
+.mainDivTravelInsights {
+    background-color: #f4f6f9;
+}
+.wrapper {
+    /* padding: 1rem; */
+    background: #F3F3F3;
+}
+@media (max-width: 767px) {
+    .wrapper {
+        background: #F3F3F3;
+        padding: 0% !important;
+    }
+}
+@media (max-width: 767px) {
+    .mainDivTravelInsights{
+        background-color: #F3F3F3;
+        padding: 0% !important;
+    }
+}
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    background: linear-gradient(90deg, #6DA2EA, #DFB5FF);
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+.title-section h2 {
+    margin: 0;
+    font-size: 23px;
+}
+.travelInsightName{
+    padding-bottom: 10px;
+}
+@media (max-width: 767px) {
+    .title-section h2 {
+        margin: 0;
+        font-size: 18px;
+    }
+}
+.createdOn{
+    font-size: 15px;
+}
+@media (max-width: 767px) {
+    .createdOn{
+        font-size: 12px;
+    }
+}
+.status-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+.approvedButtonCss {
+    display: inline-flex;
+    align-items: center;
+    background-color: #00C6B7;
+    border-radius: 40px;
+    padding: 3px 10px 3px 2px;
+    font-weight: 400;
+    font-size: 14px;
+    color: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.pendingButtonCss{
+    display: inline-flex;
+    align-items: center;
+    background-color: #FF9A3C;
+    border-radius: 40px;
+    padding: 3px 10px 3px 2px;
+    font-weight: 400;
+    font-size: 14px;
+    color: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.approvedButtonCss .icon-wrapper {
+    background-color: white;
+    border-radius: 50%;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    width: 24px;
+    height: 24px;
+}
+.pendingButtonCss .icon-wrapper {
+    background-color: white;
+    border-radius: 50%;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    width: 24px;
+    height: 24px;
+}
+.approvedButtonCss .check-icon {
+    --sds-c-icon-color-foreground-default: #00C6B7;
+}
+.pendingButtonCss .check-icon {
+    --sds-c-icon-color-foreground-default: #FF9A3C;
+}
+.noBeatText{
+    font-size: 16px;
+    font-weight: 600;
+    padding: 5px;
+}
+.travelName {
+    color: #0158A5;
+    font-size: 20px;
+    font-weight: 600;
+	margin-bottom: 10px;
+}
+
+.custom-card {
+    background: linear-gradient(to right, #62b4f1, #d4a3f7);
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+	min-height: 100px;
+}
+
+.title-text {
+    font-size: 20px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.5rem;
+
+}
+
+.body-text{
+	font-size: 14px;
+	font-weight: 400;
+	color: white;
+
+}
+
+/* .status-pill {
+    background-color: #00d8a1;
+    color: white;
+    border-radius: 20px;
+    padding: 0.3rem 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 500;
+} */
+.status-pill {
+    margin-left: 8px;
+    background-color: #e0e0e0;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 12px;
+}
+.icon-circle {
+    background-color: white;
+    border-radius: 50%;
+    padding: 4px;
+    display: inline-flex;
+    align-items: left;
+    justify-content: left;
+    width: 24px;
+    height: 24px;
+	align-items: start;
+	margin-right : 5px;
+}
+
+
+.summary-card {
+    height: 100px;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+	gap: 5px;
+	row-gap : 5px;
+}
+
+
+.circular-chart {
+    width: 70px;
+    height: 70px;
+    
+}
+
+.circle-bg {
+    fill: none;
+    stroke: #d3d3d3;
+    stroke-width: 3.8;
+}
+
+.circle {
+    fill: none;
+    stroke: white;
+    stroke-width: 3.8;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.6s ease 0s;
+}
+
+.percentage {
+    fill: white;
+    font-size: 8px;
+    text-anchor: middle;
+	font-weight: 400;
+}
+
+.card-title {
+    font-size: 20px;
+    margin-bottom: 0.5rem;
+	text-align: left;
+}
+.card {
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 10px;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.date {
+    color: #1589EE;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    color: #403d3d;
+}
+.row > div {
+    flex: 1;
+    min-width: 0;
+    padding-right: 10px;
+}
+.mobileCardLeft{
+    font-weight: 500;
+    font-size: 12px;
+    color: black;
+}
+.mobileCardRight{
+    font-weight: 500;
+    font-size: 12px;
+    color: #838383;
+}
+.card-value {
+    font-size: 1.2rem;
+}
+
+.tabslabel.slds-is-active {
+    color: #0070d2;
+    font-weight: bold;
+    border-bottom: 2px solid #0070d2;
+}
+.tabslabel{
+	font-size : 13px;
+	font-weight: 700;
+	color: #080707;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+th, td {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+th {
+    background: #2b77da;
+    color: white;
+    font-weight: 500;
+}
+.status-pill-table {
+    padding: 2px 10px;   
+    border-radius: 12px;
+    font-weight: 600;
+}
+.dashboard {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.formattedMonth{
+    background: #6CA1E9;
+    color: white;
+    font-size: 25px;
+    font-weight: 600;
+    border-radius: 6px;
+    text-align: center;
+}
+.formattedMonthWidth{
+    padding: 33px;
+    width: 200px;
+}
+@media only screen and (min-width: 1441px) {
+    .formattedMonthWidth{
+        padding: 29px;
+        width: 300px;
+    }
+}

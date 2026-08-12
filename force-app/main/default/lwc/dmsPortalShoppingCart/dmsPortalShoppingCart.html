@@ -1,0 +1,541 @@
+<template>
+    <template if:false={isLoading}>
+        <template if:true={mainScreen}>
+            <div>
+                <div class="row">
+                    <!-- Left section -->
+                    <div class="d-flex justify-content-between mb-3 flex-wrap gap-2">
+                        <span class="heading">Shopping Cart</span>
+                        <template if:true={draftOrder}>
+                            <template if:false={draftOrder.QuoteId}>
+                                <div class="bg-blue confirm-btn align-content-center" data-id="oemInventory" onclick={openComponent}>Add More Products</div>
+                            </template>
+                        </template>
+                    </div>
+                    <div class="col-12 col-lg-8 mb-4">
+                        <!-- Cart item -->
+                        <template if:true={hasCartItems}>
+                            <!-- Desktop Table View -->
+                            <div class="d-none d-lg-block card mb-3">
+                                <div class="card-header bg-light">
+                                    <div class="row">
+                                        <div class="col-3"><strong>PRODUCT DETAILS</strong></div>
+                                        <div class="col-3 text-center"><strong>QUANTITY</strong></div>
+                                        <div class="col-2 text-center"><strong>TOTAL WEIGHT in KG</strong></div>
+                                        <div class="col-2 text-center"><strong>UOM</strong></div>
+                                        <div class="col-2 text-center"><strong>PRICE</strong></div>
+                                    </div>
+                                </div>
+                                <div class="card-body p-0">
+                                    <template for:each={shoppingCartItems} for:item="cartItem">
+                                        <div key={cartItem.Id} class="row align-items-center p-3 border-bottom">
+                                            <div class="col-3">
+                                                <div class="d-flex flex-column align-items-center">
+                                                    <img src={cartItem.imageUrl} alt="Product" class="me-3" style="width: 60px;" />
+                                                    <div>
+                                                        <div class="pdt-name">{cartItem.Name}</div>
+                                                        <div class="pdt-type">{cartItem.Type}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-3 text-center">
+                                                <div class="d-flex align-items-center justify-content-center gap-2">
+                                                    <template if:false={hasQuote}>
+                                                        <div class="quantity-btn bg-blue" data-id={cartItem.Id} onclick={handleMinus}>-</div>
+                                                        <!-- <span class="quantity-display"> -->
+                                                            <input class="quantity-display quantity-input" data-id={cartItem.Id} type="number" onblur={handleQuantityInput} value={cartItem.Quantity}/>
+                                                        <!-- </span> -->
+                                                        <div class="quantity-btn bg-blue" data-id={cartItem.Id} onclick={handlePlus}>+</div>
+                                                    </template>
+                                                    <template if:true={hasQuote}>
+                                                        <div class="quantity-btn bg-blue" data-id={cartItem.Id} onclick={handleMinus}>-</div>
+                                                        <!-- <span class="quantity-display"> -->
+                                                            <input class="quantity-display quantity-input" data-id={cartItem.Id} type="number" onblur={handleQuantityInput} value={cartItem.Quantity} disabled/>
+                                                        <!-- </span> -->
+                                                         <template if:false={cartItem.hidePlus}>
+                                                            <div class="quantity-btn bg-blue" data-id={cartItem.Id} onclick={handlePlus}>+</div>
+                                                        </template>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                            <div class="col-2 text-center">
+                                                <span class="pdt-type">{cartItem.Weight} kg</span>
+                                            </div>
+                                            <div class="col-2 text-center">
+                                                <span class="pdt-type">{cartItem.UOM}</span>
+                                            </div>
+                                            <div class="col-2 text-center">
+                                                <div class="d-flex flex-column align-items-center justify-content-center gap-3">
+                                                    <span class="main-text">{cartItem.Price}</span>
+                                                    <template if:false={hasQuote}>
+                                                        <div class="delete ms-2" data-id={cartItem.Id} onclick={handleDelete}>
+                                                            <i class="fa-solid fa-trash-can" data-id={cartItem.Id}></i>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+
+                           <!-- Mobile Card View -->
+                            <div class="d-block d-lg-none">
+                                <template for:each={shoppingCartItems} for:item="cartItem">
+                                    <div key={cartItem.Id} class="card mb-3">
+                                        <div class="card-body">
+
+                                            <!-- Header: Image + Name + Delete -->
+                                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                                <div class="d-flex align-items-center">
+                                                    <img src={cartItem.imageUrl} alt="Product" class="me-3" style="width: 50px;" />
+                                                    <div>
+                                                        <div class="pdt-name">{cartItem.Name}</div>
+                                                        <div class="pdt-type">{cartItem.Type}</div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Delete only when not Quote -->
+                                                <template if:false={hasQuote}>
+                                                    <div class="delete" data-id={cartItem.Id} onclick={handleDelete}>
+                                                        <i class="fa-solid fa-trash-can" data-id={cartItem.Id}></i>
+                                                    </div>
+                                                </template>
+                                            </div>
+
+                                            <!-- Quantity / Weight / UOM -->
+                                            <div class="row text-center mb-2">
+                                                <div class="col-4">
+                                                    <div class="small-text">Quantity</div>
+
+                                                    <div class="d-flex align-items-center justify-content-center gap-2 mt-1">
+
+                                                        <div class="quantity-btn bg-blue" data-id={cartItem.Id} onclick={handleMinus}>-</div>
+
+                                                        <!-- If NOT Quote -->
+                                                        <template if:false={hasQuote}>
+                                                            <input
+                                                                class="quantity-display quantity-input"
+                                                                data-id={cartItem.Id}
+                                                                type="number"
+                                                                onblur={handleQuantityInput}
+                                                                value={cartItem.Quantity}
+                                                            />
+                                                            <div class="quantity-btn bg-blue" data-id={cartItem.Id} onclick={handlePlus}>+</div>
+                                                        </template>
+
+                                                        <!-- If Quote -->
+                                                        <template if:true={hasQuote}>
+                                                            <input
+                                                                class="quantity-display quantity-input"
+                                                                data-id={cartItem.Id}
+                                                                type="number"
+                                                                value={cartItem.Quantity}
+                                                                disabled
+                                                            />
+
+                                                            <template if:false={cartItem.hidePlus}>
+                                                                <div class="quantity-btn bg-blue" data-id={cartItem.Id} onclick={handlePlus}>+</div>
+                                                            </template>
+                                                        </template>
+
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-4">
+                                                    <div class="small-text">Total Weight in KG</div>
+                                                    <div class="pdt-type mt-1">{cartItem.Weight} kg</div>
+                                                </div>
+
+                                                <div class="col-4">
+                                                    <div class="small-text">UOM</div>
+                                                    <div class="pdt-type mt-1">{cartItem.UOM}</div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Price -->
+                                            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                                <span class="small-text">Price:</span>
+                                                <span class="main-text">{cartItem.Price}</span>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+
+                        </template>
+
+                        <template if:false={hasCartItems}>
+                            <div class="cards">
+                                <div class="card-body"> 
+                                    <h3 class="card-title" style="font-weight: bolder;">No Items in Cart</h3>
+                                    <p class="card-text">Your shopping cart is currently empty. Please add items to your cart to proceed with the order.</p>
+                                </div>      
+                            </div>
+                        </template>
+
+                        <!-- Order Summary Section -->
+                        <template if:true={hasCartItems}>
+                            <div class="card mb-3">
+                                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                                    <strong>ORDER SUMMARY</strong>
+                                    <i class="fa-solid fa-gift discount-gift" onclick={handleShowDiscountInfo}></i>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-6 col-md-4">
+                                            <div class="small-text">Items Count</div>
+                                            <div class="pdt-type">{totalItemsCount} item(s)</div>
+                                        </div>
+                                        <div class="col-6 col-md-4">
+                                            <div class="small-text">Total Weight</div>
+                                            <div class="pdt-type">{totalCartWeight} kg</div>
+                                        </div>
+                                        <div class="col-12 col-md-4 mt-2 mt-md-0">
+                                            <div class="small-text">Item Total</div>
+                                            <div class="main-text">{itemTotalFormatted}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- Offer section -->
+                        <!-- <template if:true={hasSchemes}>
+                            <template for:each={schemes} for:item="scheme">
+                                <template if:true={scheme.applicable}>
+                                    <div key={scheme.Id} class="card mb-3 bg-blue text-white p-3 d-flex flex-md-row justify-content-between align-items-center">
+                                        <div class="p-1"> 
+                                            <div class="main-text">
+                                                {scheme.Title__c}
+                                            </div>
+                                            <div class="small-detail">
+                                                {scheme.Notes__c}
+                                            </div>
+                                        </div>
+                                        <div if:false={scheme.applied} class="apply-btn text-dark mt-3 mt-md-0" data-id={scheme.Id} onclick={applyScheme}>APPLY NOW</div>
+                                        <div if:true={scheme.applied} class="remove-btn text-dark mt-3 mt-md-0" data-id={scheme.Id} onclick={removeScheme}>REMOVE</div>
+                                    </div>
+                                </template>
+                                <template if:false={scheme.applicable}>
+                                    <div key={scheme.Id} class="card mb-3 bg-grey p-3 d-flex flex-md-row justify-content-between align-items-center">
+                                        <div class="p-1"> 
+                                            <div class="main-text">
+                                                {scheme.Title__c}
+                                            </div>
+                                            <div class="small-detail">
+                                                {scheme.Notes__c}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                        </template>
+                        <template if:false={hasSchemes}>
+                            <div class="card mb-3 bg-grey p-3 d-flex flex-md-row justify-content-between align-items-center">
+                                <div class="p-1"> 
+                                    <div class="main-text">
+                                        No Offers Available
+                                    </div>
+                                    <div class="small-detail">
+                                        Currently, there are no offers available for your cart. Please check back later for exciting deals and discounts.
+                                    </div>
+                                </div>      
+                            </div>
+                        </template> -->
+
+                        <!-- Address section -->
+                        <div class="card p-3 address-section">
+                            <template if:true={formattedAddresses}>
+                                <p style="color:#0073c2;padding:0px;margin:3px;" >Shipping Address</p>
+                                <template for:each={formattedAddresses} for:item="addr">
+                                    <div key={addr.Id} class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="address" checked />
+                                        <label class="form-check-label option" >
+                                            {addr.address}
+                                        </label>
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:false={formattedAddresses}>
+                                <div class="no-address">
+                                    <p class="card-text">You don't have any selected shipping address.</p>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Right section: Bill Summary -->
+                    <template if:true={showBill}>
+                        <div class="col-12 col-lg-4">
+                            <div class="card p-3">
+                                <p class="main-text mb-3">BILL DETAILS</p>
+                                <div class="pdt-type d-flex justify-content-between">
+                                    <span>Item Total</span>
+                                    <span>{itemTotalFormatted}</span>
+                                </div>
+                                <!-- SCHEME DISCOUNT SECTION -->
+                                <div if:true={schemeApplied} class="scheme pdt-type d-flex justify-content-between position-relative">
+                                    <span class="d-flex align-items-center">
+                                        Scheme Discount
+                                        <i class="fa-solid fa-circle-info scheme-info-icon ms-1"
+                                            onmouseover={showTooltip}
+                                            onmouseout={hideTooltip}
+                                            onclick={toggleTooltip}>
+                                        </i>
+                                        <!-- Tooltip BELOW the icon -->
+                                        <template if:true={tooltipVisible}>
+                                            <div class="tooltip-box scheme-tooltip">
+                                                <p><b>Scheme Applied:</b> {applicableScheme.Name}</p>
+                                                <p><b>Basis:</b> {applicableScheme.Scheme_Type__c}</p>
+                                                <p><b>Percentage:</b> {applicableScheme.Discount__c}%</p>
+                                                <p><b>Current Order Discount:</b> {currentOrderDiscountFormatted}</p>
+                                                <p><b>Extra Discount:</b> {extraDiscountFormatted}</p>
+                                                <p><b>Extra Discount Info:</b> {discountInfo}</p>
+                                                <!-- Arrow -->
+                                                <span class="tooltip-arrow"></span>
+                                            </div>
+                                        </template>
+                                    </span>
+                                    <span>{totalDiscountFormatted}</span>
+                                </div>
+                                <div class="pdt-type d-flex justify-content-between">
+                                    <span>CGST</span>
+                                    <span>{cgstFormatted}</span>
+                                </div>
+                                <div class="pdt-type d-flex justify-content-between">
+                                    <span>SGST</span>
+                                    <span>{sgstFormatted}</span>
+                                </div>
+                                <div class="pdt-type d-flex justify-content-between">
+                                    <span>IGST</span>
+                                    <span>{igstFormatted}</span>
+                                </div>
+                                <hr />
+                                <div class="main-text d-flex justify-content-between">
+                                    <span>Bill Total</span>
+                                    <span>{billTotalFormatted}</span>
+                                </div>
+                                <!-- Mobile Summary -->
+                                <div class="d-block d-lg-none mt-3 pt-3 border-top">
+                                    <div class="pdt-type d-flex justify-content-between">
+                                        <span>Items Count</span>
+                                        <span>{totalItemsCount} item(s)</span>
+                                    </div>
+                                    <div class="pdt-type d-flex justify-content-between">
+                                        <span>Total Weight</span>
+                                        <span>{totalCartWeight}</span>
+                                    </div>
+                                </div>
+                                <template if:true={shoppingCartItems}>
+                                    <div class="bg-blue w-100 mt-3 text-center confirm-btn"
+                                        onclick={sendOTPToDealer}>
+                                        CONFIRM & PROCEED
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            
+            <!-- Rest of your existing modals and side panels remain unchanged -->
+            <template if:true={addNewAddrComp}>
+                <div class="back-drop" onclick={closeSidePanel}></div>
+                <c-dms-reusable-address-panel onclosesidepanel={hideSidePanel} is-address-details="true" logged-account={loggedAccount}></c-dms-reusable-address-panel>
+            </template>
+            <template if:true={showClearCart}>
+                <div class="modal fade show d-block schemeSuccesModal" tabindex="-1" role="dialog">
+                    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+                        <div class="modal-content rounded-4 shadow-sm">
+                            <i class="error pb-4 fa-solid fa-circle-exclamation slds-align_absolute-center slds-m-top_medium"></i>
+                            <div class="modal-body slds-align_absolute-center flex-column">
+                                <div class="main-text">Quote Expired</div>
+                                <div class="pdt-type">Please Clear Cart to proceed ahead!</div>
+                            </div>
+                            <div class="modal-footer d-flex justify-content-center border-0">
+                                <button type="button" class="btn cstm-modal-cont-btn" onclick={handleCloseModal}>
+                                    CLEAR CART
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-backdrop fade show"></div>
+            </template>
+            <template if:true={showEnterOtpModal}>
+                <div class="modal fade show d-block schemeSuccesModal" tabindex="-1" role="dialog">
+                    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+                        <div class="modal-content rounded-4 shadow-sm">
+                           <div onclick={handleOTPCancel}> <button
+                                type="button"
+                                class="modal-close-btn"
+                                onclick={handleOTPCancel}>
+                                &times;
+                            </button></div>
+                            <div class="modal-body slds-align_absolute-center flex-column">
+                                <div class="main-text2">Enter OTP</div>
+                                <div class="pdt-type">Enter the 6-digit OTP sent to {dealerEmail}.</div>
+                            </div>
+                            <div class="otp-container slds-m-top_medium">
+                                <input type="text" maxlength="1" class="otp-input" data-index="0" onkeyup={handleOtpChange} placeholder="0"/>
+                                <input type="text" maxlength="1" class="otp-input" data-index="1" onkeyup={handleOtpChange} placeholder="0"/>
+                                <input type="text" maxlength="1" class="otp-input" data-index="2" onkeyup={handleOtpChange} placeholder="0"/>
+                                <input type="text" maxlength="1" class="otp-input" data-index="3" onkeyup={handleOtpChange} placeholder="0"/>
+                                <input type="text" maxlength="1" class="otp-input" data-index="4" onkeyup={handleOtpChange} placeholder="0"/>
+                                <input type="text" maxlength="1" class="otp-input" data-index="5" onkeyup={handleOtpChange} placeholder="0"/>
+                            </div>
+                            <template if:true={showInvalidOtp}>
+                                <p style="color: rgb(204, 20, 20);font-size:small;margin-top:2px" class="slds-text-align_center">{errorMsg}</p>
+                            </template>
+                            <p style="color: #1c47d1;margin-top:2px;font-size:small"><u><a href="javascript:void(0);" onclick = {sendOTPToDealer} >Resend Code</a></u></p>
+                            <div class="modal-footer d-flex justify-content-center border-0">
+                                <button class="btn vw-pdt-btn w-50" onclick={handleOTPSubmit}>
+                                    Verify OTP
+                                </button>
+                                <button class="btn cstm-btn-outline rounded-3" onclick={handleOTPCancel}>Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-backdrop fade show"></div>
+            </template>
+
+            <template if:true={showEmailNotFound}>
+                <div class="modal fade show d-block schemeSuccesModal" tabindex="-1" role="dialog">
+                    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+                        <div class="modal-content rounded-4 shadow-sm">
+                           <div onclick={handleOTPCancel}> <button
+                               type="button"
+                               class="modal-close-btn"
+                               onclick={handleOTPCancel}>
+                               &times;
+                           </button></div>
+                            <i class="error pb-4 fa-solid fa-circle-exclamation slds-align_absolute-center slds-m-top_medium"></i>
+                            <div class="modal-body slds-align_absolute-center flex-column">
+                                <div class="main-text">Oops!</div>
+                                <div class="pdt-type">{errorMessage}.</div>
+                            </div>
+                            <div class="modal-footer d-flex justify-content-center border-0">
+                                <button type="button" class="btn cstm-modal-cont-btn" onclick={handleOTPCancel}>
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-backdrop fade show"></div>
+            </template>
+
+
+
+
+
+
+            <template if:true={schemeInfoModal}>
+                <div class="modal fade show d-block schemeSuccesModal" tabindex="-1" role="dialog">
+                    <div class="modal-dialog modal-dialog-centered" role="document">
+                        <div class="modal-content rounded-4 shadow-sm">
+                            <template if:true={applicableScheme}>
+                                <div class="modal-header slds-align_absolute-center">
+                                    <img src={image1} alt="Scheme Applied">
+                                </div>
+                            </template>
+                            <div class="modal-body slds-align_absolute-center flex-column">
+                                <template if:true={applicableScheme}>
+                                    <div class="main-text">Scheme Applied Successfully</div>
+                                    <div class="pdt-type">The discount has been applied to your cart</div>
+                                </template>
+                                <template if:true={getHigherScheme}>
+                                    <div class="flex-column mt-2">
+                                        <div class="suggestion-title">Don't miss out on the below Schemes :-</div>
+
+                                        <ul class="suggestion-list">
+                                            <template for:each={higherSchemesSuggestions} for:item="item">
+                                                <li key={item.schemeName} class="suggestion-item">
+                                                    <template if:true={item.weight}>
+                                                        Please add <strong>{item.remainingToQualify} kg</strong> of 
+                                                        <strong> {item.family}</strong> products more 
+                                                        to get <strong>{item.discountIncreasePct}%</strong> more discount.
+                                                    </template>
+
+                                                    <template if:true={item.quantity}>
+                                                        Please add <strong>{item.remainingToQualify} units</strong> of 
+                                                        <strong> {item.family}</strong> products more 
+                                                        to get <strong>{item.discountIncreasePct}%</strong> more discount.
+                                                    </template>
+
+                                                    <template if:true={item.value}>
+                                                        Please add <strong>{item.remainingToQualify}</strong> worth of 
+                                                        <strong> {item.family}</strong> products more 
+                                                        to get <strong>{item.discountIncreasePct}%</strong> more discount.
+                                                    </template>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="modal-footer d-flex justify-content-center border-0">
+                                <button type="button" class="btn cstm-modal-cont-btn" onclick={handleCloseModal} disabled={isSubmitDisabled}>
+                                    CONTINUE
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-backdrop fade show"></div>
+            </template>
+            <template if:true={showErrorModal}>
+                <div class="modal fade show d-block error-modal" tabindex="-1" role="dialog">
+                    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+                        <div class="modal-content rounded-4 shadow-sm">
+                            <div class="modal-body">
+                                <i class="error pb-4 fa-solid fa-circle-exclamation"></i>
+                                <p class="fw-bold h5">Scheme is already applied for this Product Family</p> 
+                                <div class="d-flex flex-row gap-3 justify-content-center">
+                                    <button class="btn cstm-btn-outline rounded-3" onclick={handleCloseModal}>BACK</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-backdrop fade show"></div>
+            </template>
+        </template>
+        
+        <!-- Order Placed Screen (unchanged) -->
+        <template if:true={orderPlacedScreen}>
+            <div class="d-flex justify-content-center w-100">
+                <div class="cstm-box d-flex flex-column align-items-center text-center px-3 py-4">
+                    <img src={image2} width="250" alt="Order Placed" class="img-fluid mb-3">
+                    <div class="d-flex flex-column align-items-center text-center w-100">
+                        <div class="mb-2 fw-bold fs-5">Order Placed</div>
+                        <div class="mb-3">
+                            Yaay! your order has been placed successfully. You can track your order status from Orders.
+                        </div>
+                        <div class="d-flex flex-row justify-content-center gap-2 w-100">
+                            <button type="button" class="btn vw-pdt-btn w-100" data-id="oemInventory" onclick={openComponent}>
+                                VIEW PRODUCTS
+                            </button>
+                            <button type="button" class="btn vw-ordr-btn w-100" data-id="orders" onclick={openComponent}>
+                                VIEW ALL ORDERS
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </template>
+    
+    <!-- Loading Screen (unchanged) -->
+    <template if:true={isLoading}>
+        <div class="modal fade show d-block add-to-cart" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-dialog-centered justify-content-center" role="document">
+                <span class="loader"></span>
+            </div>
+        </div>
+        <div class="modal-backdrop fade show"></div>
+    </template>
+</template>

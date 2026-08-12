@@ -1,0 +1,155 @@
+<!--
+@description       : 
+@author            : Guru Charan/Amar
+@group             : 
+@last modified on  : 04-28-2023
+@last modified by  : Guru Charan/Amar
+-->
+
+<template>
+	<div class="slds-box slds-theme--default">
+		<div class=" slds-grid slds-wrap slds-text-color_inverse" style="background:#E4E5E8">
+			<div class="slds-col slds-size_6-of-12 slds-p-top_medium slds-p-left_medium">
+				<h2 class="slds-text-heading_medium" style="padding-bottom:5px; padding-top:-5px;">
+
+					<strong style="color:#270086; font-size:20px; margin-right:15px;"> Warehouse Products</strong>
+				</h2>
+			</div>
+		</div>
+	</div>
+
+	
+	<!-- <div style="display: flex;justify-content: flex-end; padding-top:1px; padding-bottom:1px;padding-right:6px;">
+
+		<lightning-input type="text"  name="Total weight" value={totalFinalQuan}  disabled></lightning-input>
+
+		<lightning-input type="search" value={searchKey} onkeyup={handleKeyChange} autocomplete="off"
+			placeholder="Search..." maxlength="70" style="color:black"></lightning-input>
+	</div> -->
+
+	<div class="header-bar">
+    <div class="left-section">
+        <label class="weight-label">Total Weight:</label>
+        <lightning-input type="text" name="Total weight" value={totalFinalQuaninTon} disabled class="weight-input"></lightning-input>
+         <label class="weight-label">Total Quantity:</label>
+        <lightning-input type="text" name="Total weight" value={finalQuan} disabled class="weight-input"></lightning-input>
+    </div>
+
+    <div class="right-section">
+        <lightning-input type="search" 
+            value={searchKey} 
+            onkeyup={handleKeyChange} 
+            autocomplete="off"
+            placeholder="Search..." 
+            maxlength="70"
+            class="search-input">
+        </lightning-input>
+    </div>
+</div>
+
+
+	<lightning-card label="ProductWareHouse List">
+		<div style="overflow-x: auto;">
+		<table class="slds-table slds-table_cell-buffer slds-table_bordered " role="grid">
+			<thead>
+				<tr>
+					<th scope="col">Select</th>
+					<th scope="col">S.No</th>
+					<th scope="col">Product Name</th>
+					<th scope="col">Current Inventory</th>
+					<th scope="col">Quantity To Transfer</th>
+					<th scope="col">Weight per Unit</th>
+					<th scope="col">Total Weight</th>
+					<th scope="col">Remaining Quantity</th>
+				</tr>
+			</thead>
+			<tbody>
+				<template for:each={paginatedInventories} for:item="obj" for:index="index">
+					<tr key={obj.Id} style="padding-top:1px; padding-bottom:1px;">
+						<td>
+							<lightning-input type="checkbox" data-index="checkbox" data-id={obj.Id}
+								checked={obj.checkedvalue} onchange={changeHandler}></lightning-input>
+						</td>
+						<td>{obj.serialNumber}</td>	
+						<td>
+							<lightning-input type="text" data-id={obj.Id} name="Name" value={obj.Product_Name__c}
+								disabled></lightning-input>
+						</td>
+
+						<!-- <td>
+                  <lightning-input type="text" data-id={obj.Id} name="Current Inventory" value={obj.Total_Inventory__c} disabled></lightning-input>
+                </td> -->
+
+						<td>
+							<lightning-input type="text" data-id={obj.Id} name="Current Inventory"
+								value={obj.currentInven} disabled></lightning-input>
+						</td>
+
+						<!-- <td>
+                  <lightning-input  type="text" data-id={obj.Id} name="Quantity To Transfer" value={obj.In_transit_Quantity__c}  onchange={handleInputChange} disabled={obj.onSelectEnable}></lightning-input>
+                </td> -->
+						<td>
+							<lightning-input type="text" data-id={obj.Id} name="Quantity To Transfer" data-index={obj.index}
+								value={obj.qtyToTransfer} onchange={handleInputChange} disabled={obj.onSelectEnable}>
+							</lightning-input>
+						</td>
+
+						<td>
+							<lightning-input type="text" data-id={obj.Id} name="Weight per unit" data-index={obj.index}
+								value={obj.weightperUnit}  disabled>
+							</lightning-input>
+						</td>
+
+						<td>
+							<lightning-input type="text" data-id={obj.Id} name="Total weight" data-index={obj.index}
+								value={obj.totalQuan}  disabled>
+							</lightning-input>
+						</td>
+
+						<!-- <td>
+                  <lightning-input type="text" data-id={obj.Id} name="RemainQuant" value={obj.RemainQuant} disabled></lightning-input>
+                </td> -->
+						<td>
+							<lightning-input type="text" data-id={obj.Id} name="RemainQuant"
+								value={obj.Actual_Inventory__c} disabled></lightning-input>
+						</td>
+					</tr>
+				</template>
+
+				
+
+			</tbody>
+		</table>
+		</div>
+		<template if:true={recList}>
+                <div class="slds-m-bottom_medium paginatedCol">
+                    <!-- <c-custom-pagination-comp  list={recList} onpagechanged={jobPaginationCallback}></c-custom-pagination-comp> -->
+					 <c-custom-pagination-comp  list={recList} onpagechanged={jobPaginationCallback}></c-custom-pagination-comp>
+                </div>
+            </template>
+
+		<!--div style="padding-bottom:4px; padding-top:4px;">
+          <button style="margin-left:45%;" onclick={prevpage}>
+              <lightning-icon icon-name="utility:chevronleft" onclick={prevpage} size="small" disabled={disable} variant="brand"></lightning-icon>
+          </button>&nbsp;
+          <button>
+              <lightning-icon icon-name="utility:chevronright" onclick={nextpage} size="small" disabled={disable} variant="brand"></lightning-icon>
+          </button>
+    </div-->
+		<br/>
+		<div class="slds-grid slds-grid_vertical-align-center slds-grid_align-center slds-modal__footer"
+			style="padding-top:5px; padding-bottom:5px;">
+		
+			<div class="slds-col">
+				<span>
+            <lightning-button  variant="neutral"  label="Cancel" class="slds-align_absolute-center" title="cancel" onclick={closeModal}></lightning-button>
+          </span>
+			</div>	&nbsp;&nbsp;
+			<div class="slds-col">
+				<span>
+            <lightning-button  variant="brand"  label="Save" class="slds-align_absolute-center" title="Save" disabled={SaveDisable} onclick={ONSave}></lightning-button>
+          </span>
+			</div>
+		</div>
+	</lightning-card>
+</template>

@@ -1,0 +1,149 @@
+.heading {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-top: 0.25rem;
+    text-align: center;
+}
+.sub-heading {
+    padding: 0.5rem;
+    font-size: 15px;
+    font-weight: 400;
+}
+.not-found {
+    padding: 0.5rem;
+    font-size: 15px;
+    font-weight: 500;
+    color: red;
+}
+.table-container {
+    overflow-x: auto;
+    margin-top: 1rem;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 5px;
+    overflow: hidden;
+}
+th, td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #111010;
+}
+th {
+    background: #565656;
+    color: white;
+    font-weight: 800;
+}
+.line {
+    margin: 0.5rem 0;
+}
+.table-container table tr th,
+.table-container table tr td {
+    padding: 0.5rem;
+    border: 1px solid #747474;
+}
+.table-container table tr .select {
+    text-align: center;
+}
+.table-container table tr {
+    font-size: 15px;
+}
+.footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    font-size: 12px;
+}
+.project-box{
+  /* background:#fff8ef;          */
+  padding:0.75rem 1rem;
+  border-radius:0.25rem;
+  /* height: 150px !important; */
+}
+
+.project-label{
+  font-weight:600;
+  color:#514f4d;              
+  margin-bottom:0.4rem;
+  font-size:14px;
+}
+
+.project-input{
+  display:block;
+  width:100%;
+}
+
+.footer{
+  margin-top:0.75rem;
+  margin-bottom:0.75rem;
+  text-align:right;
+}
+.dropdown-container {
+    position: relative;
+    /* width: 300px; */
+}
+
+.dropdown {
+    /* position: absolute; */
+    width: 100%;
+    max-height: 100px;
+    overflow-y: auto;
+    border: 1px solid #d8dde6;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 10;
+    margin-top: 2px;
+    border-radius: 0 0 0.25rem 0.25rem;
+}
+
+.dropdown-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f4f6f9;
+}
+
+.dropdown-item:hover {
+    background-color: #eef3f8;
+}
+
+
+.no-results {
+    color: #999;
+    font-style: italic;
+    padding: 8px 12px;
+}
+
+lightning-input {
+    width: 100%;
+}
+.custom-modal-width {
+    max-width: 1900px;
+    width: 90%;
+}
+.slds-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* darker backdrop */
+    z-index: 9000;
+}
+.projectScreen{
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    padding: 20px;
+    background: #737373;
+    color: white;
+}
+@media (max-width: 768px) {
+    .address-cell {
+        white-space: normal;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        max-width: 180px;
+    }
+}

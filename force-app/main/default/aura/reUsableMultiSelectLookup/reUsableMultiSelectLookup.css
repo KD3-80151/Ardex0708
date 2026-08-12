@@ -1,0 +1,12 @@
+.THIS .inputSize {
+    width:100%; 
+    border: none;
+    box-shadow: none;
+    background-color: #FFFFFF;
+}
+.THIS .no-border-input .slds-input {
+    border: none;
+    box-shadow: none;
+    background-color: #FFFFFF;
+
+}

@@ -1,0 +1,122 @@
+.buttons-div{
+    display: flex;
+    /* justify-content:space-between; */
+}
+.buttons{
+    background-color: rgb(56, 54, 54);
+    border-radius: 6px;
+    margin: 1%;
+    padding: 8px;
+    color: white;
+    font-size:16px ;   
+}
+.page-wrapper {
+    background: #ffffff;
+    min-height: 100%;
+    /* max-height: 100%;      */
+    width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+}
+.icon {
+    --sds-c-icon-color-foreground-default: white;
+    margin-right: 0.5rem;
+}
+.text{
+    font-size: 23px;
+    font-family: bold;
+    margin-top: 2%;
+    margin-bottom: 3%;
+}
+.error-summary {
+    flex-shrink: 0;
+    margin: 1rem 0;
+    color: #f44747;
+    font-weight: bold;
+    font-size: 0.875rem;
+    padding: 0.75rem;
+    background-color: #fafafa;
+    border-left: 4px solid #f44747;
+    border-radius: 0 4px 4px 0;
+}
+.error-note {
+    flex-shrink: 0;
+    color: #d16969;
+    margin-bottom: 1rem;
+    font-size: 0.8125rem;
+    font-style: italic;
+}
+.error-cell {
+    color: #d93025;
+    font-weight: 600;
+    background-color: #fdecea;  
+}
+.has-error-col td:last-child {
+    color: #d93025;
+    font-weight: 600;
+    background-color: #fdecea;
+}
+
+.has-error-col th:last-child {
+    color: #d93025;
+    font-weight: 600;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+}
+
+th, td {
+    border: 1px solid #d8dde6;
+    padding: 8px 10px;
+    text-align: left;
+    white-space: nowrap; 
+}
+
+th {
+    background-color: #4b4a4a;
+    font-weight: 600;
+    color: white;
+}
+
+.table-scroll-x {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.has-error-col {
+    width: max-content;   
+    min-width: 100%;      
+}
+
+:host .has-error-col + table,
+:host table:not(.has-error-col) {
+    width: 100%;
+}
+
+.table-scroll-x::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-scroll-x::-webkit-scrollbar-thumb {
+    background: #c9c9c9;
+    border-radius: 4px;
+}
+.action-row {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;            
+    width: 100%;
+}
+
+.left-action {
+    display: flex;
+    align-items: center;
+}
+
+.right-action {
+    display: flex;
+    align-items: center;
+}

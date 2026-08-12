@@ -1,0 +1,200 @@
+.full-height-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    z-index: 999;
+    background-color: white;
+    box-shadow: -2px 0 6px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    width: 400px; /* Same as your screenshot */
+    padding-bottom: 56px; /* space for footer */
+}
+
+.scroll-container {
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.scroll-container::-webkit-scrollbar {
+    display: none;
+    
+}
+
+.trackOrder {
+    background-color: #0073C2;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 12px;
+}
+
+.sidePanelHeader {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.close-icon {
+    --sds-c-icon-color-foreground-default: #fff;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.panel-body {
+    padding: 16px;
+    font-family: Arial, sans-serif;
+}
+
+.search-box {
+    margin-bottom: 16px;
+}
+
+.current-location {
+    border: 1px solid #0070d2;
+    border-radius: 6px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    color: #0070d2;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.current-location:hover {
+    background-color: #e6f2ff;
+}
+
+.location-icon {
+    margin-left: 4px;
+}
+
+.location-text {
+    flex-grow: 1;
+    text-align: left;
+    margin-left: 10px;
+	font-size: 12px;
+}
+
+.location-arrow {
+    margin-right: 4px;
+}
+
+.powered-by {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+}
+
+.google-logo {
+    height: 16px;
+    vertical-align: middle;
+    margin-left: 4px;
+}
+
+.sticky-footer {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    width: 400px;
+    background-color: #fff;
+    border-top: 1px solid #e5e5e5;
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.orderButtonCancel {
+    width: 50%;
+    padding: 8px;
+    text-align: center;
+    color: #0073C2;
+    border: 1px solid #0073C2;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.orderButtonSelect {
+    width: 50%;
+    padding: 8px;
+    text-align: center;
+    background-color: #0073C2;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.map-container {
+    height: 250px;
+    width: 100%;
+    max-width: 100%;
+    display: block;
+    overflow: hidden;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+/* Force the inner lightning-map iframe to respect the container */
+.map-container lightning-map,
+.map-container .slds-map,
+.map-container iframe {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+}
+
+.address-box {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.address-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.address-text {
+    flex-grow: 1;
+    text-align: left;
+}
+
+.change-link {
+    color: #0070d2;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.enter-complete {
+    margin-top: 8px;
+}
+
+.enter-complete-btn {
+    width: 100%;
+    border: 1px solid #0070d2;
+    border-radius: 4px;
+    padding: 6px;
+    color: #0070d2;
+    background-color: white;
+    cursor: pointer;
+    font-weight: 500;
+}
+@media (max-width: 767px) {
+    .full-height-panel,.sticky-footer {
+        width: 350px;
+    }
+    .map-container{
+        max-width: 310px !important;
+    }
+}

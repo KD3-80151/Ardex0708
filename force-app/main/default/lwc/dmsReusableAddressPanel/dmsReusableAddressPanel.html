@@ -1,0 +1,207 @@
+<template>
+    <template if:true={isAddressDetails}>
+        <div class="slds-panel slds-size_medium slds-panel_docked slds-panel_docked-right slds-is-open full-height-panel scroll-container">
+            <!-- Panel Header -->
+            <div class="slds-panel__header trackOrder">
+                <h2 class="slds-panel__header-title sidePanelHeader">ADD NEW ADDRESS</h2>
+                <div class="slds-panel__header-actions">
+                    <lightning-icon icon-name="utility:close" alternative-text="Close" size="xx-small"
+                        onclick={closeSidePanel} class="close-icon"></lightning-icon>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="panel-body">
+                <template if:false={showLocation}>
+                    <!-- Search Box -->
+                    <div class="search-box">
+                        <lightning-input type="search" placeholder="Search.." value={searchText}
+                            onchange={handleSearchChange}>
+                        </lightning-input>
+                    </div>
+
+                    <!-- Current Location -->
+                    <div class="current-location" onclick={handleCurrentLocation}>
+                        <div class="location-icon">
+                            <img src={MyLocation} alt="google Image" />
+                        </div>
+                        <div class="location-text">
+                            CURRENT LOCATION
+                        </div>
+                        <div class="location-arrow">
+                            <lightning-icon icon-name="utility:chevronright" size="xx-small" alternative-text="Arrow">
+                            </lightning-icon>
+                        </div>
+                    </div>
+
+                    <!-- Google Attribution -->
+                    <div class="powered-by">
+                        powered by &nbsp;
+                        <img src={goggleLogo} alt="google Image" />
+                    </div>
+                </template>
+
+                <!-- Show Map and Address if selected -->
+                <template if:true={showLocation}>
+                    <lightning-map map-markers={mapMarkers} zoom-level="15" markers-title="Current Location"
+                        list-view="hidden" class="map-container">
+                    </lightning-map>
+                    <div class="address-box">
+                        <div class="address-info">
+                            <lightning-icon icon-name="utility:checkin" size="x-small"></lightning-icon>
+                            <span class="address-text">{resolvedAddress}</span>
+                            <span class="change-link" onclick={changeLocation}>Change</span>
+                        </div>
+                        <div class="enter-complete">
+                            <button class="enter-complete-btn" onclick={enterCompleteAddress}>ENTER COMPLETE ADDRESS</button>
+                        </div>
+                        <template if:true={showAddressFields}>
+                            <div class="auto-fill-fields slds-grid slds-wrap slds-gutters">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-input data-name="shippingAdd" label="First Name" name="Customer_First_Name__c" value={shippingAddress.First_Name__c} onchange={handleChangeAddress}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-input data-name="shippingAdd" label="Last Name" name="Customer_Last_Name__c" value={shippingAddress.Last_Name__c} onchange={handleChangeAddress} required></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input data-name="shippingAdd" label="Flat / House / Building" name="Building__c" value={shippingAddress.Building__c} onchange={handleChangeAddress}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input data-name="shippingAdd" label="Floor" name="Floor__c" value={shippingAddress.Floor__c} onchange={handleChangeAddress}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input data-name="shippingAdd" label="Area / Landmark" name="LandMark__c" value={shippingAddress.LandMark__c} onchange={handleChangeAddress}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input data-name="shippingAdd" label="City" name="Shipping_Address__City__s" value={shippingAddress.Shipping_Address__City__s} onchange={handleChangeAddress} required></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-input data-name="shippingAdd" label="State" name="State__c" value={shippingAddress.State__c} onchange={handleChangeAddress} disabled></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-input data-name="shippingAdd" label="Country" name="Country__c" value={shippingAddress.Country__c} onchange={handleChangeAddress} disabled></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input data-name="shippingAdd" label="Pin Code" name="Shipping_Address__PostalCode__s" value={shippingAddress.Shipping_Address__PostalCode__s} onchange={handleChangeAddress} required></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input data-name="shippingAdd" label="Phone Number" name="Customer_Phone__c" type="phone" value={shippingAddress.Phone__c} onchange={handleChangeAddress} required></lightning-input>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Footer -->
+            <div class="slds-panel__footer sticky-footer">
+                <div class="orderButtonCancel" onclick={closeSidePanel}>CANCEL</div>
+                <div data-name="shippingAdd" class="orderButtonSelect" onclick={addAddress}>ADD ADDRESS</div>
+            </div>
+        </div>
+    </template>
+    <template if:true={isEditAddressDetails}>
+        <div class="slds-panel slds-size_medium slds-panel_docked slds-panel_docked-right slds-is-open full-height-panel scroll-container">
+            <!-- Panel Header -->
+            <div class="slds-panel__header trackOrder">
+                <h2 class="slds-panel__header-title sidePanelHeader">EDIT ADDRESS</h2>
+                <div class="slds-panel__header-actions">
+                    <lightning-icon icon-name="utility:close" alternative-text="Close" size="xx-small"
+                        onclick={closeSidePanel} class="close-icon"></lightning-icon>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="panel-body">
+                <!-- <template if:false={showLocation}> -->
+                    <!-- Search Box -->
+                    <!-- <div class="search-box">
+                        <lightning-input type="search" placeholder="Search.." value={searchText}
+                            onchange={handleSearchChange}>
+                        </lightning-input>
+                    </div> -->
+
+                    <!-- Current Location -->
+                    <!-- <div class="current-location" onclick={handleCurrentLocation}>
+                        <div class="location-icon">
+                            <img src={MyLocation} alt="google Image" />
+                        </div>
+                        <div class="location-text">
+                            CURRENT LOCATION
+                        </div>
+                        <div class="location-arrow">
+                            <lightning-icon icon-name="utility:chevronright" size="xx-small" alternative-text="Arrow">
+                            </lightning-icon>
+                        </div>
+                    </div> -->
+
+                    <!-- Google Attribution -->
+                    <!-- <div class="powered-by">
+                        powered by &nbsp;
+                        <img src={goggleLogo} alt="google Image" />
+                    </div>
+                </template> -->
+
+                <!-- Show Map and Address if selected -->
+                <!-- <template if:true={showLocation}> -->
+                    <lightning-map map-markers={mapMarkers} zoom-level="15" markers-title="Current Location"
+                        list-view="hidden" class="map-container">
+                    </lightning-map>
+                    <div class="address-box">
+                        <!-- <div class="address-info">
+                            <lightning-icon icon-name="utility:checkin" size="x-small"></lightning-icon>
+                            <span class="address-text">{resolvedAddress}</span>
+                            <span class="change-link" onclick={changeLocation}>Change</span>
+                        </div>
+                        <div class="enter-complete">
+                            <button class="enter-complete-btn" onclick={enterCompleteAddress}>ENTER COMPLETE ADDRESS</button>
+                        </div> -->
+                        <!-- <template if:true={showAddressFields}> -->
+                            <div class="auto-fill-fields slds-grid slds-wrap slds-gutters">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-input data-name="shippingAdd" label="First Name" name="Customer_First_Name__c" value={shippingAddress.Customer_First_Name__c} onchange={handleChangeAddress}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-input data-name="shippingAdd" label="Last Name" name="Customer_Last_Name__c" value={shippingAddress.Customer_Last_Name__c} onchange={handleChangeAddress} required></lightning-input>
+                                </div>
+                                <!-- <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input data-name="shippingAdd" label="Flat / House / Building" name="Building__c" value={shippingAddress.Building__c} onchange={handleChangeAddress}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input data-name="shippingAdd" label="Floor" name="Floor__c" value={shippingAddress.Floor__c} onchange={handleChangeAddress}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input data-name="shippingAdd" label="Area / Landmark" name="LandMark__c" value={shippingAddress.LandMark__c} onchange={handleChangeAddress}></lightning-input>
+                                </div> -->
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input data-name="shippingAdd" label="Street" name="Shipping_Address__Street__s" value={shippingAddress.Shipping_Address__c.street} onchange={handleChangeAddress}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input data-name="shippingAdd" label="City" name="Shipping_Address__City__s" value={shippingAddress.Shipping_Address__c.city} onchange={handleChangeAddress} required></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-input data-name="shippingAdd" label="State" name="Shipping_Address__StateCode__s" value={shippingAddress.Shipping_Address__c.stateCode} onchange={handleChangeAddress} disabled></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-input data-name="shippingAdd" label="Country" name="Shipping_Address__CountryCode__s" value={shippingAddress.Shipping_Address__c.countryCode} onchange={handleChangeAddress} disabled></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input data-name="shippingAdd" label="Pin Code" name="Shipping_Address__PostalCode__s" value={shippingAddress.Shipping_Address__c.postalCode} onchange={handleChangeAddress} required></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input data-name="shippingAdd" label="Phone Number" name="Customer_Phone__c" type="phone" value={shippingAddress.Customer_Phone__c} onchange={handleChangeAddress} required></lightning-input>
+                                </div>
+                            </div>
+                        <!-- </template> -->
+                    </div>
+                <!-- </template> -->
+            </div>
+
+            <!-- Footer -->
+            <div class="slds-panel__footer sticky-footer">
+                <div class="orderButtonCancel" onclick={closeSidePanel}>CANCEL</div>
+                <div data-name="shippingAdd" class="orderButtonSelect" onclick={addAddress}>ADD ADDRESS</div>
+            </div>
+        </div>
+    </template>
+</template>

@@ -1,0 +1,43 @@
+<!-- <apex:page standardController="Quote" standardStylesheets="true" showHeader="false">
+<apex:includeLightning />
+<div id="estimateAddProduct"></div>
+<style>
+body { background-color: transparent; }
+</style>
+<script>
+document.addEventListener('lightning__showtoast', event => {
+sforce.one && sforce.one.showToast && sforce.one.showToast(event.toastAttributes);
+});
+$Lightning.use("c:manageEstimateProductApp", function() {
+$Lightning.createComponent("c:manageEstimateProduct", {
+recordId : "{!Quote.Id}"
+}, "estimateAddProduct", function(cmp) {
+console.log("ManageEstimateProduct mounted");
+});
+});
+</script>
+</apex:page> -->
+
+
+<apex:page standardController="Quote" standardStylesheets="true" showHeader="false">
+    <apex:includeLightning />
+    <div id="estimateAddProduct"></div>
+    <style>
+        body {
+            background-color: transparent;
+        }
+    </style>
+    <script>
+        document.addEventListener('lightning__showtoast', event => {
+            sforce.one && sforce.one.showToast && sforce.one.showToast(event.toastAttributes);
+        });
+
+        $Lightning.use("c:manageEstimateProductApp", function() {
+            $Lightning.createComponent("c:manageEstimateProduct", {
+                recordId : "{!Quote.Id}"
+            }, "estimateAddProduct", function(cmp) {
+                console.log("ManageEstimateProduct mounted");
+            });
+        });
+    </script>
+</apex:page>

@@ -1,0 +1,30 @@
+.custom-container{
+	color : black;
+}
+/* Force modal to behave correctly on mobile */
+@media only screen and (max-width: 768px) {
+    .slds-modal {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        z-index: 10000;
+    }
+
+    .slds-modal__container {
+        margin: auto !important;
+        height: auto;
+        max-height: 90vh;
+    }
+
+    .slds-modal__content {
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    .slds-backdrop {
+        position: fixed !important;
+        z-index: 9999;
+    }
+}

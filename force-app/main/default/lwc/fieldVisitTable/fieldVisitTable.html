@@ -1,0 +1,212 @@
+<template>
+  <template if:true={recordsExists}>
+    <!-- Table  for total prospects        -->
+   <template if:true={showTotalProspects}>
+
+         <div class="slds-grid slds-show_medium slds-wrap slds-p-around_x-small slds-text-title_caps slds-text-color_inverse table-header">
+        <div class="slds-col slds-size_1-of-12">S.No</div>
+        <div class="slds-col slds-size_3-of-12">Opportunity Name</div>
+        <div class="slds-col slds-size_2-of-12">Account Name</div>
+        <div class="slds-col slds-size_2-of-12">Stage</div>
+        <div class="slds-col slds-size_2-of-12">Close Date</div>
+        <div class="slds-col slds-size_2-of-12">Amount</div>
+    </div>
+    
+    <template for:each={paginatedData} for:item="row" for:index="index">
+        <div key={row.serial} class="slds-grid slds-show_medium slds-wrap slds-p-around_x-small slds-m-vertical_x-small slds-theme_default slds-box slds-box_xx-small row-card">
+            <div class="slds-col slds-size_1-of-12">{row.serial}</div>
+            <div class="slds-col slds-size_3-of-12">{row.Name}</div>
+            <div class="slds-col slds-size_2-of-12">{row.AccountName}</div>
+            <div class="slds-col slds-size_2-of-12">{row.Stage}</div>
+            <div class="slds-col slds-size_2-of-12">{row.CloseDate}</div>
+            <div class="slds-col slds-size_2-of-12">{row.Amount}</div>
+        </div>
+    </template>
+    <!-- Mobile view -->
+     
+    <template for:each={paginatedData} for:item="row">
+        <div key={row.serial} class="slds-hide_medium slds-card slds-p-around_small slds-m-around_x-small">
+            <div class="slds-text-title_bold">Opportunity Name: {row.Name}</div>
+            <div><strong>Account Name:</strong> {row.AccountName}</div>
+            <div><strong>Stage:</strong>{row.Stage}</div>
+            <div><strong>Close Date:</strong>{row.CloseDate}</div>
+            <div><strong>Amount:</strong>{row.Amount}</div>
+        </div>
+    </template>
+   </template>
+   <!-- Table for Existing ToBusiness -->
+    <template if:true={showExistingToBusiness}>
+         <div class="slds-grid slds-show_medium slds-wrap slds-p-around_x-small slds-text-title_caps slds-text-color_inverse table-header">
+        <div class="slds-col slds-size_1-of-12">S.No</div>
+        <div class="slds-col slds-size_3-of-12">Name</div>
+        <div class="slds-col slds-size_2-of-12">Mobile</div>
+        <div class="slds-col slds-size_2-of-12">Stage</div>
+        <div class="slds-col slds-size_2-of-12">Status</div>
+        <div class="slds-col slds-size_2-of-12">CustomerType</div>
+    </div>
+    
+    <template for:each={paginatedData} for:item="row" for:index="index">
+        <div key={row.serial} class="slds-grid slds-show_medium slds-wrap slds-p-around_x-small slds-m-vertical_x-small slds-theme_default slds-box slds-box_xx-small row-card">
+            <div class="slds-col slds-size_1-of-12">{row.serial}</div>
+            <div class="slds-col slds-size_3-of-12">{row.Name}</div>
+            <div class="slds-col slds-size_2-of-12">{row.Mobile}</div>
+            <div class="slds-col slds-size_2-of-12">{row.Stage}</div>
+            <div class="slds-col slds-size_2-of-12">{row.Status}</div>
+            <div class="slds-col slds-size_2-of-12">{row.CustomerType}</div>
+        </div>
+    </template>
+    <template for:each={paginatedData} for:item="row">
+        <div key={row.serial} class="slds-hide_medium slds-card slds-p-around_small slds-m-around_x-small">
+            <div class="slds-text-title_bold">Journey Name: {row.Name}</div>
+            <div><strong>Mobile:</strong> {row.Mobile}</div>
+            <div><strong>Stage:</strong>{row.Stage}</div>
+            <div><strong>Status:</strong>{row.Status}</div>
+            <div><strong>CustomerType:</strong>{row.CustomerType}</div>
+        </div>
+    </template>
+    </template>
+    <!-- Table for New To Business -->
+     <template if:true={showNewToBusiness}>
+         <div class="slds-grid slds-show_medium slds-wrap slds-p-around_x-small slds-text-title_caps slds-text-color_inverse table-header">
+        <div class="slds-col slds-size_1-of-12">S.No</div>
+        <div class="slds-col slds-size_2-of-12">Name</div>
+        <div class="slds-col slds-size_2-of-12">Email</div>
+        <div class="slds-col slds-size_1-of-12">Phone</div>
+        <div class="slds-col slds-size_2-of-12">Company</div>
+        <div class="slds-col slds-size_2-of-12">CustomerType</div>
+        <div class="slds-col slds-size_2-of-12">Website</div>
+
+    </div>
+    
+    <template for:each={paginatedData} for:item="row" for:index="index">
+        <div key={row.serial} class="slds-grid slds-show_medium slds-wrap slds-p-around_x-small slds-m-vertical_x-small slds-theme_default slds-box slds-box_xx-small row-card">
+            <div class="slds-col slds-size_1-of-12">{row.serial}</div>
+            <div class="slds-col slds-size_2-of-12">{row.Name}</div>
+            <div class="slds-col slds-size_2-of-12">{row.Email}</div>
+            <div class="slds-col slds-size_1-of-12">{row.Phone}</div>
+            <div class="slds-col slds-size_2-of-12">{row.Company}</div>
+            <div class="slds-col slds-size_2-of-12">{row.CustomerType}</div>
+            <div class="slds-col slds-size_2-of-12">{row.Website}</div>
+        </div>
+    </template>
+    <template for:each={paginatedData} for:item="row">
+        <div key={row.serial} class="slds-hide_medium slds-card slds-p-around_small slds-m-around_x-small">
+            <div class="slds-text-title_bold">Lead Name: {row.Name}</div>
+            <div><strong>Email:</strong> {row.Email}</div>
+            <div><strong>Phone:</strong>{row.Phone}</div>
+            <div><strong>Company:</strong>{row.Company}</div>
+            <div><strong>CustomerType:</strong>{row.CustomerType}</div>
+            <div><strong>Website:</strong>{row.Website}</div>
+        </div>
+    </template>
+    </template>
+    <!-- Table for Lost Clients -->
+      <template if:true={showLostclients}>
+         <div class="slds-grid slds-show_medium slds-wrap slds-p-around_x-small slds-text-title_caps slds-text-color_inverse table-header">
+        <div class="slds-col slds-size_1-of-12">S.No</div>
+        <div class="slds-col slds-size_2-of-12">Opportunity Name</div>
+        <div class="slds-col slds-size_2-of-12">Account Name</div>
+        <div class="slds-col slds-size_1-of-12">Stage</div>
+        <div class="slds-col slds-size_2-of-12">Close Date</div>
+        <div class="slds-col slds-size_2-of-12">Amount</div>
+        <div class="slds-col slds-size_2-of-12">Loss Reason</div>
+    </div>
+    
+    <template for:each={paginatedData} for:item="row" for:index="index">
+        <div key={row.serial} class="slds-grid slds-show_medium slds-wrap slds-p-around_x-small slds-m-vertical_x-small slds-theme_default slds-box slds-box_xx-small row-card">
+            <div class="slds-col slds-size_1-of-12">{row.serial}</div>
+            <div class="slds-col slds-size_2-of-12">{row.Name}</div>
+            <div class="slds-col slds-size_2-of-12">{row.AccountName}</div>
+            <div class="slds-col slds-size_1-of-12">{row.Stage}</div>
+            <div class="slds-col slds-size_2-of-12">{row.CloseDate}</div>
+            <div class="slds-col slds-size_2-of-12">{row.Amount}</div>
+            <div class="slds-col slds-size_2-of-12">{row.LossReason}</div>
+        </div>
+    </template>
+    <template for:each={paginatedData} for:item="row">
+        <div key={row.serial} class="slds-hide_medium slds-card slds-p-around_small slds-m-around_x-small">
+            <div class="slds-text-title_bold">Opportunity Name: {row.Name}</div>
+            <div><strong>Account Name:</strong> {row.AccountName}</div>
+            <div><strong>Stage:</strong>{row.Stage}</div>
+            <div><strong>Close Date:</strong>{row.CloseDate}</div>
+            <div><strong>Amount:</strong>{row.Amount}</div>
+            <div><strong>Loss Reason:</strong>{row.LossReason}</div>
+        </div>
+    </template>
+   </template>
+    <template if:true={showCases}>
+         <div class="slds-grid slds-show_medium slds-wrap slds-p-around_x-small slds-text-title_caps slds-text-color_inverse table-header">
+        <div class="slds-col slds-size_1-of-12">S.No</div>
+        <div class="slds-col slds-size_2-of-12">Case Number</div>
+        <div class="slds-col slds-size_4-of-12">Subject</div>
+        <div class="slds-col slds-size_3-of-12">Status</div>
+        <div class="slds-col slds-size_2-of-12">Priority</div>
+        <!-- <div class="slds-col slds-size_2-of-12">Amount</div>
+        <div class="slds-col slds-size_2-of-12">Loss Reason</div> -->
+    </div>
+    
+    <template for:each={paginatedData} for:item="row" for:index="index">
+        <div key={row.serial} class="slds-grid slds-show_medium slds-wrap slds-p-around_x-small slds-m-vertical_x-small slds-theme_default slds-box slds-box_xx-small row-card">
+            <div class="slds-col slds-size_1-of-12">{row.serial}</div>
+            <div class="slds-col slds-size_2-of-12">{row.CaseNumber}</div>
+            <div class="slds-col slds-size_4-of-12">{row.Subject}</div>
+            <div class="slds-col slds-size_3-of-12">{row.Status}</div>
+            <div class="slds-col slds-size_2-of-12">{row.Priority}</div>
+            <!-- <div class="slds-col slds-size_2-of-12">{row.Amount}</div>
+            <div class="slds-col slds-size_2-of-12">{row.LossReason}</div> -->
+        </div>
+    </template>
+    <template for:each={paginatedData} for:item="row">
+        <div key={row.serial} class="slds-hide_medium slds-card slds-p-around_small slds-m-around_x-small">
+            <div class="slds-text-title_bold">Case Number: {row.CaseNumber}</div>
+            <div><strong>Subject:</strong> {row.Subject}</div>
+            <div><strong>Status:</strong>{row.Status}</div>
+            <div><strong>Priority:</strong>{row.Priority}</div>
+            <!-- <div><strong>Amount:</strong>{row.Amount}</div>
+            <div><strong>Loss Reason:</strong>{row.LossReason}</div> -->
+        </div>
+    </template>
+   </template>
+   
+
+   
+
+    <div class=" slds-align_absolute-center slds-m-bottom_large">
+        <c-custom-pagination-comp
+            class="jobPagination"
+            list={tempData}
+            onpagechanged={jobPaginationCallback}>
+        </c-custom-pagination-comp>
+    </div>
+  </template>
+  <template if:false={recordsExists}>
+      <strong class="slds-align_absolute-center">No Records Found  </strong>
+  </template>
+    
+</template>
+<!-- <table class="custom-table">
+        <thead class="table-header">
+            <tr>
+                <th>SlNo.</th>
+                <th>Client Name</th>
+                <th>Industry</th>
+                <th>No. of Employees</th>
+                <th>Recent Activity</th>
+                <th>No. of Orders</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody class="table-body">
+            <template for:each={data} for:item="row">
+                <tr key={row.id}>
+                    <td>{row.id}</td>
+                    <td>{row.clientName}</td>
+                    <td>{row.industry}</td>
+                    <td>{row.employees}</td>
+                    <td>{row.activity}</td>
+                    <td>{row.orders}</td>
+                    <td>{row.address}</td>
+                </tr>
+            </template>
+        </tbody>
+    </table> -->

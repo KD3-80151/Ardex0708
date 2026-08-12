@@ -1,0 +1,50 @@
+.custom-button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.green {
+    background-color: #28a745;
+}
+
+.teal {
+    background-color: #25665E;
+}
+
+.gray {
+    background-color: #d3d3d3;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.custom-modal {
+    max-width: 100rem; /* Increases modal width */
+    width: 90%;        /* Makes it responsive */
+    max-height: 700px; /* Reduces modal height */
+    overflow-y: auto;  /* Enables scroll if needed */
+    min-height: auto;
+}
+.custom-modal-position {
+    display: flex;
+    align-items: flex-end; /* Push modal to bottom */
+    justify-content: center;
+    padding-bottom: 2rem; /* Optional: spacing from bottom */
+    min-height: 100vh;    /* Ensure full height for alignment */
+}
+
+@media only screen and (max-width: 768px) {
+    .custom-modal-position {
+        align-items: flex-end;
+    }
+}
+
+@media only screen and (min-width: 769px) {
+    .custom-modal-position {
+        align-items: center;
+    }
+}

@@ -1,0 +1,75 @@
+.table-container {
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fafafa;
+  padding: 10px;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: Arial, sans-serif;
+  border: 1px solid #ddd;
+  table-layout: fixed;
+}
+
+.custom-header {
+  background-color: #6f4e37; /* warm brown */
+  color: white;
+  font-weight: bold;
+}
+
+.custom-header th {
+  padding: 10px;
+  text-align: left;
+}
+
+.truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.custom-table th:nth-child(2),
+.custom-table td:nth-child(2) {
+  width: 15%; /* Increase this value as needed */
+  min-width: 150px; /* Optional to ensure minimum size */
+}
+
+tbody tr {
+  background-color: #faf9f6; /* light cream */
+}
+
+tbody tr:nth-child(even) {
+  background-color: #eee6dc; /* alternating tan */
+}
+
+.hover-row:hover {
+  background-color: #f5f5dc; /* beige highlight on hover */
+  cursor: pointer;
+}
+
+.custom-table td {
+  padding: 8px 10px;
+  word-wrap: break-word;
+}
+
+.lead-name-link {
+  color: #0056b3; /* deep blue */
+  text-decoration: none;
+}
+
+.lead-name-link:hover {
+  text-decoration: underline;
+}
+
+.success-text {
+  color: #2e8b57; /* sea green */
+}
+
+.error-text {
+  color: #b22222; /* firebrick red */
+}

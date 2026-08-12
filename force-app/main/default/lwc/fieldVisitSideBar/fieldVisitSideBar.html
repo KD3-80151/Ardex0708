@@ -1,0 +1,42 @@
+<template>
+    <div class="main-container slds-card slds-grid slds-grid_horizontal slds-gutters slds-m-horizontal_xxx-small slds-wrap">
+        <!-- <template if:true={isSidebarVisible}> -->
+            <div class="slds-grid slds-grid_vertical slds-grid_align-spread sidebar slds-show_large slds-medium-size_2-of-12 slds-large-size_2-of-12">
+                <div class="sidebar-navigation-bar">
+                    <div class="sidebar-line-item slds-p-around_medium slds-m-around_small active" onclick={handleClick}><lightning-icon class="slds-m-right_xx-small" icon-name="utility:home" size="small"></lightning-icon>Dashboard</div>
+                    <div class="sidebar-line-item slds-p-around_medium slds-m-around_small" onclick={handleClick}><lightning-icon class="slds-m-right_xx-small" icon-name="utility:picklist_type" size="small"></lightning-icon>Today's task</div>
+                    <div class="sidebar-line-item slds-p-around_medium slds-m-around_small" onclick={handleClick}><lightning-icon class="slds-m-right_xx-small" icon-name="utility:event" size="small"></lightning-icon>Beat Planner</div>
+                    <div class="sidebar-line-item slds-p-around_medium slds-m-around_small" onclick={handleClick}><lightning-icon class="slds-m-right_xx-small" icon-name="utility:edit_form" size="small"></lightning-icon>Scheduler Insights</div>
+                    <div class="sidebar-line-item slds-p-around_medium slds-m-around_small" onclick={handleClick}><lightning-icon class="slds-m-right_xx-small" icon-name="utility:checkin" size="small"></lightning-icon>Travel Insights</div>
+                </div>
+                <img src={sidebarImgUrl} alt="Sidebar Image" class="sidebar-image"/>
+            </div>
+        <!-- </template> -->
+        <!-- <template if:false={isSidebarVisible}> -->
+            <div class="mobile-sidebar slds-hide_large slds-p-around_small slds-small-size_12-of-12">
+                <div class="mobile-sidebar-line-item slds-p-horizontal_large slds-p-vertical_small slds-m-horizontal_xx-small active" onclick={handleClick}>Dashboard</div>
+                <div class="mobile-sidebar-line-item slds-p-horizontal_large slds-p-vertical_small slds-m-horizontal_xx-small" onclick={handleClick}>Today's task</div>
+                <div class="mobile-sidebar-line-item slds-p-horizontal_large slds-p-vertical_small slds-m-horizontal_xx-small" onclick={handleClick}>Beat Planner</div>
+                <div class="mobile-sidebar-line-item slds-p-horizontal_large slds-p-vertical_small slds-m-horizontal_xx-small" onclick={handleClick}>Scheduler Insights</div>
+                <div class="mobile-sidebar-line-item slds-p-horizontal_large slds-p-vertical_small slds-m-horizontal_xx-small" onclick={handleClick}>Travel Insights</div>
+            </div>
+        <!-- </template> -->
+        <div class="selected-component slds-large-size_10-of-12 slds-small-size_12-of-12 slds-p-around_small">
+            <template if:true={dashboard}>
+                <c-field-visit-dashboard></c-field-visit-dashboard>
+            </template>
+            <template if:true={todaysTask}>
+                <c-field-visit-todays-task></c-field-visit-todays-task>
+            </template>
+            <template if:true={beatPlanner}>
+                <c-beat-planner-dashboard></c-beat-planner-dashboard>
+            </template>
+            <template if:true={schedularInsights}>
+                <c-schedular-insights-dashboard></c-schedular-insights-dashboard>
+            </template>
+            <template if:true={travelInsights}>
+                <c-travel-insights-dashboard></c-travel-insights-dashboard>
+            </template>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,21 @@
+.reduce-gap lightning-input,
+.reduce-gap lightning-combobox,
+.reduce-gap lightning-textarea {
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+.bold-label lightning-combobox .slds-form-element__label {
+    font-weight: bold;
+}
+.custom-header {
+    background-color: #f3f3f3;  /* light grey */
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #d8dde6;
+}
+
+.custom-footer {
+    background-color: #f3f3f3;  /* light grey */
+    padding: 1rem;
+    text-align: center; /* centers the buttons */
+    border-top: 1px solid #d8dde6;
+}

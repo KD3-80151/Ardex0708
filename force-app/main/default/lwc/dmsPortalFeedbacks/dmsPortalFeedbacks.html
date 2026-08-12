@@ -1,0 +1,119 @@
+<template>
+    <template if:false={isLoading}>
+        <div class="d-flex justify-content-between mb-2">
+            <p class="heading">Feedback</p>
+            <button class="cstm-btn" onclick={handleAddFeedback}>ADD FEEDBACK</button>
+        </div>
+
+        <div class="d-none d-lg-block table-container">
+             <template if:true={hasData}> 
+              <table>             
+                 <thead>
+                    <tr class="feedback-header">
+                        <th>#</th>
+                        <th>Feedback Category</th>
+                        <th>Comments</th>
+                        <th>Suggestions for Improvement</th>
+                    </tr>
+                </thead>
+                
+                <tbody>
+                    
+                    <template for:each={paginatedData} for:item="item">
+                        <tr key={item.id}>
+                            <td>{item.index}</td>
+                            <td>{item.category}</td>
+                            <td>{item.comment}</td>
+                            <td>{item.suggestion}</td>
+                        </tr>
+                    </template>                  
+                </tbody>
+            </table>
+            </template>
+
+              <template if:false={hasData}>
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title fw-bold">Feedback Not Found</h3>
+                        <p class="card-text">No Feedback available. Please contact support for further assistance</p>
+                    </div>
+                </div>
+            </template>
+        </div>
+        <div class="d-block d-lg-none">
+            <template if:true={hasData}>
+            <template for:each={paginatedData} for:item="item" for:index="index">
+                <div class="pymnt-card" key={item.id}>
+                    <p class="d-flex"><span>Feedback Category: &nbsp;</span><span class="value">{item.category}</span></p>
+                    <p class="d-flex"><span>Comments: &nbsp;</span><span class="value">{item.comment}</span></p>
+                    <p class="d-flex"><span>Suggestions for Improvement: &nbsp;</span><span class="value">{item.suggestion}</span></p>
+                </div>
+            </template>
+            </template>
+           <template if:false={hasData}>
+                 <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title" style=" font-weight: bolder;">Feedback Not Found</h3>
+                        <p class="card-text">No Feedback are available. Please contact support for futher assistance</p>
+                    </div>
+                 </div>
+            </template>    
+        </div>
+        <template if:true={hasData}>
+        <c-custom-dms-pagination class="slds-p-around_medium slds-float_right" list={feedbackList} onpagechange={handlePagination}></c-custom-dms-pagination>
+        </template>
+        
+         <!-- Modal for Adding Feedback -->
+        <template if:true={showForm}>
+            <div class="modal fade show d-block" tabindex="-1" role="dialog">
+                <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+                    <div class="modal-content shadow rounded-4 border-0">
+                        <!-- Modal Header -->
+                        <div class="modal-header bg-primary text-white rounded-top-4">
+                            <p class="modal-title mx-auto fw-bold text-uppercase">Add Feedback</p>
+                        </div>
+                        <!-- Modal Body -->
+                        <div class="modal-body px-4 py-3">
+                            <!-- Feedback Category -->
+                            <div class="mb-3">
+                                <label for="category" class="form-label">Feedback Category</label>
+                                <select id="category" data-id="Feedback_Category__c" class="form-select" onchange={handleChange}>
+                                    <option value="">--Select--</option>
+                                    <template for:each={feedbackCategories} for:item="feedbackCategory">
+                                        <option key={feedbackCategory.key} value={feedbackCategory.value}>{feedbackCategory.value}</option>
+                                    </template>
+                                </select>
+                            </div>
+                            <!-- Comments -->
+                            <div class="mb-3">
+                                <label for="comments" class="form-label">Comments</label>
+                                <textarea id="comments" data-id="Comments__c" class="form-control" oninput={handleChange}></textarea>
+                            </div>
+                            <!-- Suggestions -->
+                            <div class="mb-3">
+                                <label for="suggestions" class="form-label">Suggestions for Improvement</label>
+                                <textarea id="suggestions" data-id="Suggestion_for_Improvement__c" class="form-control" oninput={handleChange}></textarea>
+                            </div>
+                        </div>
+                        <hr>
+                        <!-- Modal Footer -->
+                        <div class="modal-footer justify-content-center border-0 pb-4">
+                            <button type="button" class="btn cstm-modal-cncl-btn" onclick={handleCloseModal}>Cancel</button>
+                            <button type="button" class="btn cstm-modal-sbmt-btn ms-2" onclick={handleSubmit} disabled={isSubmitDisabled}>Submit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Backdrop -->
+            <div class="modal-backdrop fade show"></div>
+        </template>
+    </template>
+    <template if:true={isLoading}>
+        <div class="modal fade show d-block add-to-cart" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-dialog-centered justify-content-center" role="document">
+                <span class="loader"></span>
+            </div>
+        </div>
+            <div class="modal-backdrop fade show"></div>
+    </template>
+</template>

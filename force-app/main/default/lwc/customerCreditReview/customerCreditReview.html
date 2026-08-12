@@ -1,0 +1,207 @@
+<template>
+    <div class="ccr-container">
+        <div class="ccr-kpi-row">
+            <template for:each={summaryCards} for:item="card">
+                <div key={card.key} class={card.cls}>
+                    <div class="ccr-kpi-icon"><lightning-icon icon-name={card.icon} size="small" variant="inverse"></lightning-icon></div>
+                    <div class="ccr-kpi-text">
+                        <span class="ccr-kpi-value">{card.value}</span>
+                        <span class="ccr-kpi-label">{card.label}</span>
+                        <span class="ccr-kpi-hint">{card.hint}</span>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <div class="ccr-filters">
+            <div class="ccr-filter-fields">
+                <div class="pwm-filter-field ccr-ff">
+                    <label class="pwm-flabel pwm-flabel-code"><lightning-icon icon-name="utility:number_input" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Customer Code</span></label>
+                    <lightning-input type="search" variant="label-hidden" placeholder="Search SAP customer code…" value={codeInput} onchange={handleCodeInput} oncommit={handleSearch}></lightning-input>
+                </div>
+                <div class="pwm-filter-field ccr-ff">
+                    <label class="pwm-flabel pwm-flabel-name"><lightning-icon icon-name="utility:search" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Customer Name</span></label>
+                    <lightning-input type="search" variant="label-hidden" placeholder="Search customer name…" value={nameInput} onchange={handleNameInput} oncommit={handleSearch}></lightning-input>
+                </div>
+
+                <!-- Region -->
+                <div class="pwm-filter-field ccr-ff ccr-dd">
+                    <label class="pwm-flabel pwm-flabel-region"><lightning-icon icon-name="utility:world" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Region</span></label>
+                    <button type="button" class={regionBtnClass} onclick={toggleRegion}>
+                        <span class="ccr-dd-btn-label">{regionButtonLabel}</span>
+                        <lightning-icon icon-name="utility:chevrondown" size="xx-small" class="ccr-dd-caret"></lightning-icon>
+                    </button>
+                    <template if:true={regionOpen}>
+                        <div class="ccr-dd-panel" onclick={stopDd}>
+                            <div class="ccr-dd-search"><lightning-input type="search" variant="label-hidden" placeholder="Search region…" value={regionQuery} onchange={handleRegionSearch} oninput={handleRegionSearch}></lightning-input></div>
+                            <ul class="ccr-dd-list">
+                                <li class="ccr-dd-item ccr-dd-item-all" onclick={clearRegion}>All Regions</li>
+                                <template for:each={filteredRegionOptions} for:item="opt">
+                                    <li key={opt.value} class={opt.itemClass} data-value={opt.value} onclick={selectRegion}>{opt.label}</li>
+                                </template>
+                                <template if:true={regionEmpty}><li class="ccr-dd-empty">No matches</li></template>
+                            </ul>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Branch -->
+                <div class="pwm-filter-field ccr-ff ccr-dd">
+                    <label class="pwm-flabel pwm-flabel-branch"><lightning-icon icon-name="utility:office" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Branch</span></label>
+                    <button type="button" class={branchBtnClass} onclick={toggleBranch}>
+                        <span class="ccr-dd-btn-label">{branchButtonLabel}</span>
+                        <lightning-icon icon-name="utility:chevrondown" size="xx-small" class="ccr-dd-caret"></lightning-icon>
+                    </button>
+                    <template if:true={branchOpen}>
+                        <div class="ccr-dd-panel" onclick={stopDd}>
+                            <div class="ccr-dd-search"><lightning-input type="search" variant="label-hidden" placeholder="Search branch…" value={branchQuery} onchange={handleBranchSearch} oninput={handleBranchSearch}></lightning-input></div>
+                            <ul class="ccr-dd-list">
+                                <li class="ccr-dd-item ccr-dd-item-all" onclick={clearBranch}>All Branches</li>
+                                <template for:each={filteredBranchOptions} for:item="opt">
+                                    <li key={opt.value} class={opt.itemClass} data-value={opt.value} onclick={selectBranch}>{opt.label}</li>
+                                </template>
+                                <template if:true={branchEmpty}><li class="ccr-dd-empty">No matches</li></template>
+                            </ul>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Salesperson -->
+                <div class="pwm-filter-field ccr-ff ccr-dd">
+                    <label class="pwm-flabel pwm-flabel-sp"><lightning-icon icon-name="utility:user" size="xx-small" class="pwm-flabel-icon"></lightning-icon><span>Salesperson</span></label>
+                    <button type="button" class={salespersonBtnClass} onclick={toggleSalesperson}>
+                        <span class="ccr-dd-btn-label">{salespersonButtonLabel}</span>
+                        <lightning-icon icon-name="utility:chevrondown" size="xx-small" class="ccr-dd-caret"></lightning-icon>
+                    </button>
+                    <template if:true={salespersonOpen}>
+                        <div class="ccr-dd-panel" onclick={stopDd}>
+                            <div class="ccr-dd-search"><lightning-input type="search" variant="label-hidden" placeholder="Search salesperson…" value={salespersonQuery} onchange={handleSalespersonSearch} oninput={handleSalespersonSearch}></lightning-input></div>
+                            <ul class="ccr-dd-list">
+                                <li class="ccr-dd-item ccr-dd-item-all" onclick={clearSalesperson}>All Salespersons</li>
+                                <template for:each={filteredSalespersonOptions} for:item="opt">
+                                    <li key={opt.value} class={opt.itemClass} data-value={opt.value} onclick={selectSalesperson}>{opt.label}</li>
+                                </template>
+                                <template if:true={salespersonEmpty}><li class="ccr-dd-empty">No matches</li></template>
+                            </ul>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <div class="pwm-filter-actions ccr-filter-actions">
+                <button class="pwm-search-btn" onclick={handleSearch}><lightning-icon icon-name="utility:search" size="xx-small" variant="inverse" class="pwm-btn-icon"></lightning-icon><span>Search</span></button>
+                <button class="pwm-clear-btn" onclick={handleClear}><lightning-icon icon-name="utility:close" size="xx-small" class="pwm-btn-icon"></lightning-icon><span>Clear</span></button>
+                <button class="crd-export-btn" onclick={handleExport} disabled={disableExport}><lightning-icon icon-name="utility:download" size="xx-small" variant="inverse" class="pwm-btn-icon"></lightning-icon><span>{exportLabel}</span></button>
+                <lightning-button-icon icon-name="utility:refresh" variant="border-filled" alternative-text="Refresh" title="Refresh" onclick={handleRefresh} disabled={isLoading} class="ccr-refresh"></lightning-button-icon>
+            </div>
+        </div>
+
+        <template if:true={isLoading}><div class="ccr-spinner"><lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner></div></template>
+        <template if:true={errorMessage}><div class="slds-p-around_medium"><div class="slds-notify slds-notify_alert slds-alert_error" role="alert"><lightning-icon icon-name="utility:error" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon><span>{errorMessage}</span></div></div></template>
+
+        <template if:true={hasRows}>
+            <div class="ccr-table-scroll">
+                <table class="ccr-table">
+                    <thead>
+                        <tr class="ccr-title-row">
+                            <th class="ccr-cust-group" colspan="8" scope="colgroup">Customer &amp; Receivable</th>
+                            <th class="ccr-age-group" colspan={bucketGroupColspan} scope="colgroup">Ageing · By Due Month</th>
+                            <!-- Credit & Compliance group hidden per requirement — uncomment to restore (with its sub-headers + body cells below)
+                            <th class="ccr-credit-group" colspan="10" scope="colgroup">Credit &amp; Compliance</th>
+                            -->
+                        </tr>
+                        <tr class="ccr-subhead-row">
+                            <th class="ccr-sticky ccr-col-sno"><div class="ccr-th"><span class="ccr-l">S.No.</span></div></th>
+                            <th><div class="ccr-th"><span class="ccr-l">Region</span></div></th>
+                            <th><div class="ccr-th"><span class="ccr-l">Branch</span></div></th>
+                            <th><div class="ccr-th"><span class="ccr-l">Sales Segment</span></div></th>
+                            <th><div class="ccr-th"><span class="ccr-l">Sales Person</span></div></th>
+                            <th><div class="ccr-th"><span class="ccr-l">Customer Code</span></div></th>
+                            <th><div class="ccr-th"><span class="ccr-l">Customer Name</span></div></th>
+                            <th class="ccr-amt-head"><div class="ccr-th"><span class="ccr-l">Sum of Amount</span></div></th>
+                            <template for:each={bucketColumns} for:item="bh">
+                                <th key={bh.key} class={bh.cls}><div class="ccr-th ccr-th-center"><span class="ccr-l">{bh.label}</span></div></th>
+                            </template>
+                            <!-- Credit & Compliance sub-headers (Legal Status … Status) hidden per requirement — uncomment to restore
+                            <th><div class="ccr-th"><span class="ccr-l">Legal Status</span></div></th>
+                            <th><div class="ccr-th"><span class="ccr-l">RM/DN Status</span></div></th>
+                            <th><div class="ccr-th"><span class="ccr-l">DCL Limits (Lacs)</span></div></th>
+                            <th><div class="ccr-th"><span class="ccr-l">SBI Approved (Lacs)</span></div></th>
+                            <th><div class="ccr-th"><span class="ccr-l">Rating</span></div></th>
+                            <th><div class="ccr-th"><span class="ccr-l">RH/DH Recomd</span></div></th>
+                            <th><div class="ccr-th"><span class="ccr-l">Security Cheque</span></div></th>
+                            <th><div class="ccr-th"><span class="ccr-l">GST Slab</span></div></th>
+                            <th><div class="ccr-th"><span class="ccr-l">GST Reg Date</span></div></th>
+                            <th class="ccr-status-head"><div class="ccr-th"><span class="ccr-l">Status</span></div></th>
+                            -->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rows} for:item="row">
+                            <tr key={row.key} class="ccr-body-row">
+                                <td class="ccr-sticky ccr-col-sno">{row.serial}</td>
+                                <td>{row.region}</td>
+                                <td class="ccr-so">{row.soName}</td>
+                                <td>{row.salesSegment}</td>
+                                <td class="ccr-sp">{row.salesPerson}</td>
+                                <td class="ccr-code">{row.customerCode}</td>
+                                <td class="ccr-name">{row.customerName}</td>
+                                <td class="ccr-amt">{row.amount}</td>
+                                <template for:each={row.bucketCells} for:item="bc">
+                                    <td key={bc.key} class={bc.cls}>{bc.value}</td>
+                                </template>
+                                <!-- Credit & Compliance cells (Legal Status … Status) hidden per requirement — uncomment to restore
+                                <td>{row.legalStatus}</td>
+                                <td>{row.rmdnStatus}</td>
+                                <td class="ccr-num">{row.dclLimit}</td>
+                                <td class="ccr-num">{row.sbiLimit}</td>
+                                <td>{row.rating}</td>
+                                <td>{row.rhdhRecomd}</td>
+                                <td>{row.securityCheque}</td>
+                                <td>{row.gstSlab}</td>
+                                <td>{row.gstRegDate}</td>
+                                <td><template if:true={row.status}><span class="ccr-status-chip">{row.status}</span></template></td>
+                                -->
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+
+            <template if:true={showPagination}>
+                <div class="pwm-pagination">
+                    <div class="pwm-page-info">{pageInfo}</div>
+                    <div class="pwm-page-controls">
+                        <div class="pwm-page-size"><span class="pwm-rows-label">Rows</span>
+                            <lightning-combobox variant="label-hidden" label="Rows per page" value={pageSize} options={pageSizeOptions} onchange={handlePageSizeChange} dropdown-alignment="auto" class="pwm-rows-combo"></lightning-combobox>
+                        </div>
+                        <div class="pwm-pager">
+                            <button class="pwm-nav-btn" onclick={goFirst} disabled={disablePrev} title="First">«</button>
+                            <button class="pwm-nav-btn" onclick={goPrev} disabled={disablePrev} title="Previous">‹</button>
+                            <template for:each={pageWindow} for:item="pg">
+                                <template if:true={pg.isGap}><span key={pg.key} class="pwm-page-gap">…</span></template>
+                                <template if:false={pg.isGap}><button key={pg.key} class={pg.btnClass} data-page={pg.number} onclick={handlePageClick}>{pg.number}</button></template>
+                            </template>
+                            <button class="pwm-nav-btn" onclick={goNext} disabled={disableNext} title="Next">›</button>
+                            <button class="pwm-nav-btn" onclick={goLast} disabled={disableNext} title="Last">»</button>
+                        </div>
+                        <div class="pwm-goto"><span class="pwm-goto-label">Go to</span>
+                            <lightning-input type="number" variant="label-hidden" min="1" max={totalPages} value={goToValue} placeholder="#" class="pwm-goto-input" onchange={handleGoToInput} oncommit={handleGoToCommit}></lightning-input>
+                            <button class="pwm-nav-btn pwm-goto-btn" onclick={handleGoToCommit}>Go</button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </template>
+
+        <template if:true={showEmpty}>
+            <div class="ccr-empty slds-p-around_xx-large slds-align_absolute-center">
+                <div class="slds-text-align_center">
+                    <lightning-icon icon-name="utility:moneybag" size="large" class="slds-m-bottom_small"></lightning-icon>
+                    <p class="slds-text-heading_small">No customers with outstanding</p>
+                    <p class="slds-text-body_small">Clear filters or set Outstanding Receivable Amount on invoices.</p>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

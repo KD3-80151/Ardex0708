@@ -1,0 +1,66 @@
+<template>
+    <template if:false={isLoading}>
+        <div class="maindiv">
+            <p class="heading">Return Item</p>
+            <template if:true={hasReturns}>
+            <div class="row">              
+                <template for:each={returnList} for:item="returnItem">
+                    <div class="col-12 col-md-6 col-lg-4 p-2 h-auto" key={returnItem.Id}>
+                        <div class="d-flex flex-column justify-content-between return-item h-100">
+                            <div class="return-item-header">
+                                <p> {returnItem.Order__r.OrderNumber}</p>
+                                <p class={returnItem.badgeClass}> {returnItem.Approval_Status__c} </p>
+                            </div>
+                            <div class="return-item-body">
+                                <div class="scrollable-images">
+                                    <template for:each={returnItem.Return_Line_Items__r} for:item="item">
+                                        <img key={item.Id} src={item.imageUrl} alt={item.Order_Product__r.Product2.Family}
+                                            class="product-image" />
+                                    </template>
+                                </div>
+                                <div>
+                                    <p><span class="title">Return Issue</span><br> {returnItem.Return_Issue__c}</p>
+                                </div>
+                            </div>
+                            <div class="return-item-footer">
+                                <div class="returnfield">
+                                    <p class="title">Return Number</p>
+                                    <p> {returnItem.Name} </p>
+                                </div>
+                                <div class="returnfield">
+                                    <p class="title titleDate">Return request Raised Date</p>
+                                    <p> {returnItem.formattedDate} </p>
+                                </div>
+                            </div>
+                            <div class="viewDetail" onclick={viewDetails} data-id={returnItem.Id}>View Details</div>
+                        </div>
+                    </div>
+                </template>
+                <template if:true={error}>
+                    <p class="slds-align_absolute-center slds-text-color_error"> error:{error}</p>
+                </template>
+            </div>
+            </template>
+            <template if:false={hasReturns}>
+                 <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title" style=" font-weight: bolder;">Return Items Not Found</h3>
+                        <p class="card-text">No Return Initiated Yet. Please contact support for futher assistance</p>
+                    </div>      
+                </div>
+            </template>
+        </div>
+        <template if:true={showSidePanel}>
+            <div class="overlay" onclick={closeSidePanel}></div>
+            <c-dms-reusable-side-panel onclosesidepanel={hideSidePanel} is-return-details="true" return-details={returnDetails} logged-account={loggedAccount} logged-user={loggedUser} status-steps={returnStatus}></c-dms-reusable-side-panel>
+        </template>
+    </template>
+    <template if:true={isLoading}>
+        <div class="modal fade show d-block add-to-cart" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-dialog-centered justify-content-center" role="document">
+                <span class="loader"></span>
+            </div>
+        </div>
+            <div class="modal-backdrop fade show"></div>
+    </template>
+</template>

@@ -1,0 +1,140 @@
+<template>
+    <template if:true={filteredFields}>
+        <div class="slds-theme_default">
+            <div class="slds-form slds-form_compound">
+                <lightning-layout multiple-rows>
+                    <template for:each={filteredFields} for:item="field">
+                        <lightning-layout-item size="6" key={field.apiName} style="padding:5px;">
+                            
+                            <!-- Standard Fields -->
+                            <template if:true={field.isStandard}>
+                                <lightning-input 
+                                    label={field.label} 
+                                    name={field.apiName} 
+                                    value={field.value} 
+                                    onchange={handleChange} 
+                                    type={field.dataType}
+                                    required={field.isRequired}>
+                                </lightning-input>
+                            </template>
+
+                            <!-- Text Area -->
+                            <template if:true={field.isTextArea}>
+                                <lightning-textarea
+                                    label={field.label}
+                                    name={field.apiName}
+                                    value={field.value} 
+                                    onchange={handleChange}
+                                    required={field.isRequired}>
+                                </lightning-textarea>
+                            </template>
+
+                            <!-- Picklist -->
+                            <template if:true={field.isPicklist}>
+                                <lightning-combobox 
+                                    label={field.label} 
+                                    name={field.apiName} 
+                                    options={field.picklistValues} 
+                                    value={field.value} 
+                                    onchange={handleChange}
+                                    required={field.isRequired}>
+                                </lightning-combobox>
+                            </template>
+
+                            
+
+                            <!-- MultiPicklist -->
+                            <template if:true={field.isMultipicklist}>
+                                <lightning-dual-listbox 
+                                    label={field.label} 
+                                    name={field.apiName}
+                                    source-label="Available" 
+                                    selected-label="Selected"
+                                    options={field.picklistValues} 
+                                    value={field.multiValues}
+                                    onchange={handleMultiPicklistChange}
+                                    required={field.isRequired}>
+                                </lightning-dual-listbox>
+                            </template>
+
+                            <!-- Lookup -->
+                            <template if:true={field.isLookup}>
+                                <template if:true={isoppLookupField}>
+                                     <lightning-record-picker 
+                                        label={field.label} 
+                                        field-name={field.apiName} 
+                                        placeholder="Search..."
+                                        object-api-name={field.referenceTo} 
+                                        value={field.value} 
+                                        onchange={handleLookupChange}
+                                        required={field.isRequired}
+                                        disabled="true">
+                                    </lightning-record-picker>
+                                </template>
+                                <template if:false={isoppLookupField}>
+                                     <lightning-record-picker 
+                                        label={field.label} 
+                                        field-name={field.apiName} 
+                                        placeholder="Search..."
+                                        object-api-name={field.referenceTo} 
+                                        value={field.value} 
+                                        onchange={handleLookupChange}
+                                        required={field.isRequired}>
+                                    </lightning-record-picker>
+                                </template>
+                               
+                            </template>
+
+                           
+
+                            <!-- Address -->
+                            <template if:true={field.isAddress}>
+                                <lightning-input 
+                                    label="Street" 
+                                    name={field.streetName} 
+                                    value={field.address.street} 
+                                    onchange={handleAddressChange}>
+                                </lightning-input>
+                                <lightning-input 
+                                    label="City" 
+                                    name={field.cityName} 
+                                    value={field.address.city} 
+                                    onchange={handleAddressChange}>
+                                </lightning-input>
+                                <lightning-input 
+                                    label="State" 
+                                    name={field.stateName} 
+                                    value={field.address.state} 
+                                    onchange={handleAddressChange}>
+                                </lightning-input>
+                                <lightning-input 
+                                    label="Postal Code" 
+                                    name={field.postalCodeName} 
+                                    value={field.address.postalCode} 
+                                    onchange={handleAddressChange}>
+                                </lightning-input>
+                                <lightning-input 
+                                    label="Country" 
+                                    name={field.countryName} 
+                                    value={field.address.country} 
+                                    onchange={handleAddressChange}>
+                                </lightning-input>
+                            </template>
+                        </lightning-layout-item>
+                    </template>
+
+                     <template if:true={isCts}>
+                        <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-2 slds-p-right_xx-small slds-p-left_x-small slds-p-top_xx-small">
+                             <lightning-combobox label="Case Owner" value={Case_no__c} onchange={handleSampleDemoChange}  data-field="Case_no__c" options={caseCtsPersons}></lightning-combobox>
+                             <template if:true={caseCountError}>
+                                <p style="color:rgb(23, 114, 19); font-weight:bold;">{caseCountError}</p>
+                             </template>
+                        </div>
+                    </template> 
+
+                    
+                </lightning-layout>
+            </div>
+        </div>
+    </template>
+</template>

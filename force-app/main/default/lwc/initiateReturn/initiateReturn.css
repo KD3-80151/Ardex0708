@@ -1,0 +1,269 @@
+.full-width {
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 1rem;
+    border-radius: 0.25rem;
+    margin-bottom: 1%;
+
+}
+.heading{
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+/* Modal styling */
+.modal-content {
+  border-radius: 12px;
+  border: none;
+  padding: 10px;
+}
+
+/* Table container */
+.table-container {
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+/* Table styling */
+.return-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.return-table th,
+.return-table td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 14px;
+}
+
+.return-table th {
+  background-color: #007bff;
+  color: white;
+  font-weight: 600;
+}
+
+/* Apply border radius to first and last header cells */
+.return-table th:first-child {
+  border-top-left-radius: 12px;
+}
+
+.return-table th:last-child {
+  border-top-right-radius: 12px;
+}
+
+/* Make sure header row background stays consistent */
+.return-table thead tr {
+  overflow: hidden;
+}
+
+/* Product column alignment */
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* spacing between image and text */
+}
+
+/* Product image */
+.product-image {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;  /* prevents image cropping */
+  border-radius: 8px;   /* rounded image corners */
+}
+
+/* Product info alignment */
+.product-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* text left aligned */
+  max-width: 180px;
+}
+
+.theadDiv{
+    border-radius: 8px;
+}
+
+/* Product image */
+.product-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+/* Product info */
+.product-info {
+  max-width: 150px;
+}
+
+.bold {
+  font-weight: 600;
+}
+
+/* Input fields */
+.form-control {
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+/* Buttons */
+.buttonsDiv {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0 10px 0;
+}
+
+.closeButton,
+.raiseButton {
+  padding: 10px 25px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  min-width: 140px;
+  transition: 0.3s ease;
+}
+
+/* Close Button */
+.closeButton {
+  background-color: white;
+  color: #007bff;
+  border: 1.5px solid #007bff;
+}
+
+.closeButton:hover {
+  background-color: #f0f0f0;
+}
+
+/* Raise Button */
+.raiseButton {
+  background-color: #007bff;
+  color: white;
+  border: 1.5px solid #007bff;
+}
+
+.raiseButton:hover {
+  background-color: #0056b3;
+}
+
+.buttonsDiv {
+    display: flex;              
+    justify-content: center;    
+    gap: 12px;                  
+    margin-top: 20px;
+}
+
+.closeButton,
+.raiseButton {
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    min-width: 120px;
+}
+.raiseButton{
+    background-color: #0073C2;
+    border-radius: 8px;
+    color: white;
+    padding: 10px;
+    font-size: 16px;
+    text-align: center;;
+}
+.closeButton{
+    border-radius: 8px;
+    border-color: #0073C2;
+    color: #0073C2;
+    padding: 10px;
+    font-size:15px;
+    text-align: center;
+}
+/* Backdrop */
+.modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Modal container */
+.modal-dialog {
+    /* //max-width: 400px !important; lock width */
+    margin: auto; /* keep it centered */
+}
+
+/* Modal content */
+.modal-content {
+    border-radius: 1rem;
+    border: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    padding: 1rem;
+    text-align: center;
+    animation: scaleIn 0.25s ease;
+}
+
+/* Success icon */
+.success {
+    font-size: 4rem;
+    color: #28a745;
+}
+
+/* Title */
+.modal-body .h5 {
+    font-weight: 600;
+    color: #2d2d2d;
+}
+
+/* Subtitle */
+.modal-body .text-muted {
+    font-size: 0.95rem;
+    color: #6c757d;
+}
+
+/* Continue button */
+.orderButtonSelect {
+    background-color: #007bff;
+    color: #fff;
+    padding: 0.6rem 2rem;
+    font-weight: 600;
+    font-size: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border-radius: 0.5rem;
+    min-width: 150px;
+}
+
+.orderButtonSelect:hover {
+    background-color: #0056b3;
+}
+
+/* Pop-in animation */
+@keyframes scaleIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+.mobile-card {
+    background-color: #f2f4f6 !important;
+    margin-top: 0.5rem !important;
+}
+.mobile-header-row { gap: 6px; }
+.mobile-product-info { flex: 1 1 auto; min-width: 0; }
+
+.left-label { font-weight: 600; font-size: 0.85rem; }
+
+.mobile-card img.slds-avatar { width: 32px; height: 32px; }
+
+.compact-input .slds-input {
+    min-height: 32px;
+    height: 32px;
+    padding: 0 8px;
+    font-size: 0.85rem;
+}
+
+.mobile-card .slds-p-around_small { padding: 0.5rem; }
+.mobile-card .slds-m-bottom_x-small { margin-bottom: 0.25rem; }

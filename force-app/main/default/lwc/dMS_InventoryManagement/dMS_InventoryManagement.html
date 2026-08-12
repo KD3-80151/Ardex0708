@@ -1,0 +1,23 @@
+<template>
+     <div class="card-container">
+        <template for:each={metrics} for:item="metric">
+            <div key={metric.id} class="card">
+                <div class="value">{metric.value}</div>
+                <div class="label">{metric.label}</div>
+            </div>
+        </template>
+    </div>
+
+     <div class="order-fulfillment-card">
+        <h3 class="card-title">Order Fulfillment Rate</h3>
+
+        <div class="chart-container">
+            <canvas class="gauge-canvas"></canvas>
+        </div>
+
+        <div class="gauge-label">
+            
+        </div>
+    </div>
+
+</template>

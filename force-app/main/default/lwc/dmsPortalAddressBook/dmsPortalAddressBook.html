@@ -1,0 +1,54 @@
+<template>
+    <template if:false={isLoading}>
+        <div class="row">
+            <!-- Add New Address Card -->
+            <div class="col-12 col-md-6 col-lg-4 p-2">
+                <div class="d-flex flex-column justify-content-around align-items-center addr-card new shadow-hover" onclick={handleNewAddress}>
+                    <div class="icon-container d-flex justify-content-center align-items-center">
+                        <img src={address} alt="address Image" class="img-fluid" />
+                    </div>
+                    <div class="text-center mt-3 fw-semibold">
+                        + Add a new address
+                    </div>
+                </div>
+            </div>
+
+            <!-- Existing Addresses -->
+            <template for:each={formattedAddresses} for:item="address">
+                <div class="col-12 col-md-6 col-lg-4 p-2" key={address.Id}>
+                    <div class="addr-card d-flex flex-column justify-content-between h-100 shadow-hover">
+                        <div class="d-flex justify-content-between h-100">
+                            <div class="d-flex flex-column justify-content-between">
+                                <p class="name">{address.Name}</p>
+                                <p class="phone">{address.Phone}</p>
+                                <p class="addr">{address.address}</p>
+                                <a href="#" class="text-decoration-underline mt-1" onclick={handleDeleteAddress} data-id={address.Id}>Delete Address</a>
+                            </div>
+                            <div class="edit-box" title="Edit Address" onclick={editAddress} data-id={address.Id}>
+                                <i class="fa-solid fa-pen-to-square" data-id={address.Id}></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Side Panel -->
+            <template if:true={showAddAddressSidePanel}>
+                <div class="overlay" onclick={closeSidePanel}></div>
+                <c-dms-reusable-address-panel onclosesidepanel={hideSidePanel} is-address-details="true" logged-account={loggedAccount}></c-dms-reusable-address-panel>
+            </template>
+            <template if:true={showEditAddressSidePanel}>
+                <div class="overlay" onclick={closeSidePanel}></div>
+                <c-dms-reusable-address-panel onclosesidepanel={hideSidePanel} is-edit-address-details="true" addr-detail={selecteAddr} logged-account={loggedAccount}></c-dms-reusable-address-panel>
+            </template>
+        </div>
+    </template>
+    <template if:true={isLoading}>
+        <div class="modal fade show d-block add-to-cart" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-dialog-centered justify-content-center" role="document">
+                <span class="loader"></span>
+            </div>
+        </div>
+            <div class="modal-backdrop fade show"></div>
+    </template>
+</template>

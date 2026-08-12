@@ -1,0 +1,79 @@
+.main-grid {
+    display: flex;
+    height: 650px;
+}
+
+.left-panel {
+    width: 35%;
+    border-right: 1px solid #ddd;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+.right-panel {
+    width: 65%;
+    padding: 10px;
+}
+
+.header {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.folder-section {
+    margin-bottom: 10px;
+}
+
+.folder-header {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 8px;
+    padding: 4px 0;
+}
+
+.folder-content {
+    display: none;
+    padding-left: 20px;
+}
+
+/* .toggle-icon {
+    transition: transform 0.3s ease;
+}
+
+.rotated {
+    transform: rotate(60deg);
+} */
+
+.toggle-icon {
+    transform: rotate(0deg); 
+    transition: transform 0.3s ease;
+}
+
+.rotated {
+    transform: rotate(90deg); 
+}
+
+
+.file-row {
+    display: flex;
+    gap: 10px;
+    padding: 5px 0;
+    cursor: pointer;
+}
+
+.no-docs {
+    color: blue;
+}
+
+.doc-viewer {
+    width: 100%;
+    height: 620px;
+    border: none;
+}
+
+.placeholder {
+    text-align: center;
+    margin-top: 30%;
+}

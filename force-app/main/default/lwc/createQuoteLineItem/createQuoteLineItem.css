@@ -1,0 +1,29 @@
+.custom-card {
+    padding: 20px;
+    background-color: #f0f8ff; /* Light blue background */
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin: 20px;
+}
+
+/* Optional: increase spacing inside the card content */
+.custom-card ::slotted(*) {
+    padding: 10px;
+}
+
+
+.custom-card {
+   
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+
+.form-padding {
+    padding: 25px; 
+    background-color: #f8f8f8; 
+    border-radius: 8px; 
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); 
+}

@@ -1,0 +1,306 @@
+<template>
+    <div class="mainDivTravelInsights">
+        <div class="travelInsightsHeaderBar">
+            <template if:true={isDesktop}>
+                <h1 class="travelName slds-p-bottom_medium">Beat Planner</h1>
+            </template>
+            <div>
+                <c-travel-insights-monthbar is-desktop={isDesktop} onselectedmonth={handleSelectedMonth}></c-travel-insights-monthbar>
+            </div>
+        </div>
+    </div>
+    <div class="wrapper">
+        <div class="header-wrapper">
+            <template if:true={hasBeatPlanData}>
+                <div class="title-section card-header">
+                    <h2 class="travelInsightName">{beatPlanName}</h2>
+                    <div class="slds-grid slds-wrap">
+                        <template for:each={kpiTargetList} for:item="kpi">
+                            <span key={kpi.Visit_Status__c} class="totalHeaderCounts">
+                                {kpi.Visit_Status__c} <span class="counts">{kpi.count}</span>
+                            </span>
+                        </template>
+                    </div>
+                </div>
+                <template if:false={isDesktop}>
+                    <div class="slds-p-bottom_medium slds-p-left_medium">
+                        <span class="createBeatPlan" onclick={redirectToCreateVisitComp}><lightning-icon size="x-small" icon-name="utility:add" alternative-text="Create New Visit" class="whiteIcon"></lightning-icon><span class="icon-label">New Visit</span></span>
+                    </div>
+                </template>
+                <template if:true={isDesktop}>
+                    <template if:false={showRoutePlan}>
+                        <div class="status-section">
+                            <span class="createBeatPlan" onclick={redirectToCreateVisitComp}><lightning-icon size="x-small" icon-name="utility:add" alternative-text="Create New Visit" class="whiteIcon"></lightning-icon><span class="icon-label">New Visit</span></span>
+                        </div>
+                    </template>
+                    <template if:true={showRoutePlan}>
+                        <div class="status-section">
+                            <div class="sendForApp" onclick={sendForApproval}>Send For Approval</div>
+                        </div>
+                    </template>
+                </template>
+            </template>
+            <template if:false={hasBeatPlanData}>
+                <div class="slds-col slds-size_1-of-1 card-header">
+                    <span class="noBeatText">No Beat Plan Available for {formattedMonth}</span>
+                    <span class="createBeatPlan" onclick={redirectToCreateVisitComp}><lightning-icon size="x-small" icon-name="utility:add" alternative-text="Create New Visit" class="whiteIcon"></lightning-icon><span class="icon-label">New Visit</span></span>
+                </div>
+                <div class="slds-col slds-size_1-of-1 bgWhite slds-align_absolute-center">
+                    <img src={noBeatPlanImg} alt="No Beat Plan" class="no-beat-plan-image" />
+                </div>
+            </template>
+        </div>
+        <template if:false={isDesktop}>
+            <template if:true={hasBeatPlanData}>
+                <lightning-tabset style="padding: 0px;">
+                    <lightning-tab label="Beat Plan" class="tabsetPadding">
+                        <div class="main-container">
+                            <template for:each={weeklyBeatData} for:item="week">
+                                <div key={week.slNo} class="week-card">
+                                    <div class="week-header">{week.weekName}</div>
+                                    <div class="week-body">
+                                        <template if:true={week.statusList}>
+                                            <template for:each={week.statusList} for:item="kpi">
+                                                <div key={kpi.label} class="tag dynamic-kpi">
+                                                    <div class={kpi.statusClass}><span class="slds-p-around_small">{kpi.value} {kpi.label}</span></div>
+                                                </div>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </lightning-tab>
+                    <lightning-tab label="Calendar" class="tabsetPadding">
+                        <c-beat-plan-calendar new-beat-plan={showRoutePlan} is-approved={isApproved} schedular-calendar-data={schedularCalendarData} visit-list={visitList} selected-data={selectedData} selected-month={selectedMonth} onselectedvisit={getVisitId}></c-beat-plan-calendar>
+                    </lightning-tab>
+                </lightning-tabset>
+            </template>
+        </template>
+    </div>
+
+    <!-- KPI to left and calendar to right -->
+    <template if:true={hasBeatPlanData}>
+        <template if:true={isDesktop}>
+            <div class="slds-grid slds-gutters slds-p-horizontal_small">
+                <div class="slds-col slds-size_1-of-3 paddingRight">
+                    <template if:false={showRoutePlan}>
+                        <div class="main-container">
+                            <template for:each={weeklyBeatData} for:item="week">
+                                <div key={week.slNo} class="week-card">
+                                    <div class="week-header">{week.weekName}</div>
+                                    <div class="week-body">
+                                        <template if:true={week.statusList}>
+                                            <template for:each={week.statusList} for:item="kpi">
+                                                <div key={kpi.label} class="tag dynamic-kpi">
+                                                    <div class={kpi.statusClass}><span class="slds-p-around_small">{kpi.value} {kpi.label}</span></div>
+                                                </div>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:true={showRoutePlan}>
+                        <div class="routePlan">
+                            <div class="clientHeader">
+                                <lightning-icon icon-name="utility:checkin" alternative-text="Checkin" size="small"
+                                    class="icon"></lightning-icon>
+                                <span class="locationText">Route</span>
+                            </div>
+                            <div class="clientName1">
+                                <lightning-record-picker object-api-name="Route__c" placeholder="Search..." value={selectedRoute}
+                                    label="Select Route" onchange={routeChange}>
+                                </lightning-record-picker>
+                            </div>
+                        </div>
+                        <template if:true={showClientLeadList}>
+                            <template if:true={clientList}>
+                                <div class="routePlan slds-m-top_medium">
+                                    <div class="clientHeader">
+                                        <lightning-icon icon-name="utility:groups" alternative-text="Checkin" size="small"
+                                            class="icon"></lightning-icon>
+                                        <span class="locationText">Clients</span>
+                                    </div>
+                                    <template for:each={clientList} for:item="client">
+                                        <div key={client.Id} class="client-item">
+                                            <div class="clientName" data-id={client.Id} data-name={client.Name} data-objname="Account__c" onclick={showWeekBeatPlanModalPopup}>{client.Name}</div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                            
+                            <template if:true={leadList}>
+                                <div class="routePlan slds-m-top_medium">
+                                    <div class="clientHeader">
+                                        <lightning-icon icon-name="utility:groups" alternative-text="Checkin" size="small"
+                                            class="icon"></lightning-icon>
+                                        <span class="locationText">Leads</span>
+                                    </div>
+                                    <template for:each={leadList} for:item="client">
+                                        <div key={client.Id} class="client-item">
+                                            <div class="clientName" data-id={client.Id} data-name={client.Name} name="Lead__c" onclick={showWeekBeatPlanModalPopup}>{client.Name}</div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </template>
+                    </template>
+                </div>
+                <div class="slds-col slds-size_2-of-3">
+                    <c-beat-plan-calendar new-beat-plan={showRoutePlan} is-approved={isApproved} schedular-calendar-data={schedularCalendarData} visit-list={visitList} selected-data={selectedData} selected-month={selectedMonth} onselectedvisit={getVisitId}></c-beat-plan-calendar>
+                </div>
+            </div>
+        </template>
+    </template>
+
+    <!--Create beat Plan-->
+    <!-- <template if:true={isShowModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="max-width: 600px;">
+                <header class="slds-modal__header">
+                    <div class="slds-m-top_small slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                        <div
+                            class="slds-text-heading_medium slds-m-bottom_small slds-grid slds-grid_vertical-align-center">
+                            <lightning-icon icon-name="action:new_event" size="small"
+                                class="slds-m-right_small"></lightning-icon>
+                            <b>Monthly Beat Planner</b>
+                        </div>
+                        <lightning-icon icon-name="utility:close" size="small" class="slds-m-left_small closeIcon"
+                            onclick={hideModalBox}></lightning-icon>
+                    </div>
+                </header>
+
+                <div class="slds-modal__content slds-p-horizontal_medium">
+                    <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                        <div class="slds-col">
+                            <lightning-input type="date" label="Start Date" name="Start_Date__c" required onchange={handleChangeNewBeatPlan} value={newBeatPlan.Start_Date__c}></lightning-input>
+                        </div>
+                        <div class="slds-col">
+                            <lightning-input type="date" label="End Date" name="End_Date__c" value={newBeatPlan.End_Date__c} onchange={handleChangeNewBeatPlan} required></lightning-input>
+                        </div>
+                    </div>
+                    <h3 class="slds-m-bottom_xx-small">Define Your Targets</h3>
+
+                    <div class="targetCard">
+                        <template for:each={kpiListName} for:item="kpi" for:index="index">
+                            <div key={kpi.index} class="slds-grid slds-gutters slds-m-bottom_x-small"
+                                style="height: 35px;">
+                                <div class="slds-col slds-size_1-of-12 slds-text-align_right paddingTop">
+                                    <div>{kpi.index}.</div>
+                                </div>
+                                <div class="slds-col slds-size_6-of-12 slds-medium-size_6-of-12 slds-large-size_4-of-12 paddingTop2">
+                                    <div class="targetCss">{kpi.label}</div>
+                                </div>
+                                <div class="slds-col slds-size_7-of-12">
+                                    <lightning-input type="number" placeholder="Enter.." data-id={kpi.Id} name="targetNames" onchange={handleChangeNewBeatPlan}
+                                        class="targetNumWidth"></lightning-input>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="footerMonthlyBeatPlan">
+                    <button class="slds-button slds-button_brand buttonColors" onclick={hideModalBox}>Cancel</button>
+                    <button class="slds-button slds-button_brand buttonColors" onclick={createNewBeatPlanRecord}>Create</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template> -->
+
+    <!-- modal popup for delete visit record -->
+    <!-- <template if:true={showDeleteVisitPopup}>
+        <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="max-width: 400px;">
+                <div class="slds-modal__content slds-p-horizontal_medium">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div class="slds-grid slds-grid_vertical slds-align_absolute-center">
+                            <img src={deleteVisit} alt="Delete Visit" class="approvalImg" />
+                            <h3 class="approvalSent">Do you want to Delete this visit?</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footerMonthlyBeatPlan">
+                    <button class="slds-button slds-button_brand buttonColors" onclick={hideDeletePopup}>Back</button>
+                    <button class="slds-button slds-button_brand buttonColors" onclick={deleteVisits}>Delete</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template> -->
+
+    <!--modal popup for send for approval-->
+    <!-- <template if:true={showSendApprovalPopUp}>
+        <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="max-width: 400px;">
+                <div class="slds-modal__content slds-p-horizontal_medium">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div class="slds-grid slds-grid_vertical slds-align_absolute-center">
+                            <img src={SendForApproval} alt="Send for Approval" class="approvalImg" />
+                            <h3 class="approvalSent">Yaay, Your beat plan has been successfully sent for approval.</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footerMonthlyBeatPlan">
+                    <button class="slds-button slds-button_brand buttonColors" onclick={goToBeatPlanner}>Go to Beat Planner</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template> -->
+
+    <!-- create weekly beat planner modal popup -->
+    <!-- <template if:true={showWeekBeatPlan}>
+        <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <div class="slds-m-top_small slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                        <div
+                            class="slds-text-heading_medium slds-m-bottom_small slds-grid slds-grid_vertical-align-center">
+                            <lightning-icon icon-name="action:new_event" size="small"
+                                class="slds-m-right_small"></lightning-icon>
+                            <b>Weekly Beat Planner</b>
+                        </div>
+                        <lightning-icon icon-name="utility:close" size="small" class="slds-m-left_small closeIcon"
+                            onclick={hideWeekBeatPlanModalPopup}></lightning-icon>
+                    </div>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-combobox name="Roles_and_KPI__c" label="Beat Type" required value={newVisitData.Roles_and_KPI__c} options={beatTypeOptions} onchange={handleChangeVisit}>
+                    </lightning-combobox>
+                    <lightning-textarea label="Visit Description" value={newVisitData.Visit_Description__c} onchange={handleChangeVisit} name="Visit_Description__c"> 
+                    </lightning-textarea>
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col">
+                            <lightning-input label="Route" value={selectedData.selectedRouteName} disabled></lightning-input>
+                        </div>
+                        <div class="slds-col">
+                            <lightning-input label="Client Name" value={selectedData.selectedAccOrLeadName} disabled></lightning-input>
+                        </div>
+                    </div>
+
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input type="date" label="Visit Date" required value={newVisitData.visitDate} onchange={handleChangeVisit} name="visitDate"></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-combobox name="visitTime" label="Visit Time" required value={newVisitData.visitTime} options={timeOptions} onchange={handleChangeVisit}></lightning-combobox>
+                        </div>
+                    </div>
+                    <lightning-input type="checkbox" label="Night Stay" checked={newVisitData.Night_Stay__c} onchange={handleChangeVisit} name="Night_Stay__c"></lightning-input>
+                </div>
+                <div class="footerMonthlyBeatPlan">
+                    <button class="slds-button slds-button_brand buttonColors" onclick={hideWeekBeatPlanModalPopup}>Cancel</button>
+                    <button class="slds-button slds-button_brand buttonColors" onclick={createVisitRecords}>Create</button>
+                </div>
+            </div>
+        </section>
+        <div class="s5lds-backdrop slds-backdrop_open"></div>
+    </template> -->
+</template>

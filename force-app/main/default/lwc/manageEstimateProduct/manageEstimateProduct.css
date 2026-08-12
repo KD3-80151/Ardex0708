@@ -1,0 +1,31 @@
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.column {
+    flex: 1;
+}
+
+
+.scrollable-container {
+    max-height: 500px;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    padding-right: 0.5rem;
+}
+
+.footer-container {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    z-index: 10;
+    border-top: 1px solid #e0e0e0;
+}
+
+.custom-icon-spacing {
+    margin-top: 6px; 
+}

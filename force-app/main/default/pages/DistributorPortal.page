@@ -1,0 +1,19 @@
+<apex:page >
+    <h1>Embedding  Visualforce</h1>
+    <div id="lwc-container"></div>
+    <script>
+        
+        if (window.LIGHTNING) {
+            LIGHTNING.use('c:DistributorPortalMainPage', function(cmp) {
+                const container = document.getElementById("lwc-container");
+                $A.createComponent("c:DistributorPortalMainPage", {}, function(newCmp) {
+                    container.appendChild(newCmp);
+                });
+            });
+        }else {
+            console.log('Lightning not initialized');
+        }
+    </script>
+    
+    
+</apex:page>

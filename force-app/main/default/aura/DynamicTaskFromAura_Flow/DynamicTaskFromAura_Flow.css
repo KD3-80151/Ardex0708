@@ -1,0 +1,7 @@
+/* @media(min-width: 48em){ */
+    .cDynamicTaskFromAura_Flow {
+        min-height: fit-content !important;
+        /* max-height: 450px; */
+        min-width: fit-content !important;
+    }
+/* } */

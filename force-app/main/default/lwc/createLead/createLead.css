@@ -1,0 +1,95 @@
+:host {
+    display: block;
+    padding: 1rem;
+    background: #f7f9fc;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+    font-size:15px;
+}
+
+.custom-container {
+    min-height: 51.4vh !important;
+    overflow: hidden;
+}
+
+/* For screens larger than 768px (you can adjust breakpoint) */
+@media screen and (min-width: 1440px) {
+    .custom-container {
+        min-height: 66vh !important;
+    }
+}
+
+html, body {
+    overflow-y: hidden;
+    height: 100%;
+}
+
+
+
+.lightning-card {
+    background-color: #f4f6f9;
+    border-radius: 0.5rem;
+}
+.customInput .slds-form-element__label{
+	font-size:24px !important;
+}
+
+.table-container{
+    overflow-x: auto;
+    white-space: nowrap;
+
+}
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Table headers */
+thead {
+    background-color: #565656;
+}
+
+th {
+    text-align: left;
+    padding: 12px;
+    font-weight: bold;
+    color:white;
+  
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+/* Table rows */
+td {
+    padding: 12px;
+      border-bottom: 1px solid #333; /* Ensure it's showing */
+    font-size: 14px;
+    color: #333;
+}
+
+/* This will ensure the bottom border shows on the last row */
+.slds-table_bordered tbody tr:last-child td {
+    border-bottom: 1px solid #d8dde6 !important;
+}
+
+
+
+
+
+/* Section headers */
+h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+    color: #2a2a2a;
+}
+
+.clickable-cell {
+    cursor: pointer;
+    color: #0070d2;
+    text-decoration: underline;
+}

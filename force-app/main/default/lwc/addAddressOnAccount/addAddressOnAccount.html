@@ -1,0 +1,72 @@
+<template>
+    <header class="header">
+        <h1>Addresses</h1>
+    </header>
+
+    <div class="actions">
+        <button class="primary" onclick={addRow}>Add Address</button>
+    </div>
+
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Street</th>
+                <th>City</th>
+                <th>State</th>
+                <th>Country</th>
+                <th>Postal Code</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <template for:each={addresses} for:item="address" for:index="index">
+                <tr key={address.id}>
+                    <td>{address.serialNumber}</td>
+                    <td>
+                        <input type="text" placeholder="Street" 
+                               value={address.street} 
+                               data-index={index} data-field="street" 
+                               oninput={handleInputChange}/>
+                    </td>
+                    <td>
+                        <input type="text" placeholder="City" 
+                               value={address.city} 
+                               data-index={index} data-field="city" 
+                               oninput={handleInputChange}/>
+                    </td>
+                    <td>
+                        <input type="text" placeholder="State" 
+                               value={address.state} 
+                               data-index={index} data-field="state" 
+                               oninput={handleInputChange}/>
+                    </td>
+                    <td>
+                        <input type="text" placeholder="Country" 
+                               value={address.country} 
+                               data-index={index} data-field="country" 
+                               oninput={handleInputChange}/>
+                    </td>
+                    <td>
+                        <input type="text" placeholder="Postal Code" 
+                               value={address.postalCode} 
+                               data-index={index} data-field="postalCode" 
+                               oninput={handleInputChange}/>
+                    </td>
+                    <td>
+                        <button class="icon-btn" data-index={index} onclick={removeAddress} title="Delete" disabled={isSingleRow}>
+                            <lightning-icon icon-name="utility:delete" size="x-small" alternative-text="Delete"></lightning-icon>
+                        </button>
+                    </td>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+
+    <template if:true={addresses.length}>
+        <footer class="footer">
+            <button class="secondary" onclick={closeComp}>Cancel</button>
+            <button class="primary" onclick={handleSaveAddresses}>Save Addresses</button>
+        </footer>
+    </template>
+</template>

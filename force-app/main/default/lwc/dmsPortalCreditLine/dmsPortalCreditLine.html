@@ -1,0 +1,88 @@
+<template>
+    <template if:false={isLoading}>
+        <div>
+            <p class="heading">Credit Line</p>
+            <div class="d-none d-lg-flex credit-summary">
+                <div class="left-summary">
+                    <p class="label">Credit Limit: &nbsp; {creditLimit}</p>
+                    <div class="date-row">
+                        <p class="date"><span class="key">Start Date:</span> {startDate}</p>
+                        <p class="date"><span class="key">End Date:</span> {endDate}</p>
+                    </div>
+                </div>
+                <div class="available-limit">
+                    <p>Available Limit: <span>{availableLimitvalue}</span></p>
+                </div>
+            </div>
+
+            <div class="d-block d-lg-none credit-summary">
+                <div class="left-summary">
+                    <p>Credit Limit: {creditLimit}</p>
+                    <p>Start Date: {startDate}</p>
+                    <p>End Date: {endDate}</p>
+                    <p>Available Limit: {availableLimitvalue}</p>
+                </div>
+            </div>
+
+            <p class="subheading">Transaction History</p>
+            <template if:true={hasTransactions}>
+                <div class="d-none d-lg-block table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>S.NO</th>
+                                <th>Payment Date</th>
+                                <th>Invoice Number</th>
+                                <th>Amount Paid</th>
+                                <th>Payment method</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={paginatedData} for:item="txn">
+                                <tr key={txn.id}>
+                                    <td>{txn.sNo}</td>
+                                    <td>{txn.date}</td>
+                                    <td>{txn.Name}</td>
+                                    <td>{txn.amt}</td>
+                                    <td>{txn.Payment_method__c}</td>
+                                    <td>
+                                        <span class={txn.statusClass}>{txn.Status__c}</span>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="d-block d-lg-none">
+                    <template for:each={paginatedData} for:item="txn">
+                        <div class="pymnt-card" key={txn.id}>
+                            <p class="d-flex"><span class="key">Payment Date: &nbsp;</span><span class="value">{txn.date}</span></p>
+                            <p class="d-flex"><span class="key">Invoice Number: &nbsp;</span><span class="value">{txn.Name}</span></p>
+                            <p class="d-flex"><span class="key">Amount Paid: &nbsp;</span><span class="value">{txn.amt}</span></p>
+                            <p class="d-flex"><span class="key">Payment Method: &nbsp;</span><span class="value">{txn.Payment_method__c}</span></p>
+                            <p class="d-flex"><span class="key">Status: &nbsp;</span><span class="value"><span class={txn.statusClass}>{txn.Status__c}</span></span></p>
+                        </div>
+                    </template>
+                </div>
+                <c-custom-dms-pagination class="slds-p-around_medium slds-float_right" list={transactions} onpagechange={handlePagination}></c-custom-dms-pagination>
+            </template>
+            <template if:false={hasTransactions}>
+                 <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title" style=" font-weight: bolder;">Transaction History Not Found</h3>
+                        <p class="card-text">No Transaction are available. Please contact support for futher assistance</p>
+                    </div>
+                 </div>
+            </template>
+        </div>
+    </template>
+    <template if:true={isLoading}>
+        <div class="modal fade show d-block add-to-cart" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-dialog-centered justify-content-center" role="document">
+                <span class="loader"></span>
+            </div>
+        </div>
+            <div class="modal-backdrop fade show"></div>
+    </template>
+</template>

@@ -1,0 +1,38 @@
+.paginatedCol{
+	
+}
+
+.header-bar {
+    display: flex;
+    justify-content: space-between;   /* Left & right alignment */
+    align-items: center;              /* Vertically center items */
+    padding: 4px 10px;
+    background-color: #f9f9f9;
+    border-radius: 6px;
+}
+
+.left-section {
+    display: flex;
+    align-items: center;
+    gap: 6px;                         /* Space between elements */
+}
+
+.weight-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-top:4%;
+}
+
+.weight-input {
+    width: 150px;                      /* Adjust size as needed */
+}
+
+.tons-text {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #555;
+}
+
+.search-input {
+    width: 200px;
+}

@@ -1,0 +1,8 @@
+<aura:component
+    implements="force:lightningQuickAction"
+    access="global">
+
+    <c:forceCloseOpp
+        oncloseaction="{!c.handleClose}" />
+
+</aura:component>

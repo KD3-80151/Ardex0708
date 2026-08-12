@@ -1,0 +1,12 @@
+.cart-inactive::before {
+  content: url('./shopping-cart.svg');
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+}
+.cart-active::before {
+  content: url('./shopping-cart-active.svg');
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+}

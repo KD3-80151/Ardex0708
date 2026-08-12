@@ -1,0 +1,150 @@
+<template>
+    <template if:true={isAssignedLogisticAssignee}>
+        <lightning-card>
+            <template if:true={hasDocs}>
+                <div class="container">
+
+                    <div class="main-head">
+                        Logistic Documents Verification Form
+                    </div>
+
+                    <strong class="verify-text">
+                        Please verify the following documents
+                    </strong>
+
+                    <!-- Documents -->
+
+                    <template for:each={documents} for:item="doc">
+
+                        <div key={doc.documentId} class="doc-card">
+
+                            <div class="doc-header"
+                                data-id={doc.documentId}
+                                onclick={toggleDocument}>
+
+                                <div class="left">
+
+                                    <lightning-icon
+                                        icon-name={doc.icon}
+                                        size="x-small"
+                                        class="arrow">
+                                    </lightning-icon>
+
+                                    <span class="doc-name">
+                                        {doc.documentName}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <template if:true={doc.isOpen}>
+
+                                <template if:true={doc.subDocuments}>
+
+                                    <template
+                                        for:each={doc.subDocuments}
+                                        for:item="sub">
+
+                                        <div
+                                            key={sub.subDocumentId}
+                                            class="sub-row">
+
+                                            <span class="sub-name">
+
+                                                {sub.subDocumentName}
+
+                                            </span>
+
+                                            <lightning-button-icon
+
+                                                icon-name="utility:preview"
+
+                                                alternative-text="Preview"
+
+                                                variant="bare"
+
+                                                class="preview"
+
+                                                data-url={sub.fileUrl}
+
+                                                onclick={previewFile}>
+
+                                            </lightning-button-icon>
+
+                                        </div>
+
+                                    </template>
+
+                                </template>
+
+                            </template>
+
+                        </div>
+
+                    </template>
+
+                    <template if:false={showRejectReason}>
+
+                        <div class="footer-fixed">
+
+                            <button
+                                class="red-btn"
+                                onclick={handleReject}>
+
+                                Reject
+
+                            </button>
+
+                            <button
+                                class="green-btn"
+                                onclick={handleVerify}>
+
+                                Verify
+
+                            </button>
+
+                        </div>
+
+                    </template>
+
+                    <template if:true={showRejectReason}>
+
+                        <lightning-input
+
+                            class="slds-p-around_medium"
+
+                            type="textarea"
+
+                            label="Reject Reason"
+
+                            onchange={handleRejectReason}
+
+                            required>
+
+                        </lightning-input>
+
+                        <div class="footer-fixed">
+
+                            <lightning-button
+
+                                variant="brand"
+
+                                label="Save"
+
+                                onclick={handleRejectReasonSave}>
+
+                            </lightning-button>
+
+                        </div>
+
+                    </template>
+
+                </div>
+            </template>
+            <template if:false={hasDocs}>
+                <strong style="color:red; margin:30px 10px;font-size:18px" class="slds-align_absolute-center">You don't have Documents to verify....</strong>
+            </template>
+        </lightning-card>
+    </template>
+</template>

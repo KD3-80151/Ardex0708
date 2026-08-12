@@ -1,0 +1,44 @@
+<template>
+  <template if:true={leads}>
+    <div class="table-container">
+      <table class="custom-table">
+        <thead class="custom-header">
+          <tr>
+            <th><div class="truncate" title="Lead Name">Lead Name</div></th>
+            <th><div class="truncate" title="Email">Email</div></th>
+            <th><div class="truncate" title="Phone">Phone</div></th>
+            <th><div class="truncate" title="Lead Source">Lead Source</div></th>
+            <th><div class="truncate" title="Business Unit">Business Unit</div></th>
+            <th><div class="truncate" title="Customer Type">Customer Type</div></th>
+            <th><div class="truncate" title="Lead Owner Assignment Status">Lead Owner Assignment Status</div></th>
+            <th><div class="truncate" title="Pincode">Pincode</div></th>
+          </tr>
+        </thead>
+        <tbody>
+          <template for:each={leads} for:item="lead">
+            <tr key={lead.Id} class="hover-row">
+              <td>
+                <a href="javascript:void(0);" data-id={lead.Id} onclick={navigateToRecord} class="lead-name-link">
+                  {lead.Name}
+                </a>
+              </td>
+              <td>{lead.Email}</td>
+              <td>{lead.Phone}</td>
+              <td>{lead.LeadSource}</td>
+              <td>{lead.Business_Unit__c}</td>
+              <td>{lead.Customer_type__c}</td>
+              <td>{lead.Lead_Owner_Assignment_Status__c}</td>
+              <td>{lead.PostalCode}</td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+    </div>
+  </template>
+  <template if:false={leads}>
+    <p class="success-text">No leads found</p>
+  </template>
+  <template if:true={error}>
+    <p class="error-text">Error loading leads</p>
+  </template>
+</template>

@@ -1,0 +1,4 @@
+.result-container {
+    max-height: 200px;  /* adjust as needed */
+    overflow-y: auto;
+}

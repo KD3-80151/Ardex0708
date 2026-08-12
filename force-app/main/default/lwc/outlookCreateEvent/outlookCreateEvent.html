@@ -1,0 +1,89 @@
+<template>
+    <div class="mainContainer">
+        <div class="headerCss">Schedule Meeting</div>
+
+        <div class="bodyCss">
+            <h1 class="host-info">
+                <b>HOST: {currentUser.Name} - {currentUser.Email}</b>
+            </h1>
+
+            <!-- Subject -->
+            <div class="form-group">
+                <label class="form-label">* Subject</label>
+                <input type="text" class="form-control" name="Subject" value={eventRec.Subject} 
+                        data-name="eventRec" onchange={handleEventChange} required>
+            </div>
+
+            <!-- Search Users -->
+            <!-- <div class="form-group">
+                <label class="form-label">* Search users or enter email...</label>
+                <c-dynamic-reusable-lookup class="form-control" 
+                                           required=true 
+                                           user-list={allUsers} 
+                                           onselectionchange={handleSelectedUsersChange}>
+                </c-dynamic-reusable-lookup>
+            </div> -->
+            <div class="form-group">
+                <label class="form-label">* Invite Participants (comma separated emails)</label>
+                <textarea class="form-control colorful-input" 
+                        data-name="eventRec"
+                        name="UserEmails" 
+                        placeholder="e.g. user1@example.com, user2@example.com"
+                        onchange={handleEmailsChange}></textarea>
+                <template if:true={emailError}>
+                    <div class="error-text">{emailError}</div>
+                </template>
+            </div>
+
+
+            <!-- Time Zone -->
+            <div class="form-group">
+                <lightning-combobox name="TimeZone" label="* Select Time Zone" data-name="eventRec" value={eventRec.TimeZone} placeholder="Select Time Zone" options={timeZoneOptions} onchange={handleEventChange} > </lightning-combobox>
+            </div>
+
+            <!-- Start & End DateTime -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">* Start Date</label>
+                    <input data-name="eventRec"  type="date" class="form-control" name="StartDate" value={eventRec.StartDate} 
+                           onchange={handleEventChange} required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">* Start Time</label>
+                    <input data-name="eventRec"  type="time" class="form-control" name="StartTime" value={eventRec.StartTime} 
+                           onchange={handleEventChange} required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">* End Date</label>
+                    <input data-name="eventRec"  type="date" class="form-control" name="EndDate" value={eventRec.EndDate} 
+                           onchange={handleEventChange} required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">* End Time</label>
+                    <input data-name="eventRec"  type="time" class="form-control" name="EndTime" value={eventRec.EndTime} 
+                           onchange={handleEventChange} required>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea data-name="eventRec"  class="form-control" name="Description" value={eventRec.Description} 
+                          onchange={handleEventChange}></textarea>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footerCss">
+            <button class="primary-btn" onclick={handleCreateEvent}>Schedule Meeting</button>
+        </div>
+    </div>
+
+    <!-- Spinner -->
+    <template if:true={showSpinner}>
+        <div class="">
+        <!-- <div class="spinner-overlay"> -->
+            <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+        </div>
+    </template>
+</template>

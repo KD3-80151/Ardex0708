@@ -1,0 +1,159 @@
+.custom-header {
+    background: #f4f6f9;
+    border-radius: 0.25rem;
+}
+a {
+    color: #0176d3;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+.footer {
+    position: fixed;
+    bottom: 0px;
+    left: 0px;
+    right: 0px;
+    background: #f4f6f9;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid rgb(221, 219, 218);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin: 0px 18px;
+    z-index: 100;
+}
+.footer-button {
+    --slds-c-icon-color-foreground-default: #555;
+}
+.customClose {
+        --slds-c-icon-color-foreground: #000000;
+}
+.footer-button:hover {
+    background-color: #f4f6f9;
+}
+.custom-modal-width {
+    width: 70vw; 
+    max-width: 100vw;
+}
+.noAccs{
+    /* margin-top: 8px; */
+    border: 1px solid #d9d9d9;
+    border-radius: 2px;
+    padding: 10px 20px;
+    color: red;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: white;
+}
+.scroll-container {
+    flex: 1; 
+    overflow-y: auto; 
+    padding-bottom: 60px;
+}
+.content-area {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; 
+}
+.sub-heading {
+    padding: 0.5rem;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.not-found {
+    padding: 0.5rem;
+    font-size: 15px;
+    font-weight: 500;
+    color: red;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-top:1rem;
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.table-container th, td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #111010;
+    
+}
+.table-container th {
+    background: #565656;
+    color: white;
+    font-weight: 800;
+}
+
+.line {
+    margin: 0.5rem 0;
+}
+
+.table-container table tr th,
+.table-container table tr td {
+    padding: 0.5rem;
+    border: 1px solid #747474;
+}
+
+.table-container table tr .select {
+    text-align: center;
+}
+
+.table-container table tr {
+    font-size: 15px;
+}
+
+.custom-card {
+    border: 1px solid #d8dde6;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    background: #ffffff;
+}
+
+.modal-btn  {
+    margin: 0.25rem;
+}
+
+.field-label {
+    font-weight: 600;
+    color: #444;
+    display: inline-block;
+    min-width: 90px;
+}
+
+.link {
+    color: #0176d3;
+}
+
+.link:hover {
+    text-decoration: underline;
+    color: blue;
+    cursor: pointer;
+}
+@media only screen and (max-width: 770px) {
+    .custom-modal-width {
+        width: 90vw; 
+        max-width: 100vw;
+        margin-left: 5%;
+    }
+}
+@media only screen and (max-width: 480px) {
+    .modal-btn {
+        width: 100%;   
+        margin-bottom: 8px;
+    }
+    .custom-modal-width {
+        width: 90vw; 
+        max-width: 100vw;
+        margin-left: 5%;
+    }
+}

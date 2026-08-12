@@ -1,0 +1,255 @@
+<template>
+    <div class="pwm-container">
+        <lightning-card>
+            <lightning-button-icon
+                slot="actions"
+                icon-name="utility:refresh"
+                variant="border-filled"
+                alternative-text="Refresh"
+                title="Refresh"
+                onclick={handleRefresh}
+                disabled={isLoading}>
+            </lightning-button-icon>
+
+            <!-- KPI summary cards -->
+            <div class="pwm-kpi-row">
+                <template for:each={summaryCards} for:item="card">
+                    <div key={card.key} class={card.cls}>
+                        <div class="pwm-kpi-icon">
+                            <lightning-icon icon-name={card.icon} size="small" variant="inverse"></lightning-icon>
+                        </div>
+                        <div class="pwm-kpi-text">
+                            <span class="pwm-kpi-value">{card.value}</span>
+                            <span class="pwm-kpi-label">{card.label}</span>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Filter bar -->
+            <div class="slds-grid slds-gutters slds-wrap pwm-filters">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-6 pwm-filter-field">
+                    <label class="pwm-flabel pwm-flabel-month">
+                        <lightning-icon icon-name="utility:event" size="xx-small" class="pwm-flabel-icon"></lightning-icon>
+                        <span>Year</span>
+                    </label>
+                    <lightning-combobox
+                        variant="label-hidden"
+                        value={selectedYear}
+                        options={yearOptions}
+                        onchange={handleYearChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 pwm-filter-field">
+                    <label class="pwm-flabel pwm-flabel-month">
+                        <lightning-icon icon-name="utility:multi_select_checkbox" size="xx-small" class="pwm-flabel-icon"></lightning-icon>
+                        <span>Months (select one or more)</span>
+                    </label>
+                    <div class="pwm-msel">
+                        <button type="button" class="pwm-msel-trigger" onclick={toggleMonths}>
+                            <span class="pwm-msel-label">{monthsButtonLabel}</span>
+                            <lightning-icon icon-name="utility:chevrondown" size="xx-small" class="pwm-msel-caret"></lightning-icon>
+                        </button>
+                        <template if:true={monthsOpen}>
+                            <div class="pwm-msel-panel">
+                                <template for:each={monthCheckboxes} for:item="m">
+                                    <label key={m.value} class="pwm-msel-item">
+                                        <input type="checkbox" data-value={m.value} checked={m.checked} onchange={handleMonthToggle} />
+                                        <span>{m.label}</span>
+                                    </label>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 pwm-filter-field">
+                    <label class="pwm-flabel pwm-flabel-search">
+                        <lightning-icon icon-name="utility:search" size="xx-small" class="pwm-flabel-icon"></lightning-icon>
+                        <span>Product name / code</span>
+                    </label>
+                    <lightning-input
+                        type="search"
+                        variant="label-hidden"
+                        placeholder="Search product name or material code…"
+                        value={productNameInput}
+                        onchange={handleProductInput}
+                        oncommit={handleSearch}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 pwm-filter-actions">
+                    <button class="pwm-search-btn" onclick={handleSearch}>
+                        <lightning-icon icon-name="utility:search" size="xx-small" variant="inverse" class="pwm-btn-icon"></lightning-icon>
+                        <span>Search</span>
+                    </button>
+                    <button class="pwm-clear-btn" onclick={handleClear}>
+                        <lightning-icon icon-name="utility:close" size="xx-small" class="pwm-btn-icon"></lightning-icon>
+                        <span>Clear</span>
+                    </button>
+                    <button class="pwm-export-btn" onclick={handleExport} disabled={disableExport} title="Export all rows matching the current filter to Excel">
+                        <lightning-icon icon-name="utility:download" size="xx-small" variant="inverse" class="pwm-btn-icon"></lightning-icon>
+                        <span>{exportLabel}</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Spinner -->
+            <template if:true={isLoading}>
+                <div class="pwm-spinner">
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Error -->
+            <template if:true={errorMessage}>
+                <div class="slds-p-around_medium">
+                    <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                        <lightning-icon icon-name="utility:error" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon>
+                        <span>{errorMessage}</span>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Table -->
+            <template if:true={hasRows}>
+                <div class="pwm-table-scroll">
+                    <table class="pwm-table" aria-label="Product wise margins">
+                        <thead>
+                            <!-- group header -->
+                            <tr class="pwm-title-row">
+                                <th class="pwm-fixed-group" colspan="6" scope="colgroup">{headerTitle}</th>
+                                <th class="pwm-total-group" colspan="4" scope="colgroup">TOTAL · All Divisions</th>
+                                <template for:each={divisionColumns} for:item="div">
+                                    <th key={div.code} class={div.groupClass} colspan="4" scope="colgroup">{div.label}</th>
+                                </template>
+                            </tr>
+                            <!-- sub header with derivation hints -->
+                            <tr class="pwm-subhead-row">
+                                <th class="pwm-sticky-col pwm-col-serial pwm-fixed-sub" scope="col">
+                                    <div class="pwm-th"><span class="pwm-th-label">S.No.</span></div>
+                                </th>
+                                <th class="pwm-sticky-col pwm-col-month pwm-fixed-sub" scope="col">
+                                    <div class="pwm-th"><span class="pwm-th-label">Month</span></div>
+                                </th>
+                                <th class="pwm-sticky-col pwm-col-code pwm-fixed-sub" scope="col">
+                                    <div class="pwm-th"><span class="pwm-th-label">Material Code</span></div>
+                                </th>
+                                <th class="pwm-sticky-col pwm-col-desc pwm-fixed-sub" scope="col">
+                                    <div class="pwm-th"><span class="pwm-th-label">Material Description</span></div>
+                                </th>
+                                <th class="pwm-fixed-sub" scope="col">
+                                    <div class="pwm-th"><span class="pwm-th-label">Product Category</span></div>
+                                </th>
+                                <th class="pwm-fixed-sub" scope="col">
+                                    <div class="pwm-th"><span class="pwm-th-label">Product Code</span></div>
+                                </th>
+                                <!-- TOTAL sub-headers -->
+                                <template for:each={totalSubHeaders} for:item="sub">
+                                    <th key={sub.key} scope="col" class="pwm-num-head">
+                                        <div class="pwm-th-sub pwm-subhead-total">
+                                            <span class="pwm-th-label">{sub.label}</span>
+                                            <span class="pwm-th-unit">{sub.unit}</span>
+                                            
+                                        </div>
+                                    </th>
+                                </template>
+                                <!-- division sub-headers -->
+                                <template for:each={divisionColumns} for:item="div">
+                                    <template for:each={div.subHeaders} for:item="sub">
+                                        <th key={sub.key} scope="col" class="pwm-num-head">
+                                            <div class={div.subClass}>
+                                                <span class="pwm-th-label">{sub.label}</span>
+                                                <span class="pwm-th-unit">{sub.unit}</span>
+                                                
+                                            </div>
+                                        </th>
+                                    </template>
+                                </template>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={rows} for:item="row">
+                                <tr key={row.key} class="pwm-body-row">
+                                    <td class="pwm-sticky-col pwm-col-serial" data-label="S.No.">{row.serial}</td>
+                                    <td class="pwm-sticky-col pwm-col-month" data-label="Month">{row.monthLabel}</td>
+                                    <td class="pwm-sticky-col pwm-col-code" data-label="Material Code">{row.materialCode}</td>
+                                    <td class="pwm-sticky-col pwm-col-desc" data-label="Material Description">{row.materialDescription}</td>
+                                    <td data-label="Product Category"><span class="pwm-cat-chip">{row.productCategory}</span></td>
+                                    <td class="pwm-col-code2" data-label="Product Code">{row.productCode}</td>
+                                    <template for:each={row.flatCells} for:item="cell">
+                                        <td key={cell.key} class={cell.cellClass} data-label={cell.label}>
+                                            <template if:true={cell.isPill}>
+                                                <span class={cell.pillClass}>{cell.value}</span>
+                                            </template>
+                                            <template if:false={cell.isPill}>{cell.value}</template>
+                                        </td>
+                                    </template>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Advanced pagination -->
+                <template if:true={showPagination}>
+                    <div class="pwm-pagination">
+                        <div class="pwm-page-info">{pageInfo}</div>
+                        <div class="pwm-page-controls">
+                            <div class="pwm-page-size">
+                                <span class="pwm-rows-label">Rows</span>
+                                <lightning-combobox
+                                    variant="label-hidden"
+                                    label="Rows per page"
+                                    value={pageSize}
+                                    options={pageSizeOptions}
+                                    onchange={handlePageSizeChange}
+                                    dropdown-alignment="auto"
+                                    class="pwm-rows-combo">
+                                </lightning-combobox>
+                            </div>
+                            <div class="pwm-pager">
+                                <button class="pwm-nav-btn" onclick={goFirst} disabled={disablePrev} title="First page">«</button>
+                                <button class="pwm-nav-btn" onclick={goPrev} disabled={disablePrev} title="Previous">‹</button>
+                                <template for:each={pageWindow} for:item="pg">
+                                    <template if:true={pg.isGap}>
+                                        <span key={pg.key} class="pwm-page-gap">…</span>
+                                    </template>
+                                    <template if:false={pg.isGap}>
+                                        <button key={pg.key} class={pg.btnClass} data-page={pg.number} onclick={handlePageClick}>{pg.number}</button>
+                                    </template>
+                                </template>
+                                <button class="pwm-nav-btn" onclick={goNext} disabled={disableNext} title="Next">›</button>
+                                <button class="pwm-nav-btn" onclick={goLast} disabled={disableNext} title="Last page">»</button>
+                            </div>
+                            <div class="pwm-goto">
+                                <span class="pwm-goto-label">Go to</span>
+                                <lightning-input
+                                    type="number"
+                                    variant="label-hidden"
+                                    min="1"
+                                    max={totalPages}
+                                    value={goToValue}
+                                    placeholder="#"
+                                    class="pwm-goto-input"
+                                    onchange={handleGoToInput}
+                                    oncommit={handleGoToCommit}>
+                                </lightning-input>
+                                <button class="pwm-nav-btn pwm-goto-btn" onclick={handleGoToCommit}>Go</button>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </template>
+
+            <!-- Empty -->
+            <template if:true={showEmpty}>
+                <div class="pwm-empty slds-p-around_xx-large slds-align_absolute-center">
+                    <div class="slds-text-align_center">
+                        <lightning-icon icon-name="utility:table" size="large" class="slds-m-bottom_small"></lightning-icon>
+                        <p class="slds-text-heading_small">No products found for {monthLabel}</p>
+                        <p class="slds-text-body_small">Try a different month or clear the product filter.</p>
+                    </div>
+                </div>
+            </template>
+        </lightning-card>
+    </div>
+</template>

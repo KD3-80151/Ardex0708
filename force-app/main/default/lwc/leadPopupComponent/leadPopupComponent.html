@@ -1,0 +1,105 @@
+<template>
+   
+
+    <!-- <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+           <header class="slds-modal__header">
+              <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closePopup}>
+                 <lightning-icon icon-name="utility:close"
+                    alternative-text="close"
+                    variant="inverse"
+                    size="small" ></lightning-icon>
+                 <span class="slds-assistive-text">Close</span>
+              </button>
+              <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Create Lead</h2>
+           </header>
+       
+           <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+            <div class="slds-grid slds-gutters slds-wrap">
+   
+             <div class="slds-col slds-size_1-of-2">
+                 <lightning-input label="First Name" name="FirstName" onchange={handleInputChange} ></lightning-input>
+                 <lightning-input label="Last Name" name="LastName" onchange={handleInputChange} required></lightning-input>
+                 <lightning-input label="Mobile" name="Phone" type="tel"  value={leadRecord.Phone} onchange={handleInputChange} disabled={phoneDisable}></lightning-input>
+                 <lightning-input label="Company" name="Company" onchange={handleInputChange}  required></lightning-input>
+                 <lightning-input label="Email" name="Email" value={leadRecord.Email} type="email" onchange={handleInputChange} disabled={emailDisable}></lightning-input>
+
+                  <lightning-combobox
+                     name="Customer_type__c"
+                     label="Customer Type"
+                     value={leadRecord.Customer_type__c}
+                     options={journeyCustomerType}
+                     onchange={handleInputChange}
+                     >
+                 </lightning-combobox>
+             </div>
+             
+                 
+             <div class="slds-col slds-size_1-of-2">
+                 <lightning-combobox
+                     name="LeadSource"
+                     label="Lead Source"
+                     value={leadRecord.LeadSource}
+                     options={leadSourceOptions}
+                     onchange={handleInputChange}
+                     required>
+                 </lightning-combobox>   
+             
+                 <lightning-combobox
+                     name="Lead_Sub_Source__c"
+                     label="Lead Sub Source"
+                     value={leadRecord.Lead_Sub_Source__c}
+                     options={leadSubSourceOptions}
+                     onchange={handleInputChange}
+                     >
+                 </lightning-combobox>
+             
+                 <lightning-textarea label="Description" name="Description" onchange={handleInputChange}></lightning-textarea>
+                 <br>
+             
+                 <lightning-input type="checkbox" label="Do Not Call" name="DoNotCall" onchange={handleInputChange}></lightning-input>
+                 <lightning-input label="Postal Code" name="PostalCode" type="text" onchange={handleInputChange} ></lightning-input>
+             </div>
+
+            <div class="container slds-col slds-size_1-of-1">
+                <h5 style="color:black;">Add Intersted Products</h5>
+                <div class="input-section">
+                    <input type="text" placeholder="Search Product..." label="Add Intersted Products" oninput={handleInputChange1} value={searchKey} class="search-input" />
+                    <ul if:true={filteredProducts} class="dropdown">
+                        <template for:each={filteredProducts} for:item="product">
+                            <li key={product.Id} data-id={product.Id} onclick={handleSelect}>{product.Name}</li>
+                        </template>
+                    </ul>
+                </div>
+
+                <div class="chip-container">
+                    <template for:each={selectedProducts} for:item="product">
+                        <div key={product.Id} class="chip">
+                            {product.Name}
+                            <span class="close-btn" data-id={product.Id} onclick={removeProduct}>×</span>
+                        </div>
+                    </template>
+                </div>
+
+            </div>
+
+
+
+
+             </div>
+             
+               
+           </div>
+ 
+           <footer class="slds-modal__footer">
+            <button class="slds-button slds-button_neutral" onclick={closePopup}>Cancel</button>
+            <button class="slds-button slds-button_brand" onclick={handleSave}>Save</button>
+        </footer>
+        
+        </div>
+     </section>
+     <div class="slds-backdrop slds-backdrop_open"></div> -->
+    
+
+
+</template>

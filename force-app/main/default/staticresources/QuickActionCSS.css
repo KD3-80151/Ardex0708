@@ -1,0 +1,11 @@
+.slds-modal__container{
+    width: 80% !important;
+    max-width: 80% !important;
+     height: 100vh !important; /* Adjust based on your requirement */
+    min-height: 100vh !important;
+    
+}
+
+.slds-modal__content {
+    overflow-y: visible !important; /* To allow scrolling if content overflows */
+}

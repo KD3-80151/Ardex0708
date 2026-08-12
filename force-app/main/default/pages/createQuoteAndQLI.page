@@ -1,0 +1,26 @@
+<apex:page standardController="Quote" standardStylesheets="true" showHeader="false">
+<apex:includeLightning />
+<script>
+        function getOppIdFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('oppid');
+        }
+ 
+        document.addEventListener('DOMContentLoaded', function () {
+            const opportunityId = getOppIdFromUrl();  
+            console.log('Extracted Opportunity Id:', opportunityId);
+ 
+            $Lightning.use("c:createQuoteAndQLIApp", function () {
+                $Lightning.createComponent("c:createQuoteLineItem",
+                    {
+                        recordId: opportunityId
+                    },
+                    "createQuoteLineItem",
+                    function (cmp) {
+                        console.log('LWC Component Created');
+                    });
+            });
+        });
+</script>
+<div id="createQuoteLineItem"></div>
+</apex:page>

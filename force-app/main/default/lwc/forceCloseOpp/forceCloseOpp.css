@@ -1,0 +1,168 @@
+/* Main container styling */
+.force-close-container {
+    font-family: Salesforce Sans, Arial, sans-serif;
+}
+
+/* Table container */
+.table-container {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Table styling */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.data-table thead {
+    background-color: #f3f3f3;
+    border-bottom: 2px solid #dddbda;
+}
+
+.data-table th {
+    padding: 12px 16px;
+    font-weight: 600;
+    color: #2b2826;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none;
+}
+
+.data-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #dddbda;
+    vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f9f9f9;
+    transition: background-color 0.2s ease;
+}
+
+/* Column specific styling */
+.product-name-col {
+    width: 35%;
+    min-width: 200px;
+}
+
+.quantity-col {
+    width: 16%;
+    min-width: 120px;
+}
+
+/* Cell content styling */
+.product-name-cell {
+    font-weight: 500;
+    color: #2b2826;
+}
+
+.quantity-cell {
+    font-family: 'Salesforce Sans Mono', monospace;
+    font-size: 13px;
+}
+
+.remaining-quantity {
+    color: #ea001e;
+    font-weight: 600;
+}
+
+/* Header styling */
+.table-header {
+    background: linear-gradient(135deg, #0176d3 0%, #0b5cab 100%);
+    color: white;
+    padding: 16px 20px;
+    border-radius: 8px 8px 0 0;
+}
+
+.table-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Information banner */
+.info-banner {
+    background-color: #f3f2f2;
+    border: 1px solid #dddbda;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+}
+
+.info-banner .slds-text-heading_small {
+    color: #2b2826;
+    margin: 0;
+}
+
+/* Summary section */
+.summary-section {
+    background-color: #fafaf9;
+    border: 1px solid #dddbda;
+    border-radius: 6px;
+    padding: 20px;
+    margin-top: 24px;
+}
+
+.total-quantity {
+    color: #0176d3;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* Button container */
+.button-container {
+    text-align: right;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #dddbda;
+}
+
+/* Loading overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Empty state */
+.empty-state {
+    padding: 60px 20px;
+    text-align: center;
+    color: #706e6b;
+}
+
+.empty-state .slds-text-heading_small {
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    .data-table {
+        min-width: 600px;
+    }
+    
+    .product-name-col {
+        width: 40%;
+        min-width: 150px;
+    }
+    
+    .quantity-col {
+        width: 15%;
+        min-width: 100px;
+    }
+}

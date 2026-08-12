@@ -1,0 +1,30 @@
+<template>
+    <lightning-card title="Tender Documents">
+
+        <!-- When sub documents exist -->
+        <template if:true={subDocs}>
+            <template for:each={subDocs} for:item="sub">
+                <div key={sub.Id} class="row">
+
+                    <input 
+                        type="radio" 
+                        name="subdocRadio"
+                        data-url={sub.File_Url__c}
+                        onchange={openInNewTab}
+                    />
+
+                    <span class="doc-name">{sub.Name}</span>
+
+                </div>
+            </template>
+        </template>
+
+        <!-- When NO sub documents -->
+        <template if:true={noFiles}>
+            <p class="slds-p-around_small" style="color:#444;">
+                No files uploaded.
+            </p>
+        </template>
+
+    </lightning-card>
+</template>

@@ -1,0 +1,129 @@
+.ors-shell {
+    font-family: 'Avenir Next', 'Avenir', 'Segoe UI', 'Trebuchet MS', Roboto, system-ui, sans-serif;
+    background: #eef2fb;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(27, 42, 107, 0.12);
+}
+
+/* top banner */
+.ors-topbar {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 1.4rem;
+    background: linear-gradient(120deg, #141e4f 0%, #3b3b98 45%, #7048e8 100%);
+    color: #fff;
+}
+.ors-topbar-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 2.8rem; height: 2.8rem; border-radius: 0.8rem;
+    background: rgba(255, 255, 255, 0.18);
+}
+.ors-topbar-text { display: flex; flex-direction: column; line-height: 1.2; }
+.ors-title { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.01em; }
+.ors-subtitle { font-size: 0.8rem; opacity: 0.85; }
+
+/* body layout */
+.ors-body { display: flex; align-items: stretch; min-height: 32rem; }
+
+/* sidebar */
+.ors-sidebar {
+    flex: 0 0 260px;
+    background: linear-gradient(180deg, #eef1fb 0%, #f3eefb 55%, #f7f2fc 100%);
+    border-right: 1px solid #e2ddf3;
+    padding: 1rem 0.75rem 1.5rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+.ors-section { margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.ors-section-head {
+    color: #6c5ea8;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.6rem 0.35rem 0.6rem;
+    margin-top: 0.25rem;
+    border-left: 3px solid #b9a9ef;
+}
+.ors-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.7rem 0.75rem;
+    border: none;
+    border-radius: 0.7rem;
+    background: #ffffff;
+    color: #3a3f66;
+    box-shadow: 0 1px 4px rgba(76, 63, 158, 0.08);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.ors-nav-item:hover { background: #e2e7fb; color: #12204a; }
+.ors-nav-active,
+.ors-nav-active:hover {
+    background: linear-gradient(135deg, #4c6ef5 0%, #7048e8 100%);
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(76, 63, 158, 0.45);
+    position: relative;
+}
+.ors-nav-active .ors-nav-label,
+.ors-nav-active:hover .ors-nav-label { color: #fff; }
+.ors-nav-active::before {
+    content: '';
+    position: absolute;
+    left: -0.75rem;
+    top: 12%;
+    bottom: 12%;
+    width: 4px;
+    border-radius: 4px;
+    background: #ffd43b;
+}
+.ors-nav-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 2rem; height: 2rem; border-radius: 0.55rem;
+    background: #8f7bf0;
+    flex: 0 0 auto;
+}
+.ors-nav-active .ors-nav-icon { background: rgba(255, 255, 255, 0.28); }
+.ors-nav-text { display: flex; flex-direction: column; line-height: 1.15; }
+.ors-nav-label { font-weight: 700; font-size: 0.86rem; }
+.ors-nav-desc { font-size: 0.68rem; color: #8a86a8; }
+.ors-nav-active .ors-nav-desc { color: rgba(255, 255, 255, 0.85); }
+
+/* content */
+.ors-content {
+    flex: 1 1 auto;
+    background: #f7f9fc;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.ors-content-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.1rem;
+    font-weight: 800;
+    color: #1b2a6b;
+    font-size: 1rem;
+    background: #ffffff;
+    border-bottom: 2px solid #e3e8f4;
+}
+.ors-content-head-icon { --sds-c-icon-color-foreground-default: #6741d9; }
+
+/* responsive: stack sidebar on small screens */
+@media (max-width: 48em) {
+    .ors-body { flex-direction: column; }
+    .ors-sidebar { flex-basis: auto; flex-direction: row; flex-wrap: wrap; }
+}
+/* no-access gate */
+.ors-noaccess { display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 5rem 2rem; min-height: 60vh; }
+.ors-noaccess-icon { --sds-c-icon-color-foreground-default: #b42318; margin-bottom: 1rem; }
+.ors-noaccess-title { font-size: 1.35rem; font-weight: 800; color: #1b2a4a; margin: 0 0 0.4rem; }
+.ors-noaccess-sub { font-size: 0.95rem; color: #7a869a; max-width: 34rem; margin: 0; }

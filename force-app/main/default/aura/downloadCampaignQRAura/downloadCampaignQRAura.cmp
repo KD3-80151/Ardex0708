@@ -1,0 +1,8 @@
+<aura:component
+    implements="force:lightningQuickAction"
+    access="global">
+ 
+    <c:downloadCampaignQrCode
+        ondownloadcomplete="{!c.handleClose}" />
+ 
+</aura:component>

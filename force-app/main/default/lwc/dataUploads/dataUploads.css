@@ -1,0 +1,9 @@
+.du-app { background: #f5f7fb; min-height: 100%; }
+.du-app-head { display: flex; align-items: center; gap: 0.9rem; padding: 1.1rem 1.5rem;
+    background: linear-gradient(120deg, #1b2a4a 0%, #3a2a6a 100%); }
+.du-app-title { color: #fff; font-size: 1.4rem; font-weight: 800; margin: 0; }
+.du-app-sub { color: #c3c9dd; font-size: 0.82rem; margin: 0.1rem 0 0; }
+.du-app-body { display: grid; grid-template-columns: 300px 1fr; gap: 1rem; padding: 1rem; align-items: start; }
+.du-app-side { position: sticky; top: 1rem; }
+.du-app-main { background: #fff; border-radius: 0.9rem; box-shadow: 0 6px 20px rgba(30,40,80,0.08); min-height: 60vh; }
+@media (max-width: 800px) { .du-app-body { grid-template-columns: 1fr; } }

@@ -1,0 +1,43 @@
+<template>
+    <template if:true={isProductDetails}>
+        <div class="slds-panel slds-size_medium slds-panel_docked slds-panel_docked-right slds-is-open full-height-panel">
+            <div class="slds-panel__header productDetailHeader">
+                <h2 class="slds-panel__header-title slds-text-heading_small slds-truncate sidePanelHeader">
+                    Product Details
+                </h2>
+                <div class="slds-panel__header-actions">
+                    <lightning-icon icon-name="utility:close" alternative-text="Close" size="xx-small"
+                        onclick={closeSidePanel} class="close-icon"></lightning-icon>
+                </div>
+            </div>
+
+            <div class="slds-p-around_medium">
+                <div class="thumb">
+                    <img src={productDetails.image} alt={productDetails.Name} class="product-image" />
+                </div>  
+                <div class="row">
+                    <div class="col-6 product-name">
+                        {productDetails.Name}
+                    </div>
+                    <div class="col-6 category">
+                        {productDetails.Family}
+                    </div>
+                </div>
+                <p class="package-size">Available Pack Size: <span>{productDetails.weight}</span></p>
+                <h3>Product Description</h3>
+                <p class="description">{productDetails.Description}</p>
+
+                <template if:true={productDetails.standards}>
+                    <h3>STANDARDS</h3>
+                    <ul class="slds-list_dotted">
+                        <template for:each={productDetails.standards} for:item="std">
+                            <li key={std}>{std}</li>
+                        </template>
+                    </ul>
+                </template>
+                <h3>COVERAGE</h3>
+                <p class="description mt-0">{productDetails.coverage}</p>
+            </div>
+        </div>
+    </template>
+</template>

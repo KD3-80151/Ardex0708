@@ -1,0 +1,8 @@
+<aura:component
+    implements="force:lightningQuickAction"
+    access="global">
+ 
+    <c:sampleAccountCaseCreation
+        oncloseaction="{!c.handleClose}" />
+ 
+</aura:component>

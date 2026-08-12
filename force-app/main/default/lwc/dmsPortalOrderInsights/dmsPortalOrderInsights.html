@@ -1,0 +1,34 @@
+<template>
+    <div class="main-container">
+        <div class="card-container">
+            <template for:each={metrics} for:item="metric">
+                <div key={metric.id} class="grey-card">
+                    <div class="card-value">{metric.value}</div>
+                    <div class="card-label">{metric.label}</div>
+                </div>
+            </template>
+        </div>
+        <div class="row">
+            <!-- <div class="col-12 col-md-6 mt-3">
+                <div class="grey-section">
+                    <div class="lifecycle-card">
+                        <div class="title">Product Lifecycle Tracking</div>
+                        <template if:true={chartConfiguration1}>
+                            <c-barchart chart-config={chartConfiguration1}></c-barchart>
+                        </template>
+                    </div>
+                </div>
+            </div> -->
+            <div class="col-12 col-md-6 mt-3">
+                <div class="grey-section">
+                    <div class="custom-card-container">
+                        <div class="title">Product Performance by Region</div>
+                        <div class="chart-container">
+                            <canvas lwc:dom="manual" class="line-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

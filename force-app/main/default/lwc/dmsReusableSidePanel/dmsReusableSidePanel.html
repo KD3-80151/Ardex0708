@@ -1,0 +1,249 @@
+<template>
+    <template if:true={isOrderDetails}>
+        <div
+            class="slds-panel slds-size_medium slds-large-size_large slds-panel_docked slds-panel_docked-right slds-is-open full-height-panel scroll-container">
+            <div class="slds-panel__header trackOrder">
+                <template if:true={track}>
+                    <h2 style="margin-bottom: 0;"
+                        class="slds-panel__header-title slds-text-heading_small slds-truncate sidePanelHeader"
+                        title="Panel Header">TRACK ORDER
+                    </h2>
+                </template>
+                <template if:true={completeDetail}>
+                    <h2 style="margin-bottom: 0;"
+                        class="slds-panel__header-title slds-text-heading_small slds-truncate sidePanelHeader"
+                        title="Panel Header">COMPLETED ORDER
+                    </h2>
+                </template>
+                <template if:true={cancelledDetail}>
+                    <h2 style="margin-bottom: 0;"
+                        class="slds-panel__header-title slds-text-heading_small slds-truncate sidePanelHeader"
+                        title="Panel Header">CANCELLED ORDER
+                    </h2>
+                </template>
+                <template if:false={track}>
+                    <template if:false={completeDetail}>
+                        <template if:false={cancelledDetail}>
+                            <h2 style="margin-bottom: 0;"
+                                class="slds-panel__header-title slds-text-heading_small slds-truncate sidePanelHeader"
+                                title="Panel Header">TRACK ORDER
+                            </h2>
+                        </template>
+                    </template>
+                </template>
+                <div class="slds-panel__header-actions">
+                    <lightning-icon icon-name="utility:close" alternative-text="Close" size="xx-small"
+                        onclick={closeSidePanel} class="close-icon"></lightning-icon>
+                </div>
+            </div>
+            <!-- Scrollable body -->
+            <div class="bodyDiv panel-body scroll-container">
+                <p style="padding: 0; margin: 0;" class="orderStatusDetails">Order Summary</p>
+                <div class="order-header">
+                    <div>Order Number :&nbsp;&nbsp;&nbsp;&nbsp;</div>
+                    <div class="order-id">{orderDetails.OrderNumber}</div>
+                </div>
+                <div class="order-info gap-2">
+                    <template for:each={orderDetails.OrderItems} for:item="orderItem">
+                        <div class="d-flex flex-row justify-space-between gap-2" key={orderItem.Id}>
+                            <img src={orderItem.imageUrl} alt="Product image" class="product-image" />
+                            <div class="d-flex flex-column gap-2">
+                                <div class="product-name">{orderItem.Product2.Name}</div>
+                                <div class="product-name">{orderItem.TotalPriceFormatted}</div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+                <div>
+                    <p class="marginBottom">Item Total<span class="slds-float_right">{itemTotalFormatted}</span></p>
+                    <p class="marginBottom">Discount<span class="slds-float_right">{totalDiscountFormatted}</span></p>
+                    <p class="marginBottom">CGST<span class="slds-float_right">{cgstFormatted}</span></p>
+                    <p class="marginBottom">SGST<span class="slds-float_right">{sgstFormatted}</span></p>
+                    <p class="marginBottom">IGST<span class="slds-float_right">{igstFormatted}</span></p>
+                    <!-- <p class="marginBottom">Delivery Charge<span
+                            class="slds-float_right">{orderDetails.deliveryCharge}</span></p> -->
+                    <p class="marginBottom"><b>Total Price</b><span class="slds-float_right"><b>{orderDetails.Total_Amount__c}</b></span></p>
+                </div>
+                <div class="orderStatus">
+                    <p class="orderStatusDetails">Order Status Details</p>
+                    <div class="status-container">
+                        <div class="timeline">
+                            <template for:each={steps} for:item="step" for:index="index">
+                                <div key={step.id} class="step">
+                                    <div class="icon-container">
+                                        <div class={step.iconClass}><i class={step.icon}></i></div>
+                                    </div>
+                                    <div class="step-details">
+                                        <div class="step-title">{step.label}</div>
+                                        <div class="step-date">{step.date} {step.time}</div>
+                                        <!-- <div class="step-time"></div> -->
+                                    </div>
+                                </div>
+                                <template if:true={step.showLine}>
+                                    <div key={orderDetails.OrderNumber} class="line"></div>
+                                </template>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+                <div class="">
+                    <p class="orderStatusDetails">Delivery Details</p>
+                    <div class="needHelp" style="padding: 0;">
+                        <div class="locationIcon"><lightning-icon icon-name="utility:checkin" size="small" alternative-text="Shipping" ></lightning-icon></div>
+                        <div class="needHelpDetails">
+                            <p class="heading">Shipping Address</p>
+                            <p class="subtext">{orderDetails.shippingAddress}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="orderStatusDetails">Need Help?</div>
+                <div class="needHelp">
+                    <div class="iconCircle">?</div>
+                    <div class="needHelpDetails">
+                        <p class="heading">Connect with us</p>
+                        <p class="subtext">Connect with us if you are facing any issues related to your order</p>
+                    </div>
+                    <div class="arrow">➔</div>
+                </div>
+            </div>
+            <!-- Sticky footer -->
+            <div class="slds-panel__footer sticky-footer">
+                <!-- <div class="orderButtonCancel">CALL NOW</div> -->
+                <template if:true={track}>
+                    <div style="margin-left: auto;" class="orderButtonSelect" onclick={cancelOrderRecord}>CANCEL ORDER</div>
+                </template>
+                <template if:true={completeDetail}>
+                    <div class="orderButtonCancel">CALL NOW</div>
+                    <div class="orderButtonSelect" onclick={buyAgain}>BUY AGAIN</div>
+                </template>
+                <template if:true={cancelledDetail}>
+                    <div class="orderButtonCancel">CALL NOW</div>
+                    <div class="orderButtonSelect" onclick={buyAgain}>BUY AGAIN</div>
+                </template>
+                <template if:false={track}>
+                    <template if:false={completeDetail}>
+                        <template if:false={cancelledDetail}>
+                            <div style="margin-left: auto;" class="orderButtonSelect" onclick={closeSidePanel}>CANCEL</div>
+                        </template>
+                    </template>
+                </template>
+            </div>
+        </div>
+    </template>
+    <template if:true={isReturnDetails}>
+        <div
+            class="slds-panel slds-size_medium slds-large-size_large slds-panel_docked slds-panel_docked-right slds-is-open full-height-panel scroll-container">
+            <div class="slds-panel__header trackOrder">
+                <h2 style="margin-bottom: 0;"
+                    class="slds-panel__header-title slds-text-heading_small slds-truncate sidePanelHeader"
+                    title="Panel Header">RETURN ITEM
+                </h2>
+                <div class="slds-panel__header-actions">
+                    <lightning-icon icon-name="utility:close" alternative-text="Close" size="xx-small"
+                        onclick={closeSidePanel} class="close-icon"></lightning-icon>
+                </div>
+            </div>
+            <!-- Scrollable body -->
+            <div class="bodyDiv panel-body scroll-container">
+                <p style="padding: 0; margin: 0;" class="orderStatusDetails">Order Summary</p>
+                <div class="order-header">
+                    <div>Order Number :&nbsp;&nbsp;&nbsp;&nbsp;</div>
+                    <div class="order-id">{returnDetails.Order__r.OrderNumber}</div>
+                </div>
+                <div class="order-info gap-2">
+                    <template for:each={returnDetails.Return_Line_Items__r} for:item="returnItem">
+                        <div class="d-flex flex-row justify-space-between gap-2" key={returnItem.Id}>
+                            <img src={returnItem.imageUrl} alt="Product image" class="product-image" />
+                            <div class="d-flex flex-column gap-2">
+                                <div class="product-name">{returnItem.Order_Product__r.Product2.Name}</div>
+                                <div class="product-name">Quantity: {returnItem.Return_Quantity__c}</div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+                <div>
+                    <!-- <p class="marginBottom">Item Total<span class="slds-float_right">{itemTotalFormatted}</span></p>
+                    <p class="marginBottom">Discount<span class="slds-float_right">{totalDiscountFormatted}</span></p>
+                    <p class="marginBottom">Delivery Charge<span
+                            class="slds-float_right">{orderDetails.deliveryCharge}</span></p>
+                    <p class="marginBottom"><b>Total Price</b><span class="slds-float_right"><b>{orderDetails.TotalAmount}</b></span></p> -->
+                </div>
+                <div class="orderStatus">
+                    <p class="orderStatusDetails">Return Status Details</p>
+                    <div class="status-container">
+                        <div class="timeline">
+                            <template for:each={steps} for:item="step" for:index="index">
+                                <div key={step.id} class="step">
+                                    <div class="icon-container">
+                                        <div class={step.iconClass}><i class={step.icon}></i></div>
+                                    </div>
+                                    <div class="step-details">
+                                        <div class="step-title">{step.label}</div>
+                                        <div class="step-date">{step.date} {step.time}</div>
+                                        <!-- <div class="step-time"></div> -->
+                                    </div>
+                                </div>
+                                <template if:true={step.showLine}>
+                                    <div key={returnDetails.Order__r.OrderNumber} class="line"></div>
+                                </template>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+                <div class="">
+                    <p class="orderStatusDetails">Pickup Details</p>
+                    <div class="needHelp" style="padding: 0;">
+                        <div class="locationIcon"><lightning-icon icon-name="utility:checkin" size="small" alternative-text="Shipping" ></lightning-icon></div>
+                        <div class="needHelpDetails">
+                            <p class="heading">Pickup Address</p>
+                            <!-- <p class="subtext">{orderDetails.shippingAddress}</p> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="orderStatusDetails">Need Help?</div>
+                <div class="needHelp">
+                    <div class="iconCircle">?</div>
+                    <div class="needHelpDetails">
+                        <p class="heading">Connect with us</p>
+                        <p class="subtext">Connect with us if you are facing any issues related to your order</p>
+                    </div>
+                    <div class="arrow">➔</div>
+                </div>
+            </div>
+            <!-- Sticky footer -->
+            <!-- <div class="slds-panel__footer sticky-footer">
+                <div class="orderButtonCancel">Call Now</div>
+                <div class="orderButtonSelect" onclick={cancelOrderRecord}>Cancel Order</div>
+            </div> -->
+        </div>
+    </template>
+    <template if:true={isShowContactUs}>
+        <div class="slds-panel slds-size_medium slds-large-size_large slds-panel_docked slds-panel_docked-right slds-is-open full-height-panel scroll-container">
+            <div class="slds-panel__header trackOrder">
+                <h2 style="margin-bottom: 0;"
+                    class="slds-panel__header-title slds-text-heading_small slds-truncate sidePanelHeader"
+                    title="Panel Header">Contact Us
+                </h2>
+                <div class="slds-panel__header-actions">
+                    <lightning-icon icon-name="utility:close" alternative-text="Close" size="xx-small"
+                        onclick={closeSidePanel} class="close-icon"></lightning-icon>
+                </div>
+            </div>                     
+            <div class="contactusContainer">
+                <div class="first-section">Call our Customer Care executive
+                    <div class="contact-text">We are available from 8 AM to 8 PM</div>
+                    <div class="contact-text2">Monday to Saturday</div>
+                    <div>
+                        <button class="call-button"><lightning-icon icon-name="utility:call" variant="inverse" alternative-text="Call" size="xx-small" class="call-icon"></lightning-icon>&nbsp;&nbsp;080-12346986</button>
+                    </div>        
+                </div>
+                <div class="second-section">Write to us
+                    <div class="contact-text">We usually get back to you in 1-2 business days</div>
+                    <div>
+                        <button class="email-button"><lightning-icon icon-name="utility:email" variant="inverse" alternative-text="Call" size="xx-small" class="call-icon"></lightning-icon>&nbsp;&nbsp;example@dealerconnect.com</button>
+                    </div>        
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

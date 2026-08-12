@@ -1,0 +1,19 @@
+<apex:page standardController="Lead" standardStylesheets="true" showHeader="false">
+<apex:includeLightning />    
+<div id="costSheetTemplate" />
+<script>
+    document.addEventListener('lightning__showtoast', event => {
+        sforce.one.showToast(event.toastAttributes);
+    });
+        $Lightning.use("c:leadNewButtonOverrideApp", function() {
+        $Lightning.createComponent("c:leadNewButtonOverride",
+        {
+            objectApiName: "Lead" 
+        },
+        "costSheetTemplate", 
+        function(cmp) {
+            console.log('Calling the LWC Component');
+        });
+    });
+</script>
+</apex:page>

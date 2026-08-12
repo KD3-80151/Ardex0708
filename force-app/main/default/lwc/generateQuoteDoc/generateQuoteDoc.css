@@ -1,0 +1,118 @@
+.quote-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+    font-size: 0.875rem;
+}
+
+.quote-table thead {
+    background-color: #565656;
+    color: white;
+}
+
+.quote-table th,
+.quote-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #d8dde6;
+    text-align: left;
+}
+
+.quote-table th:first-child,
+.quote-table td:first-child {
+    width: 40px;
+    text-align: center;
+}
+
+.quote-table input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+}
+
+.quote-total-row {
+    background-color: #f2f2f2;
+}
+
+.quote-total-row td {
+    border: none;
+}
+
+.text-right {
+    text-align: right !important;
+}
+
+.modal-container {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    max-width: 700px;
+    margin: 0 auto;
+    padding-bottom: 2rem;
+}
+
+.modal-header {
+    background-color: #565656;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 1rem;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+.modal-label {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.merge-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.modal-footer {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.btn-outline {
+    background: white;
+    border: 1px solid #565656;
+    color: #565656;
+    padding: 0.5rem 1.5rem;
+    margin-right: 1rem;
+    font-size: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-outline:hover {
+    background-color: #eef4fb;
+}
+
+.btn-black {
+    background-color: #565656;
+    color: white;
+    padding: 0.5rem 1.5rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-black:hover {
+    background-color: #565656;
+}
+.mobile-card{
+    background-color: #f2f2f2;
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid #313030;
+}

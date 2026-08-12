@@ -1,0 +1,197 @@
+.calendar {
+    width: 100%;
+    background: #f7f7fc;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.calendar-scroll-container {
+  display: flex;
+  flex-direction: column;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.calendar-header,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 100px);
+  min-width: 700px;
+}
+@media screen and (min-width: 768px) {
+  .calendar-scroll-container {
+    overflow-x: hidden;
+  }
+  .calendar-header,
+  .calendar-grid {
+    grid-template-columns: repeat(7, 1fr);
+    min-width: unset;
+    width: 100%;
+  }
+  .calendar-day {
+    min-width: unset;
+  }
+  .day-name {
+    padding-left: 0;
+    text-align: center;
+  }
+}
+.calendar-day {
+    border: 1px solid #e0e0e0;
+    min-height: 100px;
+    min-width: 100px;
+    padding: 4px;
+    position: relative;
+    background-color: white;
+}
+.day-name{
+    background-color: #4A90E2;
+    color: white;
+    font-weight: 500;
+    padding: 5px 0px 5px 8px;
+    /* min-width: 100px; */
+}
+.date {
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+.greenCross{
+    float: right;
+    cursor: pointer;
+    --sds-c-icon-color-foreground-default: #49A54C;
+}
+.blueCross{
+    float: right;
+    cursor: pointer;
+    --sds-c-icon-color-foreground-default: #4A90E2;
+}
+.greyCross{
+    float: right;
+    cursor: pointer;
+    --sds-c-icon-color-foreground-default: #696969;
+}
+.redCross{
+    float: right;
+    cursor: pointer;
+    --sds-c-icon-color-foreground-default: #EB5569;
+}
+.event {
+    margin-top: 4px;
+    padding: 2px 4px;
+    border-radius: 2px;
+    font-size: 11px;
+    text-align: left;
+}
+.event,
+.redColor,
+.greenColor,
+.orangeColor,
+.blackColor,
+.blueColor {
+    word-wrap: break-word;
+    white-space: normal;
+    overflow-wrap: break-word;
+    overflow: hidden;
+}
+.redColor{
+    margin-top: 4px;
+    padding: 2px 4px;
+    border-radius: 2px;
+    font-size: 11px;
+    text-align: left;
+    background-color: #FFDDDD;
+    border-left: 3px solid #ff1a1a;
+    cursor: pointer;
+}
+.greenColor{
+    margin-top: 4px;
+    padding: 2px 4px;
+    border-radius: 2px;
+    font-size: 11px;
+    text-align: left;
+    background-color: #E4F4D4;
+    border-left: 3px solid #6BBD6E;
+    cursor: pointer;
+}
+.orangeColor{
+    margin-top: 4px;
+    padding: 2px 4px;
+    border-radius: 2px;
+    font-size: 11px;
+    text-align: left;
+    background-color: #ffd280;
+    border-left: 3px solid #cc8500;
+    cursor: pointer;
+}
+.blackColor{
+    margin-top: 4px;
+    padding: 2px 4px;
+    border-radius: 2px;
+    font-size: 11px;
+    text-align: left;
+    background-color: #f2f2f2;
+    border-left: 3px solid #333333;
+    cursor: pointer;
+}
+.blueColor{
+    margin-top: 4px;
+    padding: 2px 4px;
+    border-radius: 2px;
+    font-size: 11px;
+    text-align: left;
+    background-color: #DCEBFF;
+    border-left: 3px solid #026BF9;
+    cursor: pointer;
+}
+.custom-modal-container {
+    max-width: 700px;
+    border-radius: 10px;
+}
+
+.custom-modal-header {
+    border-bottom: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.greenButton{
+    color: white;
+    background: #7ED321;
+    border: #7ED321;
+    padding: 0px 30px;
+    border-radius: 4px;
+}
+.task-icon {
+    background-color: #7ED321;
+    border-radius: 50%;
+    padding: 5px;
+    --sds-c-icon-color-foreground-default: white;
+}
+
+.custom-modal-content {
+    font-size: 16px;
+}
+
+.status-assigned {
+    color: #0070d2; 
+    font-weight: 600;
+}
+
+.custom-modal-footer {
+    border-top: none;
+    display: flex;
+    justify-content: center;
+}
+.taskDetails{
+    font-size: 20px;
+    font-weight: 600;
+}
+.footerPadding{
+    padding: 18px;
+    background-color: white;
+}

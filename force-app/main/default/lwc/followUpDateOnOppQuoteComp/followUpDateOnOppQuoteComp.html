@@ -1,0 +1,22 @@
+<template>
+    <div class="slds-p-around_large">
+        <lightning-combobox name="followUpAfter" label="Follow Up After" value={selectedValue} options={options}
+            onchange={handleChange} id="followUpAfter">
+        </lightning-combobox>
+
+        <lightning-input id="nextFollowUpDate" label="Next Follow Up On" value={calculatedDate} type="date" required
+            disabled>
+        </lightning-input>
+
+        <lightning-textarea id="notesComments" name="comments" label="Notes / Comments" value={comments}
+            onchange={handleCommentsChange}>
+        </lightning-textarea>
+    </div>
+
+    <div class="custom-footer">
+        <lightning-button variant="brand-outline" label="Cancel" onclick={handleCancel}>
+        </lightning-button>
+        <lightning-button variant="brand" label="Save" onclick={handleSave} class="slds-m-left_small">
+        </lightning-button>
+    </div>
+</template>

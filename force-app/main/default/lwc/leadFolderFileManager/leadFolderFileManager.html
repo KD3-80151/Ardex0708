@@ -1,0 +1,94 @@
+<template>
+    <div class="main-grid">
+
+        <div class="left-panel">
+            <h2 class="header">Document List</h2>
+
+            <template if:true={showDocumentDiv}>
+                <template for:each={documentList} for:item="doc">
+
+                    <div key={doc.Id} class="folder-section" data-id={doc.Id}>
+                        <div class="folder-header" data-buttonid={doc.Id} onclick={toggleSection}>
+                            <lightning-icon icon-name="utility:right" alternative-text="button icon" size="x-small" class="slds-section__title-action-icon slds-button__icon_left toggle-icon" data-id={doc.Id}></lightning-icon>
+                                        <lightning-icon icon-name="utility:contract_doc" alternative-text="button icon" size="x-small" class="slds-p-right_x-small"></lightning-icon>
+                            <span>{doc.Name}</span>
+                        </div>
+
+                        <div class="folder-content">
+
+                            <template if:true={doc.Documents__r}
+                                      for:each={doc.Documents__r} for:item="child">
+
+                                <div key={child.Id} class="folder-section" data-id={child.Id}>
+                                    <div class="folder-header" data-buttonid={child.Id} onclick={toggleSection}>
+                                         <lightning-icon icon-name="utility:right" alternative-text="button icon" size="x-small" class="slds-section__title-action-icon slds-button__icon_left toggle-icon" data-id={child.Id}></lightning-icon>
+                                                    <lightning-icon icon-name="utility:contract_doc" alternative-text="button icon" size="x-small" class="slds-p-right_x-small"></lightning-icon>
+                                        <span>{child.Name}</span>
+                                    </div>
+
+                                    <div class="folder-content">
+
+                                        <template if:true={child.Sub_Documents__r}
+                                                  for:each={child.Sub_Documents__r} for:item="file">
+
+                                            <div key={file.Id} class="file-row">
+                                                <input type="radio" name="fileGroup"
+                                                    data-url={file.File_Url__c}
+                                                    onchange={handleFileSelect} />
+                                                <label data-url={file.File_Url__c} onclick={handleFileSelect}>
+                                                    {file.Name}
+                                                </label>
+                                            </div>
+
+                                        </template>
+
+                                        <template if:false={child.Sub_Documents__r}>
+                                            <p class="no-docs">No Documents Uploaded</p>
+                                        </template>
+
+                                    </div>
+                                </div>
+
+                            </template>
+                            <template if:true={doc.Sub_Documents__r}
+                                      for:each={doc.Sub_Documents__r} for:item="file">
+
+                                <div key={file.Id} class="file-row">
+                                    <input type="radio" name="fileGroup"
+                                        data-url={file.File_Url__c}
+                                        onchange={handleFileSelect} />
+                                    <label data-url={file.File_Url__c} onclick={handleFileSelect}>
+                                        {file.Name}
+                                    </label>
+                                </div>
+
+                            </template>
+
+                        </div>
+                    </div>
+
+                </template>
+            </template>
+
+            <template if:false={showDocumentDiv}>
+                <p>No Folders Available</p>
+            </template>
+        </div>
+
+        <div class="right-panel">
+
+            <template if:true={selectedFileUrl}>
+                <iframe src={selectedFileUrl} class="doc-viewer"></iframe>
+            </template>
+
+            <template if:false={selectedFileUrl}>
+                <div class="placeholder">
+                    <lightning-icon icon-name="utility:file" size="large"></lightning-icon>
+                    <p>No Document Selected to view</p>
+                </div>
+            </template>
+
+        </div>
+
+    </div>
+</template>

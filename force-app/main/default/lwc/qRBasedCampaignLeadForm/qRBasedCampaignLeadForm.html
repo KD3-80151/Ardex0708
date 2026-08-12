@@ -1,0 +1,86 @@
+<template>
+    <div class="outer-container">
+
+          <template if:true={loading}>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+
+        <template if:true={isActive}>
+           <template if:false={loading}>
+            <template if:true={showForm}>
+            <div class="form-container">
+                <h2 class="form-title">QR Code Lead Generator</h2>
+                <template if:true={showMessage}>
+                    <div class={toastClass}>
+                        <strong>{title}</strong>: {message}
+                    </div>
+                </template>
+                
+                
+                <!-- <lightning-input data-name="leadRec" label="First Name" name="FirstName" value={leadRec.FirstName} onchange={handleChange} required></lightning-input> -->
+                <lightning-input data-name="leadRec" label="Name" name="LastName" value={leadRec.LastName} onchange={handleChange} required></lightning-input>
+                <lightning-input data-name="leadRec" type="tel" label="Phone" name="Phone" pattern="[0-9]{10}" message-when-pattern-mismatch="Enter a 10-digit phone number" value={leadRec.Phone} onchange={handleChange} ></lightning-input>
+                <lightning-input data-name="leadRec" type="email" label="Email" name="Email" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" message-when-pattern-mismatch="Enter a valid email address" value={leadRec.Email} onchange={handleChange} ></lightning-input>
+                <lightning-input data-name="leadRec" label="Company" name="Company" value={leadRec.Company} onchange={handleChange} required></lightning-input>
+                <lightning-textarea  data-name="leadRec" label="Description" name="Description" value={leadRec.Description} onchange={handleChange} ></lightning-textarea >
+
+                <!-- <lightning-combobox data-name="leadRec" name="Country" label="Country" value={leadRec.Country} placeholder="Select Country" options={countryOptions} onchange={handleCountryChange} required> </lightning-combobox>
+                <lightning-combobox data-name="leadRec" name="State" label="State" value={leadRec.State} placeholder="Select State" options={stateOptions} onchange={handleCountryChange} required> </lightning-combobox>
+                <lightning-input data-name="leadRec" label="Street" name="Street" value={leadRec.Street} onchange={handleChange} required></lightning-input>
+                <lightning-input data-name="leadRec" label="City" name="City" value={leadRec.City} onchange={handleChange} required></lightning-input>
+                <lightning-input data-name="leadRec" label="Postal Code" type="text" pattern="[0-9]*" message-when-pattern-mismatch="Only numbers (0–9) are allowed" name="PostalCode" value={leadRec.PostalCode} onchange={handleChange} required></lightning-input> -->
+
+                <!-- <div class="product-section">
+                    <h3>Add Interested Products</h3>
+                    <div class="input-section">
+                        <input type="text" placeholder="Search Product..." oninput={handleInputChange1} value={searchKey} class="search-input" />
+                        <ul if:true={filteredProducts} class="dropdown">
+                            <template for:each={filteredProducts} for:item="product">
+                                <li key={product.Id} data-id={product.Id} onclick={handleSelect}>{product.Name}</li>
+                            </template>
+                        </ul>
+                    </div>
+
+                    <div class="chip-container">
+                        <template for:each={selectedProducts} for:item="product">
+                            <div key={product.Id} class="chip">
+                                {product.Name}
+                                <span class="close-btn" data-id={product.Id} onclick={removeProduct}>×</span>
+                            </div>
+                        </template>
+                    </div>
+                </div> -->
+
+                <div class="button-container">
+                    <lightning-button type="submit" label="Submit" variant="brand" class="custom-submit-btn" onclick={saveLeadRecord}>
+                    </lightning-button>
+                </div>
+            </div>
+            </template>
+            <template if:false={showForm}>
+                <div class="container">
+                <img src={thankyou} alt="Thank You" class="thankYou"/><br>
+                <h1><strong>Thank You For Your Enquiry</strong></h1>
+                </div>
+            </template>
+           </template>
+           <template if:true={loading}>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+        </template>
+
+        <template if:false={isActive}>
+            <template if:true={status.isClosed}>
+                    <div class="closed-wrap">
+                       
+                        <div class="message">
+                            <h3>{status.message}</h3>
+                            
+                        </div>
+                    </div>
+                </template>
+
+        </template>
+    
+    </div>
+</template>

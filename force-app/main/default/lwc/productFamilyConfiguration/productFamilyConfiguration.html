@@ -1,0 +1,112 @@
+<template>
+    <lightning-card>
+        <div class="slds-p-around_medium">
+            <h1 class="slds-text-heading_medium slds-m-bottom_medium" style="text-align: center;"><b>Product Family Configuration</b></h1>
+            <div class="slds-m-top_medium slds-box slds-box_x-small slds-scrollable_x slds-align_absolute-center" style="max-width: 1000px;">
+                <template if:true={productFamilies}>
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-m-top_medium">
+                        <thead>
+                            <tr>
+                                <th colspan="4" class="slds-text-align_right">
+                                    <lightning-button label="Add Family" variant="brand" onclick={openModal}></lightning-button>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th>Sl.No</th>
+                                <th>Name</th>
+                                <th>Image Url</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={productFamilies} for:item="family">
+                                <tr key={family.id}>
+                                    <td>{family.id}</td>
+                                    <td>{family.name}</td>
+                                    <td>{family.imageUrl}</td>
+                                    <td>
+                                        <lightning-button label="Upload" variant="brand" data-name={family.name} onclick={handleUploadClick}></lightning-button>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+
+    <template if:true={isModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-backdrop">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Add Product Families</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                        <thead>
+                            <tr><th>Name</th></tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={newRows} for:item="row" for:index="index">
+                                <tr key={row.id}>
+                                    <td>
+                                        <lightning-input type="text" value={row.name} data-index={index} onchange={handleInputChange}></lightning-input>
+                                    </td>
+                                    <td>
+                                        <lightning-button-icon icon-name="utility:add" alternative-text="Add Row" onclick={addRow}></lightning-button-icon>
+                                        <template if:true={row.showDelete}>
+                                            <lightning-button-icon class="slds-m-left_small" icon-name="utility:delete" alternative-text="Delete Row" onclick={deleteRow} data-index={index}></lightning-button-icon>
+                                        </template>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="neutral" label="Cancel" onclick={closeModal}></lightning-button>
+                    <lightning-button variant="brand" label="Save" onclick={handleSave} class="slds-m-left_small"></lightning-button>
+                </footer>
+            </div>
+        </section>
+    </template>
+
+    <!-- Upload Modal -->
+    <template if:true={isUploadModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-backdrop">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Upload Image</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="upload-container">
+                        <div class="drag-drop-container" ondrop={handleDrop} ondragover={handleDragOver} ondragleave={handleDragLeave}>
+                            <p>Drag and drop a file here</p>
+                            <p>or</p>
+                        </div>
+
+                        <div class="custom-file-input">
+                            <input type="file" accept=".jpeg,.jpg,.png" onchange={handleImageChange} class="file-input" />
+                            <label class="custom-label">Browse File</label>
+                        </div>
+
+                        <template if:true={selectedImage}>
+                            <p class="file-name">{selectedImage.name}</p>
+                        </template>
+                    </div>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="neutral" label="Cancel" onclick={closeUploadModal}></lightning-button>
+                    <lightning-button variant="brand" label="Upload" onclick={handleUploadImage} class="slds-m-left_small"></lightning-button>
+                </footer>
+
+                <template if:true={showSpinner}>
+                    <div class="slds-spinner_container" style="margin: auto; margin-top: 20px;">
+                        <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+                    </div>
+                </template>
+            </div>
+        </section>
+    </template>
+</template>

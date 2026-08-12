@@ -1,0 +1,47 @@
+<template>
+    <lightning-card>
+        <div class="slds-grid slds-gutters slds-grid_align-center">
+            <div class="slds-col slds-align_absolute-center">
+                <lightning-button label="Convert" variant="success" disabled={showConvert} onclick={handleConvert} class="">
+                </lightning-button>
+            </div>
+            <div class="slds-col slds-align_absolute-center">
+                <lightning-button label="Defer" variant="destructive" onclick={handleDefer} disabled={isdeffer} class="">
+                </lightning-button>
+            </div>
+            <div class="slds-col slds-align_absolute-center">
+                <lightning-button label="Follow Up" variant="success" disabled={disable}  onclick={handleFollowUp}>
+                </lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+
+    <template if:true={isModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header" style="background-color: #f3f3f3;">
+                    <h2 class="slds-modal__title" style="font-weight: 700; ">{modalTitle}</h2>
+                    <button class="slds-button slds-button_icon slds-modal__close" title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close"
+                            size="small"></lightning-icon>
+                    </button>
+                </header>
+
+                <div class="slds-modal__content">
+                    <template if:true={showFollowUpLwc}>
+                        <c-follow-up-date record-id={recordId} onclose={closeModal}></c-follow-up-date>
+                    </template>
+
+                    <template if:false={showFollowUpLwc}>
+                        <!-- <lightning-flow flow-api-name={flowName} onstatuschange={handleStatusChange}></lightning-flow> -->
+                        <lightning-flow flow-api-name={flowName} onstatuschange={handleStatusChange}
+                            flow-input-variables={flowInputVariables}>
+                        </lightning-flow>
+
+                    </template>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

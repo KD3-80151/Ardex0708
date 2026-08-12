@@ -1,0 +1,13 @@
+.custom-container{
+	color : black;
+}
+
+.header-container {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.5rem;
+}
+
+.refresh-icon {
+    cursor: pointer;
+}

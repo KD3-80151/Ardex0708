@@ -1,0 +1,70 @@
+<template>
+  <lightning-card>
+    <!-- Header -->
+    <div class="slds-page-header slds-m-bottom_medium slds-text-align_center">
+      <h1 class="slds-page-header__title slds-truncate" title="Case PDF">
+        Case PDF
+      </h1>
+    </div>
+
+    <div class="slds-p-around_medium">
+      <!-- Loading -->
+      <template if:true={loading}>
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+      </template>
+
+      <!-- Missing routing (like noEstimateType) -->
+      <template if:true={noCaseType}>
+        <div class="slds-p-around_large slds-align_absolute-center slds-text-align_center">
+          <lightning-icon icon-name="utility:warning" variant="warning" size="small"></lightning-icon>
+          <p class="slds-m-top_small slds-text-heading_small">Cannot determine PDF template</p>
+          <p class="slds-text-body_small">
+            Please set a valid <strong>Record Type</strong>
+            <template if:true={requiresTestingCategory}>
+              and a <strong>Testing Category</strong> (Pull Out Test or ESD)
+            </template>
+            on the Case to generate a PDF.
+          </p>
+        </div>
+      </template>
+
+      <!-- Preview -->
+      <template if:false={loading}>
+        <template if:true={pdfUrl}>
+          <iframe src={pdfUrl} width="100%" height="600px" class="slds-m-top_medium" title="Case PDF Preview"></iframe>
+        </template>
+      </template>
+
+      <!-- Actions (Save / Cancel) -->
+      <div class="slds-grid slds-m-top_medium slds-grid_align-spread">
+        <div></div>
+        <div></div>
+        <div>
+          <template if:true={showSendToCustomerButton}>
+            <lightning-button 
+              label="Send to Customer" 
+              variant="brand" 
+              onclick={handleSendToCustomer} 
+              disabled={disableSendToCustomer}
+              class="slds-m-right_small">
+            </lightning-button>
+          </template>
+
+          <lightning-button
+            label="Cancel"
+            variant="neutral"
+            onclick={handleCancel}
+            class="slds-m-right_small">
+          </lightning-button>
+
+          <lightning-button
+            label="Save"
+            variant="brand"
+            onclick={handleSave}
+            disabled={disableActions}>
+          </lightning-button>
+        </div>
+      </div>
+    </div>
+  </lightning-card>
+</template>

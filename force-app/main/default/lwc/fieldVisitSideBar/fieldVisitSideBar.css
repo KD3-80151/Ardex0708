@@ -1,0 +1,106 @@
+.main-container {
+    background-color: #F3F3F3;
+    height: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+
+.sidebar {
+    background-color: white;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.mobile-sidebar {
+    overflow-x: auto;
+    display: flex;
+    flex-direction: row;
+    scrollbar-width: none;
+    width: 100%;
+}
+
+.sidebar-navigation-bar {
+    flex: 1;
+}
+
+.sidebar-line-item {
+    display: flex;
+    flex-direction: row;
+    font-size: 16px;
+    font-weight: 600;
+    color: #525252;
+    cursor: pointer;
+    border-radius: 10px;
+    align-items: center;
+}
+
+.mobile-sidebar-line-item {
+    display: flex;
+    flex-direction: column;
+    font-size: 16px;
+    font-weight: 400;
+    background-color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    align-items: center;
+    min-width: fit-content;
+}
+
+.sidebar-line-item.active {
+    background-color: #E8F3FD;
+    color: #1589EE;
+}
+
+.sidebar-line-item.active lightning-icon {
+    --sds-c-icon-color-foreground-default: #1589EE;
+}
+
+.sidebar-line-item:hover {
+    background: #E8F3FD;
+}
+
+.mobile-sidebar-line-item.active {
+    background-color: #6CA1E9;
+    color: white;
+}
+
+.mobile-sidebar-line-item:hover {
+    background: #E8F3FD;
+    color: black;
+}
+
+.sidebar-image {
+    height: 192px;
+    width: 183px;
+    margin: 0 auto;
+}
+
+.selected-component {
+    background-color: #F3F3F3;
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+@media (max-width: 576px) {
+    .main-container {
+        height: 100vh;
+    }
+    .selected-component {
+        height: 90vh;
+    }
+    .sidebar {
+        height: 100vh;
+    }
+}
+
+@media(max-width: 1024px) and (min-width: 576px) {
+    .selected-component {
+        height: 71vh;
+    }
+}

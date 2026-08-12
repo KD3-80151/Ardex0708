@@ -1,0 +1,132 @@
+.cstm-card {
+    background-color: #0073C2;
+    width: 100%;
+    padding: 1rem;
+    color: #fff;
+    text-align: left;
+    flex-direction: column;
+    display: flex;
+    -moz-border-radius: 0.5rem;
+    -webkit-border-radius: 0.5rem;
+    border-radius: 0.5rem;
+    
+}
+
+.cstm-card .icon {
+    background: #004C80;
+    min-width: 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0 0.75rem 0 0;
+    -moz-border-radius: 0.5rem;
+    -webkit-border-radius: 0.5rem;
+    border-radius: 0.5rem;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+.cstm-card h1 {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 500;
+    margin: 0;    
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: "Poppins", sans-serif;
+   
+}
+.cstm-card h1 span {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 400;
+    padding: 0.125rem 0 0 0;
+    display: block;    
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.cstm-card .primary-btn {
+    background-color: white;
+    color: #1A1A1A;
+    text-align: center;
+    padding: 0.5625rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.3125rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0.75rem 0 0 0;
+    transition: background 0.3s ease;
+    white-space: normal;
+    -moz-border-radius: 0.5rem;
+    -webkit-border-radius: 0.5rem;
+    border-radius: 0.5rem;
+    text-transform: uppercase;
+}
+.cstm-card .primary-btn:hover {
+    background-color: #f0f0f0;
+}
+.dashboard-tabs {
+    margin: 1.5rem 0 0 0;
+    
+}
+.dashboard-tabs .nav-tabs {
+    padding: 0;
+    border-bottom: 0.0625rem solid #E0E5E5;
+    flex-wrap: nowrap;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.dashboard-tabs .nav-item {
+    min-width: fit-content;
+}
+.dashboard-tabs .nav-item:focus-visible {
+    outline: 0;
+    border: none;
+}
+.dashboard-tabs .nav-item .nav-link {
+    color: #5E5E5E;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 400;
+    outline: 0;
+    padding: 1rem 1rem 0.5625rem 1rem;
+    border-bottom: 0.1875rem solid transparent;
+}
+.dashboard-tabs .nav-item .nav-link:hover, .dashboard-tabs .nav-item .nav-link:focus {
+    outline: 0;
+    border-color: transparent;
+}
+.dashboard-tabs .nav-item .nav-link:focus-visible {
+    outline: 0;
+    box-shadow: none;
+}
+.dashboard-tabs .nav-item .nav-link.active {
+    color: #1A1A1A;
+    font-weight: 500;
+    border: none;
+    border-bottom: 0.1875rem solid #0073C2;
+}
+.dashboard-tabs .tab-content {
+    padding-top: 0.5rem;
+}
+
+@media only screen and (min-width: 768px) {
+    .dashboard-tabs .nav-item .nav-link {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+    .dashboard-tabs .tab-content {
+        padding-top: 1rem;
+    }
+}
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.3); 
+    z-index: 998; 
+}

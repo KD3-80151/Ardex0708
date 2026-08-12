@@ -1,0 +1,181 @@
+.red-btn {
+    background-color: #E74C3C;
+    border: 2px solid #E74C3C;
+    color: #ffffff;
+    padding: 12px 28px;   /* Bigger button */
+    font-size: 18px;      /* Bigger text */
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.green-btn {
+    background-color: #2ECC71;
+    border: 2px solid #2ECC71;
+    color: #ffffff;
+    padding: 12px 28px;   /* Bigger button */
+    font-size: 18px;      /* Bigger text */
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Optional: hover effect */
+.red-btn:hover {
+    background-color: #c0392b;
+}
+
+.green-btn:hover {
+    background-color: #27ae60;
+}
+
+.container {
+    background-color: white;
+    justify-content: center;
+    padding: 1rem;
+    border-radius: 0.25rem;
+    /* border: 1px solid #c9c9c9; */
+}
+.main-head {
+    margin-bottom: 1rem;
+    text-align: center;
+    padding: 1rem;
+    color: white;
+    background-color: #5c5c5c;
+    font-size: 1.3rem;
+    font-weight: 400;
+}.container{
+
+    padding:20px;
+
+}
+
+.verify-text{
+
+    display:block;
+
+    margin:20px 0;
+
+    text-align:center;
+
+    font-size:18px;
+
+}
+
+.doc-card{
+
+    border:1px solid #d8dde6;
+
+    border-radius:6px;
+
+    margin-bottom:15px;
+
+    overflow:hidden;
+
+}
+
+.doc-header{
+
+    padding:14px;
+
+    cursor:pointer;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.doc-header:hover{
+
+    background:#f4f6f9;
+
+}
+
+.left{
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.arrow{
+
+    margin-right:10px;
+
+}
+
+.doc-name{
+
+    font-size:17px;
+
+    font-weight:600;
+
+}
+
+.sub-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:12px 20px;
+
+    border-top:1px solid #eeeeee;
+
+}
+
+.sub-name{
+
+    word-break:break-word;
+
+}
+
+.preview{
+
+    --slds-c-icon-color-foreground-default:black;
+
+    cursor:pointer;
+
+}
+
+.footer-fixed{
+
+    margin-top:25px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+}
+
+@media(max-width:768px){
+
+    .sub-row{
+
+        padding:12px;
+
+    }
+
+    .doc-name{
+
+        font-size:15px;
+
+    }
+
+    .verify-text{
+
+        font-size:16px;
+
+    }
+
+}

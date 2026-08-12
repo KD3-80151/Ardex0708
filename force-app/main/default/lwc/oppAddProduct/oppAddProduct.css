@@ -1,0 +1,162 @@
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.column {
+    flex: 1;
+}
+
+
+.scrollable-container {
+    max-height: 500px;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    padding-right: 0.5rem;
+}
+
+.footer-container {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    z-index: 10;
+    border-top: 1px solid #e0e0e0;
+}
+
+.custom-icon-spacing {
+    margin-top: 6px; 
+}
+
+
+/* Container */
+.upload-container {
+  width: 40%;
+  margin: 4% auto 2% auto;
+  text-align: center;
+}
+
+/* Inner box (blue dotted area) */
+.drag-drop-container {
+  border: 2px dotted #0071cb;
+  border-radius: 8px;
+  background: #dfedf8;
+  padding: 16px 12px 20px;
+}
+
+/* Image */
+.upload-illustration {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 8px auto 10px auto;
+}
+
+/* Text */
+.drag-text {
+  font-family: "SF Pro Display", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #1a1a1a;
+  margin: 6px 0 2px 0;
+}
+
+.or-text {
+  font-family: "SF Pro Display", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #1a1a1a;
+  margin: 2px 0 8px 0;
+}
+
+/* Browse button styling */
+.custom-file-input {
+  position: relative;
+  display: inline-block;
+}
+
+.custom-label {
+  padding: 8px 16px;
+  background-color: #0070d2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-block;
+  font-weight: bold;
+}
+
+.file-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Selected filename */
+/* .file-name {
+  margin-top: 8px;
+  color: #1a1a1a;
+  font-size: 14px;
+} */
+
+/* Footer buttons centered */
+.slds-modal__footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 480px) {
+  .upload-container {
+    width: 100%;
+  }
+
+  .custom-label {
+    width: 100%;
+  }
+}
+.file-name {
+  width: 100%;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  text-align: center; /* optional */
+  margin-top: 10px;
+}
+/* Mobile view */
+@media only screen and (max-width: 480px) {
+    .product-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .product-header .slds-col {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-right: 0 !important;
+        margin-bottom: 0.75rem;
+    }
+
+    .product-header .slds-text-align_right {
+        text-align: left !important;
+    }
+
+    .product-header .slds-grid_align-end {
+        justify-content: flex-start !important;
+    }
+
+    .product-header lightning-input,
+    .product-header lightning-button {
+        width: 100%;
+    }
+
+    .product-header lightning-button {
+        margin-top: 0.5rem;
+    }
+}

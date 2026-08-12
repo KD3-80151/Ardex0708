@@ -1,0 +1,121 @@
+<template>
+    <div class="du-panel">
+        <div class="du-head">
+            <div class="du-head-text">
+                <h2 class="du-title">{title}</h2>
+                <p class="du-sub">{subtitle}</p>
+            </div>
+            <div class="du-head-actions">
+                <button class="du-btn du-btn-light" onclick={openFilePicker}>
+                    <lightning-icon icon-name="utility:upload" size="xx-small" class="du-btn-ic"></lightning-icon><span>Upload File</span>
+                </button>
+                <button class="du-btn du-btn-light" onclick={handleDownloadTemplate}>
+                    <lightning-icon icon-name="utility:download" size="xx-small" class="du-btn-ic"></lightning-icon><span>Download Template</span>
+                </button>
+            </div>
+        </div>
+
+        <input type="file" accept=".csv" class="du-file-input" onchange={handleFileChange}></input>
+
+        <div class="du-drop" onclick={openFilePicker} ondragover={handleDragOver} ondragleave={handleDragLeave} ondrop={handleDrop}>
+            <lightning-icon icon-name="utility:upload" size="large" class="du-drop-icon"></lightning-icon>
+            <div class="du-drop-title">{fileHint}</div>
+            <div class="du-drop-sub">Supports .csv files up to 10MB</div>
+        </div>
+
+        <template if:true={showBanner}>
+            <div class={bannerClass}>
+                <lightning-icon icon-name={bannerIcon} size="x-small" class="du-banner-ic"></lightning-icon>
+                <span>{bannerText}</span>
+            </div>
+        </template>
+
+        <!-- upload results (green ok / red error) with numbered pagination + Save -->
+        <template if:true={showResults}>
+            <div class="du-section-title">Upload result</div>
+            <div class="du-table-wrap">
+                <table class="du-table">
+                    <thead>
+                        <tr>
+                            <th class="du-th du-th-sno">S.No</th>
+                            <template for:each={resultColumns} for:item="col"><th key={col} class="du-th">{col}</th></template>
+                            <th class="du-th">Status</th>
+                            <th class="du-th">Message</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={resultRowsPage} for:item="row">
+                            <tr key={row.key} class={row.rowClass}>
+                                <td class="du-td du-td-sno">{row.serial}</td>
+                                <template for:each={row.cells} for:item="cell"><td key={cell.key} class="du-td">{cell.value}</td></template>
+                                <td class="du-td"><span class={row.badgeClass}>{row.badge}</span></td>
+                                <td class="du-td du-td-msg">{row.message}</td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+            <div class="du-pager">
+                <span class="du-page-info">{resultPageInfo}</span>
+                <div class="du-page-btns">
+                    <button class="du-nav" onclick={goResultPrev} disabled={resultDisablePrev} title="Previous">‹</button>
+                    <template for:each={resultPages} for:item="pg">
+                        <template if:true={pg.isGap}><span key={pg.key} class="du-page-gap">…</span></template>
+                        <template if:false={pg.isGap}><button key={pg.key} class={pg.cls} data-page={pg.num} onclick={goResultPage}>{pg.num}</button></template>
+                    </template>
+                    <button class="du-nav" onclick={goResultNext} disabled={resultDisableNext} title="Next">›</button>
+                </div>
+            </div>
+            <div class="du-save-row">
+                <button class="du-btn du-btn-primary du-save-btn" onclick={handleSave} disabled={saveDisabled}>
+                    <lightning-icon icon-name="utility:save" size="xx-small" variant="inverse" class="du-btn-ic"></lightning-icon>
+                    <span>{saveLabel}</span>
+                </button>
+            </div>
+        </template>
+
+        <!-- existing records with numbered pagination -->
+        <div class="du-existing-head">
+            <div class="du-section-title">Existing records</div>
+            <template if:true={showFilter}>
+                <div class="du-filter">
+                    <lightning-input type="search" variant="label-hidden" placeholder={filterPlaceholder} value={filterText} onchange={handleFilter} oncommit={handleFilter} class="du-filter-input"></lightning-input>
+                </div>
+            </template>
+        </div>
+        <template if:true={isLoadingExisting}>
+            <div class="du-loading"><lightning-spinner alternative-text="Loading" size="small"></lightning-spinner></div>
+        </template>
+        <div class="du-table-wrap">
+            <table class="du-table">
+                <thead>
+                    <tr>
+                        <th class="du-th du-th-sno">S.No</th>
+                        <template for:each={existingColumns} for:item="col"><th key={col.key} class="du-th">{col.label}</th></template>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={existingRows} for:item="row">
+                        <tr key={row.key} class="du-row">
+                            <td class="du-td du-td-sno">{row.serial}</td>
+                            <template for:each={row.cells} for:item="cell"><td key={cell.key} class="du-td">{cell.value}</td></template>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+        <div class="du-pager">
+            <span class="du-page-info">{pageInfo}</span>
+            <div class="du-page-btns">
+                <button class="du-nav" onclick={goFirst} disabled={disablePrev} title="First">«</button>
+                <button class="du-nav" onclick={goPrev} disabled={disablePrev} title="Previous">‹</button>
+                <template for:each={existingPages} for:item="pg">
+                    <template if:true={pg.isGap}><span key={pg.key} class="du-page-gap">…</span></template>
+                    <template if:false={pg.isGap}><button key={pg.key} class={pg.cls} data-page={pg.num} onclick={goPageNum}>{pg.num}</button></template>
+                </template>
+                <button class="du-nav" onclick={goNext} disabled={disableNext} title="Next">›</button>
+                <button class="du-nav" onclick={goLast} disabled={disableNext} title="Last">»</button>
+            </div>
+        </div>
+    </div>
+</template>

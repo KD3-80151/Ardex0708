@@ -1,0 +1,100 @@
+<apex:page standardController="Case" extensions="OnsiteSamplingController" applyHtmlTag="false" docType="html-5.0" showHeader="false" sidebar="false"  standardStylesheets="true" renderAs="pdf">
+    
+    <html>
+        <head>
+            <style>
+                @page { size: A4; margin: 1.1cm; }
+                body { font-family: Arial, sans-serif; font-size: 10pt; color: #000; }
+                h2 { font-size: 14pt; margin: 0; }
+                .center { text-align: center; }
+                .mb-12 { margin-bottom: 12px; }
+                table { width: 100%; border-collapse: collapse; margin-top: 5px; page-break-inside: auto; }
+                th, td { border: 1px solid #000; padding: 6px; vertical-align: top; }
+                th { background: #f2f2f2; text-align: left; }
+                .label-col { width: 32%; white-space: nowrap; }
+                .value-col { width: 48%; }
+                .no-border { border: none !important; }
+                .section-title { font-size: 10pt; font-weight: bold; text-decoration: underline; margin-top: 4px; margin-bottom: 2px; }       
+                .signature-box { height: 60px; width: 100%;  }
+                .foot-note { font-size: 8pt; color: #333; margin-top: 10px; }
+            </style>
+        </head>
+        <body>
+            
+            <div class="center mb-12">
+                <apex:image value="{!$Resource.ArdexEnduraLogo}" height="70" width="240"/>
+                <div style="margin-top:6px; font-weight:bold; font-size:14pt;">Project Supervision Report</div>
+            </div>
+            
+            <table>
+                <tr>
+                    <th class="label-col">SR NO:</th>
+                    <td class="value-col">{!cse.CaseNumber}</td>    
+                </tr>
+                <tr>
+                    <th>Business partner/Client Details</th>
+                    <td>{!IF(NOT(ISBLANK(cse.Account.Name)), cse.Account.Name, '—')}</td>
+                </tr>
+                <tr>
+                    <th class="label-col">Site Details</th>
+                    <td class="value-col">{!cse.Site_details__c}</td>
+                </tr>
+                <tr>
+                    <th>Location of the site</th>
+                    <td>{!IF(NOT(ISBLANK(cse.Location_of_the_site__c)), cse.Location_of_the_site__c, '—')}</td>
+                </tr>
+                <tr>
+                    <th class="label-col">Product Segment</th>
+                    <td class="value-col">{!IF(NOT(ISBLANK(cse.Product_Segement__c)), cse.Product_Segement__c, '—')}</td>
+                </tr>
+                <tr>
+                    <th>Area of Application</th>
+                    <td>{!IF(NOT(ISBLANK(cse.Area_of_Application__c)), cse.Area_of_Application__c, '—')}</td>
+                </tr>
+                <tr>
+                    <th>Total Approved Area </th>
+                    <td>{!IF(NOT(ISBLANK(cse.Total_Approved_Area__c)), cse.Total_Approved_Area__c, '—')}</td>
+                </tr>
+                <tr>
+                    <th class="label-col">Actual Area/System Completed</th>
+                    <td class="value-col">requirement needed</td>
+                    
+                </tr>
+                <tr>
+                    <th>Pending Area to be completed</th>
+                    <td>requirement needed </td>
+                </tr>
+                <tr>
+                    <th>Instructions to Installer</th>
+                    <td>requirement needed</td>
+                </tr>
+                <tr>
+                    <th class="label-col">Input to Sales team</th>
+                    <td class="value-col">Can I put Additional Inputs here</td>
+                </tr>
+                <tr>
+                    <th>Weekly Consumption Report</th>
+                    <td>is it just report name</td>
+                </tr>
+                <tr>
+                    <th class="label-col">Onsite Training Report</th>
+                    <td class="value-col">is it just report name</td>
+                </tr>
+                
+            </table>
+            <br/>
+            <div class="section-title">Site Photos of the day</div><br/>
+            <apex:outputPanel rendered="{!hasPhotos}">
+                <table style="width:100%; border:0; border-collapse:separate; border-spacing:6px;">
+                    <tr>
+                        <apex:repeat value="{!photoUrls}" var="u">
+                            <td style="border:1px solid #999; padding:4px; text-align:center;">
+                                <img src="{!u}" style="max-width:100px; max-height:120px;" />
+                            </td>
+                        </apex:repeat>
+                    </tr>
+                </table>
+            </apex:outputPanel>
+        </body>
+    </html>
+</apex:page>

@@ -1,0 +1,56 @@
+<template>
+    <lightning-card title="All Leads">
+    <lightning-tabset onactive={handleTabChange}>
+        <lightning-tab label="DSP Leads" name="dsp">
+            <template if:true={isDspLead}> 
+                    <table class="table ">
+                        <thead class="thead">
+                            <th >SI.NO</th>
+                            <th >Name</th>
+                            <th >Email</th>
+                            <th >Mobile</th>
+                            <th >Lead Source</th>
+                            <th>Lead Status</th>
+                            <th>Company</th>
+                        </thead>
+                        <tr for:each={dspLeads} for:item="lead" key={lead.sNo}>
+                            <td>{lead.sNo}</td>
+                            <td>{lead.name}</td>
+                            <td>{lead.email}</td>
+                            <td>{lead.phone}</td>
+                            <td>{lead.leadSource}</td>
+                            <td>{lead.leadStatus}</td>
+                            <td>{lead.company}</td>
+                        
+                        </tr>
+                    </table>
+            </template>
+        </lightning-tab> 
+        <lightning-tab label="Chatrapathi Sivaji Leads" name="csivaji">
+            <template if:true={isCSivajiLead}>
+                    <table class="table ">
+                        <thead class="thead">
+                            <th >SI.NO</th>
+                            <th >Name</th>
+                            <th >Email</th>
+                            <th >Mobile</th>
+                            <th >Lead Source</th>
+                            <th>Lead Status</th>
+                            <th>Company</th>
+                        </thead>
+                        <tr for:each={cSivajiLeads} for:item="lead" key={lead.sNo}>
+                            <td>{lead.sNo}</td>
+                            <td>{lead.name}</td>
+                            <td>{lead.email}</td>
+                            <td>{lead.phone}</td>
+                            <td>{lead.leadSource}</td>
+                            <td>{lead.leadStatus}</td>
+                            <td>{lead.company}</td>
+                        
+                        </tr>
+                    </table>
+            </template>
+        </lightning-tab>      
+    </lightning-tabset> 
+    </lightning-card>  
+</template>

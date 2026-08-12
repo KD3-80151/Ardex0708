@@ -1,0 +1,275 @@
+.table-container {
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+.return-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.return-table th,
+.return-table td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 14px;
+}
+
+.return-table th {
+  background-color: #007bff;
+  color: white;
+  font-weight: 600;
+}
+
+.return-table th:first-child {
+  border-top-left-radius: 12px;
+}
+
+.return-table th:last-child {
+  border-top-right-radius: 12px;
+}
+
+.return-table thead tr {
+  overflow: hidden;
+}
+
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px; 
+}
+
+.product-image {
+  width: 60px;
+  height: 60px;
+  object-fit: contain; 
+  border-radius: 8px;   
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; 
+  max-width: 180px;
+}
+
+.theadDiv{
+    border-radius: 8px;
+}
+
+.product-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.product-info {
+  max-width: 150px;
+}
+
+.bold {
+  font-weight: 600;
+}
+
+.form-control {
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+.header {
+    padding: 1rem;
+    color: black;
+    /* background-color: #5c5c5c; */
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1%;
+    position: sticky;
+}
+
+
+.slds-table tbody tr:nth-child(odd) {
+    background-color: #ffffff; 
+}
+
+.slds-table tbody tr:nth-child(even) {
+    background-color: #f2f4f6; 
+}
+
+.slds-table tbody tr:hover {
+    background-color: #e3f2fd; 
+    transition: background-color 0.2s ease-in-out;
+}
+
+.slds-table th
+{
+    background-color: #5c5c5c;
+    padding: 15px 8px;
+    text-align: left;
+    vertical-align: middle;
+    color: white;
+    font-size: 16px;
+    
+}
+.slds-table th:first-child{
+    border-top-left-radius: 8px;
+}
+.slds-table th:last-child{
+    border-top-right-radius:8px;
+}
+.slds-table td{
+    text-align: left;
+    vertical-align: middle;
+    padding-left: 10px !important;
+}
+.scrollable-table-container {
+    max-height: 300px; 
+    overflow-y: auto;
+    display: block;
+    border-radius: 3%;
+    margin: 2%;
+    scrollbar-width: none;
+}
+
+.scrollable-table-container table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.scrollable-table-container thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.footer-fixed {
+    position: sticky;
+    bottom: 0;
+    background-color: #fff;
+    padding: 10px;
+    z-index: 2;
+    border-top: 1px solid #d8dde6;
+}
+:host .slds-modal__content {
+    height: 800px;      
+    overflow: hidden;   
+}
+
+.custom-po-modal__container {
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.24);
+    min-width: 500px;
+    max-width: 800px;
+    width: 600px;
+    padding: 0;
+    position: relative;
+}
+
+.custom-po-modal__header {
+    padding: 18px 32px 12px 32px;
+    border-bottom: 1px solid #e5e5e5;
+    text-align: center;
+}
+
+.custom-po-modal__title {
+    font-weight: bold;
+    font-size: 2rem;
+    margin: 0;
+    text-align: center;
+}
+
+.custom-po-modal__content {
+    padding: 20px 32px 10px 32px;
+    display: flex;
+    flex-direction: column;
+}
+
+.custom-field {
+    margin-bottom: 16px;
+}
+
+.custom-po-modal__footer {
+    padding: 14px 32px;
+    border-top: 1px solid #e5e5e5;
+    background: #fff;
+    text-align: right;
+}
+.mobile-card {
+    border: 1px solid #dddbda;
+    border-radius: 0.5rem;
+    margin: 0.4rem;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.mobile-card .slds-p-around_small {
+    padding: 0.5rem;
+}
+
+.mobile-card-list > .mobile-card:nth-child(odd),
+.mobile-card-list > .mobile-card:nth-child(even) {
+    background-color: #f2f4f6;
+}
+
+.mobile-card:hover {
+    background-color: #e3f2fd;
+}
+
+.mobile-card .slds-text-title_bold {
+    font-size: 0.9rem;
+    line-height: 1.2;
+}
+
+.mobile-card span {
+    font-size: 0.85rem;
+}
+
+.mobile-card .slds-m-bottom_small {
+    margin-bottom: 0.4rem;
+}
+
+.mobile-card .slds-m-bottom_x-small {
+    margin-bottom: 0.25rem;
+}
+
+.mobile-header-row {
+    gap: 6px;
+}
+
+.mobile-card img.slds-avatar {
+    width: 32px;
+    height: 32px;
+}
+
+.mobile-product-info {
+    flex: 1 1 auto;
+    min-width: 0; 
+}
+
+.po-qty-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.po-qty-label {
+    white-space: nowrap;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.po-qty-input {
+    flex: 1 1 auto;
+}
+
+.po-qty-input .slds-input {
+    min-height: 32px;
+    height: 32px;
+    padding: 0 8px;
+    font-size: 0.85rem;
+    margin-right: 50%;
+}
+
+.mobile-card lightning-input[type="checkbox"] {
+    margin: 0;
+}
